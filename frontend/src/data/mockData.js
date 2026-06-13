@@ -33,6 +33,41 @@ export const anneesAcademiques = [
   { id: 'A2', libelle: '2024-2025', dateDebut: '2024-09-01', dateFin: '2025-06-30', statut: 'Archivée' },
 ];
 
+export const users = [
+  {
+    id: 'U1',
+    nom: 'Sami BENJELLOUN',
+    email: 'sami.benjelloun@example.com',
+    role: 'Admin',
+    status: 'Active',
+    permissions: ['Accès total', 'Gérer les filières', 'Gérer les utilisateurs']
+  },
+  {
+    id: 'U2',
+    nom: 'Nadia EL HAMDANI',
+    email: 'nadia.elhamdani@example.com',
+    role: 'Enseignant',
+    status: 'Active',
+    permissions: ['Voir le dashboard', 'Voir le référentiel', 'Suivi pédagogique']
+  },
+  {
+    id: 'U3',
+    nom: 'Karim BOUSSAID',
+    email: 'karim.boussaid@example.com',
+    role: 'Assistant Pédagogique',
+    status: 'Active',
+    permissions: ['Voir le référentiel', 'Suivi pédagogique']
+  },
+  {
+    id: 'U4',
+    nom: 'Anissa LAKHDAR',
+    email: 'anissa.lakhdar@example.com',
+    role: 'Assistant Pédagogique',
+    status: 'Inactive',
+    permissions: ['Voir le référentiel']
+  }
+];
+
 export const semestres = [
   { id: 'S1', nom: 'Semestre 1' },
   { id: 'S2', nom: 'Semestre 2' },
@@ -43,7 +78,7 @@ export const planningMatières = {
   // Aide-Soignant | AS1 | Semestre 1
   'F1_AS1_S1': [
     {
-      id: 'm1', nom: "Introduction aux soins d'hygiène", formateur: 'ZOURARAH CHAFIA', vhg: 20,
+      id: 'm1', nom: "Introduction aux soins d'hygiène", formateur: 'ZOURARAH CHAFIA', vhg: 20, progress: 45,
       planification: {
         cours: { 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 2, 11: 2, 12: 2, 13: 2 },
         controles: [{ semaine: 10, realise: false }],
@@ -51,7 +86,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm2', nom: "Hygiène individuelle et collective", formateur: 'ZOURARAH CHAFIA', vhg: 27,
+      id: 'm2', nom: "Hygiène individuelle et collective", formateur: 'ZOURARAH CHAFIA', vhg: 27, progress: 65,
       planification: {
         cours: { 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 3, 10: 3, 11: 3, 13: 3, 14: 3 },
         controles: [{ semaine: 12, realise: false }],
@@ -59,7 +94,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm3', nom: "Hygiène de l'adulte", formateur: 'ZOURARAH CHAFIA', vhg: 14,
+      id: 'm3', nom: "Hygiène de l'adulte", formateur: 'ZOURARAH CHAFIA', vhg: 14, progress: 58,
       planification: {
         cours: { 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 9: 2, 10: 2 },
         controles: [{ semaine: 8, realise: true }],
@@ -67,7 +102,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm4', nom: "Santé publique", formateur: 'ZOURARAH CHAFIA', vhg: 20,
+      id: 'm4', nom: "Santé publique", formateur: 'ZOURARAH CHAFIA', vhg: 20, progress: 35,
       planification: {
         cours: { 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 2, 10: 2, 12: 2, 13: 2 },
         controles: [{ semaine: 11, realise: true }],
@@ -75,7 +110,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm5', nom: "Éléments de pharmacologie", formateur: 'Aimouche', vhg: 14,
+      id: 'm5', nom: "Éléments de pharmacologie", formateur: 'Aimouche', vhg: 14, progress: 30,
       planification: {
         cours: { 11: 2, 12: 2, 13: 2 },
         controles: [],
@@ -83,7 +118,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm6', nom: "Éléments de microbiologie", formateur: 'Aimouche', vhg: 10,
+      id: 'm6', nom: "Éléments de microbiologie", formateur: 'Aimouche', vhg: 10, progress: 25,
       planification: {
         cours: { 14: 2, 15: 2 },
         controles: [],
@@ -91,7 +126,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm7', nom: "Hygiène du nourrisson", formateur: 'ZOURARAH CHAFIA', vhg: 20,
+      id: 'm7', nom: "Hygiène du nourrisson", formateur: 'ZOURARAH CHAFIA', vhg: 20, progress: 78,
       planification: {
         cours: { 11: 2, 12: 2, 13: 2, 15: 2 },
         controles: [],
@@ -103,7 +138,7 @@ export const planningMatières = {
   // Infirmier Auxiliaire | IA1 | Semestre 1
   'F2_IA1_S1': [
     {
-      id: 'm8', nom: "Technique de base", formateur: 'Khalifi Abdelmajid', vhg: 100,
+      id: 'm8', nom: "Technique de base", formateur: 'Khalifi Abdelmajid', vhg: 100, progress: 82,
       planification: {
         cours: { 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 16: 3 },
         controles: [],
@@ -111,7 +146,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm9', nom: "Hygiène et confort du malade", formateur: 'Khalifi Abdelmajid', vhg: 90,
+      id: 'm9', nom: "Hygiène et confort du malade", formateur: 'Khalifi Abdelmajid', vhg: 90, progress: 90,
       planification: {
         cours: { 3: 6, 4: 6, 5: 6, 6: 6, 7: 6, 8: 6, 9: 6, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 16: 3 },
         controles: [{ semaine: 9, realise: true }],
@@ -119,7 +154,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm10', nom: "Préparation aux études", formateur: 'Mr Adam Kamal', vhg: 40,
+      id: 'm10', nom: "Préparation aux études", formateur: 'Mr Adam Kamal', vhg: 40, progress: 60,
       planification: {
         cours: { 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3 },
         controles: [],
@@ -127,7 +162,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm11', nom: "Anatomie", formateur: 'Chahraoui', vhg: 40,
+      id: 'm11', nom: "Anatomie", formateur: 'Chahraoui', vhg: 40, progress: 72,
       planification: {
         cours: { 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 2, 10: 2, 11: 2, 12: 2, 13: 2, 14: 2, 16: 2 },
         controles: [{ semaine: 12, realise: false }],
@@ -135,7 +170,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm12', nom: "Infirmier auxiliaire et environnement", formateur: 'Mr Benabbou', vhg: 20,
+      id: 'm12', nom: "Infirmier auxiliaire et environnement", formateur: 'Mr Benabbou', vhg: 20, progress: 40,
       planification: {
         cours: { 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 9: 2, 10: 2, 11: 2, 12: 2, 13: 2 },
         controles: [{ semaine: 8, realise: true }],
@@ -147,7 +182,7 @@ export const planningMatières = {
   // Radiologie | Radio1 | Semestre 1
   'F3_Radio1_S1': [
     {
-      id: 'm13', nom: "Préparation aux études", formateur: 'Mr Adam Kamal', vhg: 40,
+      id: 'm13', nom: "Préparation aux études", formateur: 'Mr Adam Kamal', vhg: 40, progress: 30,
       planification: {
         cours: { 3: 4, 4: 4, 5: 4, 6: 4, 7: 4, 8: 4, 9: 4, 10: 4, 11: 4, 12: 4 },
         controles: [],
@@ -155,7 +190,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm14', nom: "Éthique professionnelle", formateur: 'Mr Benabbou', vhg: 30,
+      id: 'm14', nom: "Éthique professionnelle", formateur: 'Mr Benabbou', vhg: 30, progress: 48,
       planification: {
         cours: { 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 11: 3, 12: 3, 13: 3 },
         controles: [{ semaine: 10, realise: true }],
@@ -163,7 +198,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm15', nom: "Soins infirmiers de base", formateur: 'Khalifi Abdelmajid', vhg: 110,
+      id: 'm15', nom: "Soins infirmiers de base", formateur: 'Khalifi Abdelmajid', vhg: 110, progress: 85,
       planification: {
         cours: { 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 16: 3 },
         controles: [{ semaine: 9, realise: true }],
@@ -171,7 +206,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm16', nom: "Anatomie et physiologie", formateur: 'Dr Tahiri', vhg: 80,
+      id: 'm16', nom: "Anatomie et physiologie", formateur: 'Dr Tahiri', vhg: 80, progress: 65,
       planification: {
         cours: { 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 13: 3, 14: 3, 16: 3 },
         controles: [{ semaine: 12, realise: false }],
@@ -179,7 +214,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm17', nom: "Physique générale", formateur: 'Chatir Abdellah', vhg: 60,
+      id: 'm17', nom: "Physique générale", formateur: 'Chatir Abdellah', vhg: 60, progress: 50,
       planification: {
         cours: { 3: 3, 4: 3, 5: 3, 6: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3 },
         controles: [],
@@ -187,7 +222,7 @@ export const planningMatières = {
       }
     },
     {
-      id: 'm18', nom: "Ostéologie Axiale", formateur: 'Jaz Abdessamia', vhg: 80,
+      id: 'm18', nom: "Ostéologie Axiale", formateur: 'Jaz Abdessamia', vhg: 80, progress: 28,
       planification: {
         cours: { 6: 3, 7: 3, 8: 3, 9: 3, 10: 6, 11: 6, 12: 6, 13: 6, 14: 6 },
         controles: [],

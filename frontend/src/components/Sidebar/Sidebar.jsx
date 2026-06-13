@@ -1,19 +1,15 @@
 import {
   LayoutDashboard,
-  BookOpen,
-  CalendarDays,
+  Users,
   Settings as SettingsIcon,
-  FileText,
   LogOut
 } from 'lucide-react';
 import './Sidebar.css';
 
 const navItems = [
   { id: 'dashboard', label: 'Tableau de bord', icon: LayoutDashboard },
-  { id: 'courses', label: 'Cours', icon: BookOpen },
-  { id: 'schedule', label: 'Emploi du temps', icon: CalendarDays },
+  { id: 'users', label: 'Utilisateurs', icon: Users },
   { id: 'referentiel', label: 'Référentiel', icon: SettingsIcon },
-  { id: 'rapports', label: 'Rapports', icon: FileText },
 ];
 
 export default function Sidebar({ currentView, setCurrentView }) {
