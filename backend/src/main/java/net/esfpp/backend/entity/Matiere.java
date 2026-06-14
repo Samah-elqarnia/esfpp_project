@@ -1,0 +1,58 @@
+package net.esfpp.backend.entity;
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Matiere {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nom;
+
+    private Integer vhg;
+
+    private String description;
+
+    private Boolean controleRealise;
+
+    private Boolean examenRealise;
+
+    private LocalDate dateControle;
+
+    private LocalDate dateExamen;
+    @CreationTimestamp
+    private LocalDateTime createdAt;
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
+
+    @ManyToOne
+    private Classe classe;
+
+    @OneToMany(
+            mappedBy = "matiere",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<ObjectifPedagogique> objectifs;
+
+    @OneToMany(mappedBy = "matiere")
+    private List<Planification> planifications;
+
+    @OneToMany(mappedBy = "matiere")
+    private List<Affectation> affectations;
+}

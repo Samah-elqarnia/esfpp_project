@@ -1,4 +1,12 @@
+<<<<<<< HEAD
 node_modules
 .idea/
 **/.idea/
 *.iml
+=======
+node_modules
+
+.idea/
+**/.idea/
+*.iml
+>>>>>>> ilyasseDev
