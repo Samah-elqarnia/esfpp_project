@@ -150,10 +150,8 @@ public class BackendApplication {
 
             Planification planification =
                     Planification.builder()
-                            .dateDebut(LocalDate.of(2025, 9, 1))
-                            .dateFin(LocalDate.of(2025, 9, 7))
+                            .date(LocalDate.of(2025, 9, 1))
                             .nbHeures(4)
-                            .commentaire("Introduction")
                             .typeSemaine(TypeSemaine.COURS)
                             .matiere(java)
                             .build();
