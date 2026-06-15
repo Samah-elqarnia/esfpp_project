@@ -44,7 +44,7 @@ public class Utilisateur {
 
     @OneToMany(mappedBy = "createur")
     private List<Utilisateur> utilisateursCrees;
-    @OneToMany(mappedBy = "utilisateur")
+    @OneToMany
     private List<Professeur> professeurs;
     @OneToMany(mappedBy = "utilisateur")
     private List<AnneeAcademique> anneeAcademiqueList;

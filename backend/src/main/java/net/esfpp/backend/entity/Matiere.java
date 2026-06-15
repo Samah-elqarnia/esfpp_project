@@ -1,6 +1,8 @@
 package net.esfpp.backend.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -41,6 +43,7 @@ public class Matiere {
     private LocalDateTime updatedAt;
 
     @ManyToOne
+
     private Classe classe;
 
     @OneToMany(
@@ -54,5 +57,6 @@ public class Matiere {
     private List<Planification> planifications;
 
     @OneToMany(mappedBy = "matiere")
+    @JsonIgnore
     private List<Affectation> affectations;
 }

@@ -1,6 +1,7 @@
 package net.esfpp.backend.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
@@ -34,6 +35,5 @@ public class Affectation {
     private Matiere matiere;
 
     @ManyToOne
-    @JsonIgnore
     private Professeur professeur;
 }

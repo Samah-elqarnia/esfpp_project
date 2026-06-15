@@ -1,5 +1,6 @@
 package net.esfpp.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -34,5 +35,6 @@ public class Classe {
     private Filiere filiere;
 
     @OneToMany(mappedBy = "classe")
+    @JsonIgnore
     private List<Matiere> matieres;
 }
