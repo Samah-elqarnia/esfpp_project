@@ -34,8 +34,7 @@ public class Professeur {
     private LocalDateTime createdAt;
     @UpdateTimestamp
     private LocalDateTime updatedAt;
-    @ManyToOne
-    private Utilisateur utilisateur;
+    
 
     @OneToMany(mappedBy = "professeur")
     private List<Affectation> affectations;

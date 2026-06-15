@@ -28,8 +28,8 @@ public class Matiere {
 
     private String description;
 
-    private Boolean controleRealise;
-
+    private List<Boolean> controleRealise;
+    private int nombreControle;
     private Boolean examenRealise;
 
     private LocalDate dateControle;
