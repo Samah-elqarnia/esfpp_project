@@ -1,5 +1,6 @@
 package net.esfpp.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -27,5 +28,6 @@ public class ObjectifPedagogique {
 
     @ManyToOne
     @JoinColumn(name = "matiere_id")
+    @JsonIgnore
     private Matiere matiere;
 }

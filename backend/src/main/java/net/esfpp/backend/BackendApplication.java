@@ -1,13 +1,166 @@
 package net.esfpp.backend;
 
+import lombok.RequiredArgsConstructor;
+import net.esfpp.backend.entity.*;
+import net.esfpp.backend.repository.*;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+import java.time.LocalDate;
+
 
 @SpringBootApplication
 public class BackendApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(BackendApplication.class, args);
     }
+    @Bean
+    CommandLineRunner initData(
+            UtilisateurRepository utilisateurRepository,
+            AnneeAcademiqueRepository anneeRepository,
+            SemestreRepository semestreRepository,
+            FiliereRepository filiereRepository,
+            ClasseRepository classeRepository,
+            MatiereRepository matiereRepository,
+            ProfesseurRepository professeurRepository,
+            AffectationRepository affectationRepository,
+            PlanificationRepository planificationRepository
+    ) {
+        return args -> {
 
+            if (utilisateurRepository.count() > 0) {
+                return;
+            }
+
+            // ==========================
+            // UTILISATEUR
+            // ==========================
+
+            Utilisateur admin = Utilisateur.builder()
+                    .nom("Admin")
+                    .prenom("System")
+                    .email("admin@test.com")
+                    .motDePasse("123456")
+                    .actif(true)
+                    .role(Role.SUPER_ADMIN)
+                    .build();
+
+            utilisateurRepository.save(admin);
+
+            // ==========================
+            // ANNEE
+            // ==========================
+
+            AnneeAcademique annee =
+                    AnneeAcademique.builder()
+                            .libelle("2025-2026")
+                            .dateDebut(LocalDate.of(2025, 9, 1))
+                            .dateFin(LocalDate.of(2026, 7, 31))
+                            .build();
+
+            anneeRepository.save(annee);
+
+            // ==========================
+            // SEMESTRE
+            // ==========================
+
+            Semestre s1 =
+                    Semestre.builder()
+                            .nom("Semestre 1")
+                            .anneeAcademique(annee)
+                            .build();
+
+            semestreRepository.save(s1);
+
+            // ==========================
+            // FILIERE
+            // ==========================
+
+            Filiere filiere =
+                    Filiere.builder()
+                            .nom("Infirmier Polyvalent")
+                            .description("Formation infirmière")
+                            .semestre(s1)
+                            .build();
+
+            filiereRepository.save(filiere);
+
+            // ==========================
+            // CLASSE
+            // ==========================
+
+            Classe classe =
+                    Classe.builder()
+                            .nom("1ère Année")
+                            .niveau("A1")
+                            .effectif(35)
+                            .filiere(filiere)
+                            .build();
+
+            classeRepository.save(classe);
+
+            // ==========================
+            // MATIERE
+            // ==========================
+
+            Matiere java =
+                    Matiere.builder()
+                            .nom("Anatomie")
+                            .vhg(60)
+                            .description("Cours Anatomie")
+                            .examenRealise(false)
+                            .classe(classe)
+                            .build();
+
+            matiereRepository.save(java);
+
+            // ==========================
+            // PROFESSEUR
+            // ==========================
+
+            Professeur professeur =
+                    Professeur.builder()
+                            .nom("Ahmed")
+                            .prenom("Ali")
+                            .email("ahmed@test.com")
+                            .telephone("0600000000")
+                            .specialite("Anatomie")
+                            .build();
+
+            professeurRepository.save(professeur);
+
+            // ==========================
+            // AFFECTATION
+            // ==========================
+
+            Affectation affectation =
+                    Affectation.builder()
+                            .dateAffectation(LocalDate.now())
+                            .matiere(java)
+                            .professeur(professeur)
+                            .build();
+
+            affectationRepository.save(affectation);
+
+            // ==========================
+            // PLANIFICATION
+            // ==========================
+
+            Planification planification =
+                    Planification.builder()
+                            .dateDebut(LocalDate.of(2025, 9, 1))
+                            .dateFin(LocalDate.of(2025, 9, 7))
+                            .nbHeures(4)
+                            .commentaire("Introduction")
+                            .typeSemaine(TypeSemaine.COURS)
+                            .matiere(java)
+                            .build();
+
+            planificationRepository.save(planification);
+
+            System.out.println("Données de test créées.");
+        };
+    }
 }

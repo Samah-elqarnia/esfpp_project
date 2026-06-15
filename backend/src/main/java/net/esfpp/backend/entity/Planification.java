@@ -1,6 +1,7 @@
 package net.esfpp.backend.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -21,13 +22,10 @@ public class Planification {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private LocalDate dateDebut;
-
-    private LocalDate dateFin;
+    private LocalDate date;
 
     private Integer nbHeures;
 
-    private String commentaire;
     @CreationTimestamp
     private LocalDateTime createdAt;
     @UpdateTimestamp
@@ -37,6 +35,7 @@ public class Planification {
     private TypeSemaine typeSemaine;
 
     @ManyToOne
+    @JsonIgnore
     private Matiere matiere;
 
 }
