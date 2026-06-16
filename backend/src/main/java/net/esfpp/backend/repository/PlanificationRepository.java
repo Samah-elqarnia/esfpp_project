@@ -11,7 +11,7 @@ public interface PlanificationRepository extends JpaRepository<Planification, Lo
 
     List<Planification> findByMatiereId(Long matiereId);
     @Query("""
-        SELECT new backend.dto.ChargeHoraireProfesseurDTO(
+        SELECT new net.esfpp.backend.dto.ChargeHoraireProfesseurDTO(
             p.id,
             CONCAT(p.nom,' ',p.prenom),
             COALESCE(SUM(pl.nbHeures),0)
@@ -20,9 +20,11 @@ public interface PlanificationRepository extends JpaRepository<Planification, Lo
         LEFT JOIN p.affectations a
         LEFT JOIN a.matiere m
         LEFT JOIN m.planifications pl
+        WHERE m.anneeAcademique.id = :anneeId
         GROUP BY p.id, p.nom, p.prenom
         ORDER BY SUM(pl.nbHeures) DESC
 """)
-    List<ChargeHoraireProfesseurDTO> getChargeHoraireParAnnee();
+    List<ChargeHoraireProfesseurDTO> getChargeHoraireParAnnee(Long anneeId);
 }
-// WHERE m.anneeAcademique.id = :anneeId
+
+

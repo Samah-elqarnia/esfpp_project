@@ -10,5 +10,5 @@ public interface PlanificationService {
     Planification create(Planification request);
     Planification update(Long id, Planification request);
     void delete(Long id);
-    List<ChargeHoraireProfesseurDTO> getChargeHoraireParAnnee();
+    List<ChargeHoraireProfesseurDTO> getChargeHoraireParAnnee(Long id);
 }

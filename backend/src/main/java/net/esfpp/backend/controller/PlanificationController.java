@@ -35,9 +35,9 @@ public class PlanificationController {
         return ResponseEntity.noContent()
                 .build();
     }
-    @GetMapping("/charge-horaire")
-    public ResponseEntity<List<ChargeHoraireProfesseurDTO>> getChargeHoraireParAnnee() {
+    @GetMapping("/charge-horaire/{id}")
+    public ResponseEntity<List<ChargeHoraireProfesseurDTO>> getChargeHoraireParAnnee(@PathVariable Long id) {
 
-        return ResponseEntity.ok(planificationService.getChargeHoraireParAnnee());
+        return ResponseEntity.ok(planificationService.getChargeHoraireParAnnee(id));
     }
 }
