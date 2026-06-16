@@ -16,6 +16,7 @@ public class ClasseController {
 
     private final ClasseService classeService;
 
+    
     @GetMapping
     public ResponseEntity<List<Classe>> getAll() {
         return ResponseEntity.ok(classeService.getAllClasses());
