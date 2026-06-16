@@ -1,12 +1,15 @@
 package net.esfpp.backend.service;
 
 import lombok.RequiredArgsConstructor;
+import net.esfpp.backend.dto.ChargeHoraireProfesseurDTO;
 import net.esfpp.backend.entity.Matiere;
 import net.esfpp.backend.entity.Planification;
 import net.esfpp.backend.repository.MatiereRepository;
 import net.esfpp.backend.repository.PlanificationRepository;
 import net.esfpp.backend.repository.UtilisateurRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -60,5 +63,10 @@ public class PlanificationServiceImp implements PlanificationService{
                 .orElseThrow(()-> new RuntimeException("l'utilisateur n'existe pas"));
 
         planificationRepository.delete(planification);
+    }
+    @Override
+    public List<ChargeHoraireProfesseurDTO> getChargeHoraireParAnnee(Long id) {
+
+        return planificationRepository.getChargeHoraireParAnnee(id);
     }
 }

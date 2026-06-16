@@ -107,14 +107,24 @@ public class BackendApplication {
 
             Matiere java =
                     Matiere.builder()
-                            .nom("Anatomie")
+                            .nom("java")
                             .vhg(60)
-                            .description("Cours Anatomie")
+                            .description("Cours java")
                             .examenRealise(false)
                             .classe(classe)
                             .build();
 
             matiereRepository.save(java);
+            Matiere web =
+                    Matiere.builder()
+                            .nom("web")
+                            .vhg(60)
+                            .description("Cours web")
+                            .examenRealise(false)
+                            .classe(classe)
+                            .build();
+
+            matiereRepository.save(web);
 
             // ==========================
             // PROFESSEUR
