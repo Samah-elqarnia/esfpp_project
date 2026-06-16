@@ -30,7 +30,9 @@ public class Matiere {
 
     private String description;
 
+    @ElementCollection
     private List<Boolean> controleRealise;
+
     private int nombreControle;
     private Boolean examenRealise;
 
