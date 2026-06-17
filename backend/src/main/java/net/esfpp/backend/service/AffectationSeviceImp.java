@@ -2,6 +2,7 @@ package net.esfpp.backend.service;
 
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.AffectationDto;
+import net.esfpp.backend.dto.MatiersParProf;
 import net.esfpp.backend.entity.Affectation;
 import net.esfpp.backend.entity.Matiere;
 import net.esfpp.backend.entity.Professeur;
@@ -31,8 +32,15 @@ public class AffectationSeviceImp implements AffectationService{
         return affectationRepository.findById(id).orElseThrow(()-> new RuntimeException("affectation n'est pas existe"));
     }
     @Override
-    public List<Affectation> getAllAffectationByProf(Long id,String annee){
-        return affectationRepository.findByProfesseurIdAndDateAffectation(id,annee);
+    public MatiersParProf getAllAffectationByProf(Long id, String annee){
+        MatiersParProf matiersParProf=new MatiersParProf();
+        matiersParProf.setAffectations(
+                affectationRepository.findByProfesseurIdAndDateAffectation(id,annee)
+        );
+        int vg=affectationRepository.findByProfesseurIdAndDateAffectation(id,annee)
+                .stream().mapToInt(elm->elm.getMatiere().getVhg()).sum();
+        matiersParProf.setVoulumeGlobaleParAnnee(vg);
+        return matiersParProf;
     }
 
     @Override

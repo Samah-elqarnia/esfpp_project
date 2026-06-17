@@ -25,7 +25,7 @@ public class Planification {
     private LocalDate date;
 
     private Integer nbHeures;
-
+    private  boolean seanceRealise=false;
     @CreationTimestamp
     private LocalDateTime createdAt;
     @UpdateTimestamp

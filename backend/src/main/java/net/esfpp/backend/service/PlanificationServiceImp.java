@@ -10,6 +10,7 @@ import net.esfpp.backend.repository.PlanificationRepository;
 import net.esfpp.backend.repository.UtilisateurRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -19,7 +20,16 @@ public class PlanificationServiceImp implements PlanificationService{
 
     private final MatiereRepository matiereRepository;
 
-    private final UtilisateurRepository utilisateurRepository;
+
+    @Override
+    public void updetAll() {
+        planificationRepository.findAll().stream().forEach((elm)->{
+            if(elm.getDate().plusDays(7).isAfter(LocalDate.now())){
+                elm.setSeanceRealise(true);
+            }
+        });
+    }
+
     @Override
     public Planification create(Planification request) {
         Matiere matiere = matiereRepository.findById(

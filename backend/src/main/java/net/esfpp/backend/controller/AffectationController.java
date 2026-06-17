@@ -2,6 +2,7 @@ package net.esfpp.backend.controller;
 
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.AffectationDto;
+import net.esfpp.backend.dto.MatiersParProf;
 import net.esfpp.backend.entity.Affectation;
 import net.esfpp.backend.service.AffectationSeviceImp;
 import org.springframework.http.HttpStatus;
@@ -27,8 +28,8 @@ public class AffectationController {
 
         return ResponseEntity.ok(affectationSeviceImp.getAffectationById(id));
     }
-    @GetMapping("/professeur/{id}")
-    public ResponseEntity<List<Affectation>> getAllAffectationProf(@RequestParam  Long id,@RequestParam String annee) {
+    @GetMapping("/professeur/")
+    public ResponseEntity<MatiersParProf> getAllAffectationProf(@RequestParam  Long id, @RequestParam String annee) {
 
         return ResponseEntity.ok(affectationSeviceImp.getAllAffectationByProf(id,annee));
     }
@@ -38,10 +39,11 @@ public class AffectationController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(affectationSeviceImp.createAffectation(request));
     }
-    @PutMapping("/")
-    public ResponseEntity<Affectation> updatt(@PathVariable  Long id,@RequestBody AffectationDto request) {
+    @PutMapping("/{id}")
+    public ResponseEntity<Affectation> updatt(@PathVariable  Long professeurId,@RequestBody AffectationDto request) {
 
-        return ResponseEntity.ok(affectationSeviceImp.updetAffectation(id,request));
+        return ResponseEntity.ok(affectationSeviceImp.updetAffectation(professeurId,request));
+
     }
 
     @DeleteMapping("/{id}")

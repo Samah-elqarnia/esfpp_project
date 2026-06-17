@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface PlanificationService {
 
+    void updetAll();
     Planification create(Planification request);
     Planification update(Long id, Planification request);
     void delete(Long id);
