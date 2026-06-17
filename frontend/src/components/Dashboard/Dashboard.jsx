@@ -1,18 +1,92 @@
-import { useState, useMemo } from 'react';
-import { filieres, semestres, planningMatières, vacances } from '../../data/mockData';
+import { useEffect, useMemo, useState } from 'react';
+import { filieres, semestres, anneesAcademiques, planningMatières, vacances } from '../../data/mockData';
 import './Dashboard.css';
+
+function getAcademicYearId() {
+  const now = new Date();
+  const isAfterSecondWeekOfSeptember = now.getMonth() > 8 || (now.getMonth() === 8 && now.getDate() >= 8);
+  const year = isAfterSecondWeekOfSeptember ? now.getFullYear() : now.getFullYear() - 1;
+  return `${year}-${year + 1}`;
+}
+
+function getAcademicYearLabel(id) {
+  return anneesAcademiques.find((year) => year.id === id)?.libelle || id;
+}
+
+function getModuleTotalHours(matiere) {
+  return Object.values(matiere.planification.cours).reduce((sum, value) => sum + value, 0);
+}
+
+function getControleAlert(matiere) {
+  const totalHours = getModuleTotalHours(matiere);
+  const controleCount = matiere.planification.controles.length;
+  const requiredControls = Math.max(1, Math.ceil(totalHours / 30));
+  const ruleViolated = totalHours > 0 && controleCount < requiredControls;
+
+  if (!ruleViolated) return null;
+
+  return {
+    id: `controle-${matiere.id}`,
+    type: 'warning',
+    title: 'Contrôle manquant',
+    message: `Le module "${matiere.nom}" affiche ${totalHours} heures de cours pour ${controleCount} contrôle(s). Un contrôle est attendu toutes les 30 heures.`
+  };
+}
+
+function getProgressAlert(matiere) {
+  const progress = matiere.progress ?? 0;
+  const hasExam = matiere.planification.examens.length > 0;
+  const examRealised = matiere.planification.examens.every((examen) => examen.realise);
+
+  if (progress >= 75 && hasExam && !examRealised) {
+    return {
+      id: `exam-${matiere.id}`,
+      type: 'danger',
+      title: 'Examen attendu',
+      message: `Le module "${matiere.nom}" a atteint ${progress}% de complétion. Un examen doit être programmé ou validé.`
+    };
+  }
+
+  if (progress < 40) {
+    return {
+      id: `delay-${matiere.id}`,
+      type: 'warning',
+      title: 'Retard de progression',
+      message: `Le module "${matiere.nom}" est en retard avec seulement ${progress}% de progression.`
+    };
+  }
+
+  return null;
+}
 
 export default function Dashboard() {
   const [selectedFiliere, setSelectedFiliere] = useState('');
   const [selectedPromotion, setSelectedPromotion] = useState('');
   const [selectedSemestre, setSelectedSemestre] = useState('');
+  const [selectedAcademicYear, setSelectedAcademicYear] = useState('');
+  const [selectedTeacher, setSelectedTeacher] = useState('');
   const [planningData, setPlanningData] = useState(null);
   const [localPlanningOverrides, setLocalPlanningOverrides] = useState({});
+  const [dismissedAlerts, setDismissedAlerts] = useState([]);
 
   const availablePromotions = useMemo(() => {
     if (!selectedFiliere) return [];
-    return filieres.find(f => f.id === selectedFiliere)?.promotions || [];
+    return filieres.find((f) => f.id === selectedFiliere)?.promotions || [];
   }, [selectedFiliere]);
+
+  const availableTeachers = useMemo(() => {
+    const set = new Set();
+    Object.values(planningMatières).flat().forEach((m) => set.add(m.formateur));
+    return Array.from(set).sort();
+  }, []);
+
+  useEffect(() => {
+    if (!selectedAcademicYear) {
+      const defaultYear = getAcademicYearId();
+      const year = anneesAcademiques.find((item) => item.libelle === defaultYear) || anneesAcademiques[0];
+      setSelectedAcademicYear(year?.id ?? '');
+    }
+  }, [selectedAcademicYear]);
 
   const handleShowPlanning = () => {
     if (selectedFiliere && selectedPromotion && selectedSemestre) {
@@ -23,13 +97,14 @@ export default function Dashboard() {
         vacances: vacances[key] || []
       });
       setLocalPlanningOverrides({});
+      setDismissedAlerts([]);
     }
   };
 
   const toggleRealise = (matiereId, type, semaineIndex) => {
-    setLocalPlanningOverrides(prev => {
+    setLocalPlanningOverrides((prev) => {
       const key = `${matiereId}_${type}_${semaineIndex}`;
-      const currentState = prev[key] !== undefined ? prev[key] : false; // false = not overridden yet
+      const currentState = prev[key] !== undefined ? prev[key] : false;
       return { ...prev, [key]: !currentState };
     });
   };
@@ -42,42 +117,114 @@ export default function Dashboard() {
     return element.realise;
   };
 
+  const filteredMatieres = useMemo(() => {
+    if (!planningData) return [];
+    return planningData.matieres.filter((matiere) =>
+      !selectedTeacher || matiere.formateur === selectedTeacher
+    );
+  }, [planningData, selectedTeacher]);
+
+  const alerts = useMemo(() => {
+    if (!planningData) return [];
+
+    const derivedAlerts = [];
+    filteredMatieres.forEach((matiere) => {
+      const controleAlert = getControleAlert(matiere);
+      const progressAlert = getProgressAlert(matiere);
+      if (controleAlert) derivedAlerts.push(controleAlert);
+      if (progressAlert) derivedAlerts.push(progressAlert);
+    });
+
+    return derivedAlerts.filter((alert) => !dismissedAlerts.includes(alert.id));
+  }, [filteredMatieres, planningData, dismissedAlerts]);
+
+  const closeAlert = (alertId) => {
+    setDismissedAlerts((prev) => [...prev, alertId]);
+  };
+
+  const currentAcademicYear = getAcademicYearLabel(selectedAcademicYear);
+
   return (
     <div className="dashboard-container">
       <div className="filter-bar">
-        <select 
-          value={selectedFiliere} 
+        <select
+          value={selectedFiliere}
           onChange={(e) => {
             setSelectedFiliere(e.target.value);
             setSelectedPromotion('');
           }}
         >
           <option value="">Filière ▾</option>
-          {filieres.map(f => <option key={f.id} value={f.id}>{f.nom}</option>)}
+          {filieres.map((f) => (
+            <option key={f.id} value={f.id}>{f.nom}</option>
+          ))}
         </select>
 
-        <select 
-          value={selectedPromotion} 
+        <select
+          value={selectedPromotion}
           onChange={(e) => setSelectedPromotion(e.target.value)}
           disabled={!selectedFiliere}
         >
           <option value="">Promotion / Classe ▾</option>
-          {availablePromotions.map(p => <option key={p} value={p}>{p}</option>)}
+          {availablePromotions.map((p) => (
+            <option key={p} value={p}>{p}</option>
+          ))}
         </select>
 
-        <select 
-          value={selectedSemestre} 
+        <select
+          value={selectedSemestre}
           onChange={(e) => setSelectedSemestre(e.target.value)}
           disabled={!selectedPromotion}
         >
           <option value="">Semestre ▾</option>
-          {semestres.map(s => <option key={s.id} value={s.id}>{s.nom}</option>)}
+          {semestres.map((s) => (
+            <option key={s.id} value={s.id}>{s.nom}</option>
+          ))}
+        </select>
+
+        <select
+          value={selectedAcademicYear}
+          onChange={(e) => setSelectedAcademicYear(e.target.value)}
+        >
+          <option value="">Année universitaire ▾</option>
+          {anneesAcademiques.map((year) => (
+            <option key={year.id} value={year.id}>{year.libelle}</option>
+          ))}
+        </select>
+
+        <select
+          value={selectedTeacher}
+          onChange={(e) => setSelectedTeacher(e.target.value)}
+        >
+          <option value="">Filtrer par enseignant ▾</option>
+          {availableTeachers.map((teacher) => (
+            <option key={teacher} value={teacher}>{teacher}</option>
+          ))}
         </select>
 
         <button className="btn-primary" onClick={handleShowPlanning}>
           Afficher le planning
         </button>
       </div>
+
+      <div className="dashboard-note">
+        <span>Affichage par semaine, semaine de référence : lundi.</span>
+        <span>Année académique sélectionnée : {currentAcademicYear || 'Auto-détectée selon la 2ᵉ semaine de septembre'}.</span>
+      </div>
+
+      {planningData && alerts.length > 0 && (
+        <div className="dashboard-alerts">
+          {alerts.map((alert) => (
+            <div key={alert.id} className={`alert-card alert-${alert.type}`}>
+              <div>
+                <strong>{alert.title}</strong>
+                <p>{alert.message}</p>
+              </div>
+              <button className="alert-close" onClick={() => closeAlert(alert.id)}>Fermer</button>
+            </div>
+          ))}
+        </div>
+      )}
 
       {planningData && (
         <div className="planning-section">
@@ -94,10 +241,8 @@ export default function Dashboard() {
               <thead>
                 <tr className="month-row">
                   <th colSpan="4">Matière</th>
-                  <th colSpan="5">Septembre</th>
-                  <th colSpan="4">Octobre</th>
-                  <th colSpan="4">Novembre</th>
-                  <th colSpan="4">Décembre</th>
+                  <th colSpan="17">Semaines</th>
+                  <th rowSpan="2">Progression</th>
                 </tr>
                 <tr className="week-row">
                   <th>#</th>
@@ -110,35 +255,29 @@ export default function Dashboard() {
                 </tr>
               </thead>
               <tbody>
-                {planningData.matieres.map((m, index) => {
-                  let exaRealisesCount = 0;
-                  let ccRealisesCount = 0;
-
+                {filteredMatieres.map((m, index) => {
                   return (
                     <tr key={m.id}>
                       <td>{index + 1}</td>
                       <td>{m.nom}</td>
                       <td>{m.formateur}</td>
                       <td>{m.vhg}h</td>
-                      
                       {Array.from({ length: 17 }).map((_, i) => {
                         const semaine = i + 1;
                         const isVacance = planningData.vacances.includes(semaine);
-                        
                         if (isVacance) {
                           return <td key={semaine} className="cell cell-vac">VAC</td>;
                         }
 
                         const coursHours = m.planification.cours[semaine];
-                        const controle = m.planification.controles.find(c => c.semaine === semaine);
-                        const examen = m.planification.examens.find(e => e.semaine === semaine);
+                        const controle = m.planification.controles.find((c) => c.semaine === semaine);
+                        const examen = m.planification.examens.find((e) => e.semaine === semaine);
 
                         if (examen) {
                           const realise = isRealise(m, 'examens', examen, semaine);
-                          if (realise) exaRealisesCount++;
                           return (
-                            <td 
-                              key={semaine} 
+                            <td
+                              key={semaine}
                               className={`cell cell-clickable ${realise ? 'cell-exa-realise' : 'cell-exa-non-realise'}`}
                               onClick={() => toggleRealise(m.id, 'examens', semaine)}
                               title="Cliquer pour marquer comme réalisé / annuler"
@@ -150,10 +289,9 @@ export default function Dashboard() {
 
                         if (controle) {
                           const realise = isRealise(m, 'controles', controle, semaine);
-                          if (realise) ccRealisesCount++;
                           return (
-                            <td 
-                              key={semaine} 
+                            <td
+                              key={semaine}
                               className={`cell cell-clickable ${realise ? 'cell-cc-realise' : 'cell-cc'}`}
                               onClick={() => toggleRealise(m.id, 'controles', semaine)}
                               title="Cliquer pour marquer comme réalisé / annuler"
@@ -169,24 +307,31 @@ export default function Dashboard() {
 
                         return <td key={semaine} className="cell cell-empty"></td>;
                       })}
+                      <td className="progress-cell">
+                        <div className="progress-track">
+                          <div className="progress-fill" style={{ width: `${m.progress ?? 0}%` }}></div>
+                        </div>
+                        <span>{m.progress ?? 0}%</span>
+                      </td>
                     </tr>
                   );
                 })}
-                {planningData.matieres.length === 0 && (
+                {filteredMatieres.length === 0 && (
                   <tr>
-                    <td colSpan={21} style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
-                      Aucune donnée de planification pour cette sélection.
+                    <td colSpan={22} style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
+                      Aucune matière ne correspond à cette sélection.
                     </td>
                   </tr>
                 )}
               </tbody>
             </table>
           </div>
-          
+
           <div className="planning-summary">
             {planningData.matieres.length > 0 && (
               <>
                 <span>Vacances: {planningData.vacances.length} semaines</span>
+                <span>{filteredMatieres.length} matière(s) affichée(s)</span>
               </>
             )}
           </div>

@@ -51,3 +51,4 @@ public class AffectationController {
         return ResponseEntity.noContent().build();
     }
 }
+

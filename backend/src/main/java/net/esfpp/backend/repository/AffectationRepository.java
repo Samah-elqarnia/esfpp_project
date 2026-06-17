@@ -12,3 +12,4 @@ public interface AffectationRepository extends JpaRepository<Affectation,Long> {
 
     boolean existsByMatiereId(Long matiereId);
 }
+

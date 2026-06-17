@@ -8,10 +8,6 @@ export default function Header({ title }) {
         <h2>{title}</h2>
       </div>
       <div className="header-actions">
-        <div className="search-bar">
-          <Search size={18} className="search-icon" />
-          <input type="text" placeholder="Rechercher..." />
-        </div>
         <div className="academic-year-badge">
           Année 2025-2026
         </div>
