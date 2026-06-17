@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface AffectationService {
     List<Affectation> getAllAffectation();
-    List<Affectation> getAllAffectationByProf(Long id);
+    List<Affectation> getAllAffectationByProf(Long id,String annee);
     Affectation getAffectationById(Long id);
 
     Affectation createAffectation(AffectationDto request);

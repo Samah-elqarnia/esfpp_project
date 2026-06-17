@@ -28,9 +28,9 @@ public class AffectationController {
         return ResponseEntity.ok(affectationSeviceImp.getAffectationById(id));
     }
     @GetMapping("/professeur/{id}")
-    public ResponseEntity<List<Affectation>> getAllAffectationProf(@PathVariable Long id) {
+    public ResponseEntity<List<Affectation>> getAllAffectationProf(@RequestParam  Long id,@RequestParam String annee) {
 
-        return ResponseEntity.ok(affectationSeviceImp.getAllAffectationByProf(id));
+        return ResponseEntity.ok(affectationSeviceImp.getAllAffectationByProf(id,annee));
     }
 
     @PostMapping
@@ -38,8 +38,8 @@ public class AffectationController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(affectationSeviceImp.createAffectation(request));
     }
-    @PutMapping("/{id}")
-    public ResponseEntity<Affectation> updatt(@PathVariable Long id,@RequestBody AffectationDto request) {
+    @PutMapping("/")
+    public ResponseEntity<Affectation> updatt(@PathVariable  Long id,@RequestBody AffectationDto request) {
 
         return ResponseEntity.ok(affectationSeviceImp.updetAffectation(id,request));
     }

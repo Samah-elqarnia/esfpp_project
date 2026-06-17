@@ -6,4 +6,5 @@ import lombok.Data;
 public class AffectationDto {
     private Long profId;
     private Long matiereId;
+    private String anneeAffectation;
 }

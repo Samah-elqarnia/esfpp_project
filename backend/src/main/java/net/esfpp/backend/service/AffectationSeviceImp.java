@@ -31,8 +31,8 @@ public class AffectationSeviceImp implements AffectationService{
         return affectationRepository.findById(id).orElseThrow(()-> new RuntimeException("affectation n'est pas existe"));
     }
     @Override
-    public List<Affectation> getAllAffectationByProf(Long id){
-        return affectationRepository.findByProfesseurId(id);
+    public List<Affectation> getAllAffectationByProf(Long id,String annee){
+        return affectationRepository.findByProfesseurIdAndDateAffectation(id,annee);
     }
 
     @Override
@@ -49,7 +49,7 @@ public class AffectationSeviceImp implements AffectationService{
         }
 
         Affectation affectation = Affectation.builder()
-                        .dateAffectation(LocalDate.now())
+                        .dateAffectation(request.getAnneeAffectation())
                         .professeur(professeur)
                         .matiere(matiere)
                         .build();

@@ -147,7 +147,7 @@ public class BackendApplication {
 
             Affectation affectation =
                     Affectation.builder()
-                            .dateAffectation(LocalDate.now())
+                            .dateAffectation("2025/2026")
                             .matiere(java)
                             .professeur(professeur)
                             .build();
@@ -169,6 +169,7 @@ public class BackendApplication {
             planificationRepository.save(planification);
 
             System.out.println("Données de test créées.");
+
         };
     }
 }

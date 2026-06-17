@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface AffectationRepository extends JpaRepository<Affectation,Long> {
-    List<Affectation> findByProfesseurId(Long professeurId);
+    List<Affectation> findByProfesseurIdAndDateAffectation(Long professeurId,String annee);
 
     List<Affectation> findByMatiereId(Long matiereId);
 

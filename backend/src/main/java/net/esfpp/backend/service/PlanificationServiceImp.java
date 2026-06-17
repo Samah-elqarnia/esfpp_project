@@ -64,9 +64,4 @@ public class PlanificationServiceImp implements PlanificationService{
 
         planificationRepository.delete(planification);
     }
-    @Override
-    public List<ChargeHoraireProfesseurDTO> getChargeHoraireParAnnee(Long id) {
-
-        return planificationRepository.getChargeHoraireParAnnee(id);
-    }
 }
