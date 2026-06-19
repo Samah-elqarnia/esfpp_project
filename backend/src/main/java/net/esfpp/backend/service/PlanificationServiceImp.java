@@ -67,6 +67,6 @@ public class PlanificationServiceImp implements PlanificationService{
     @Override
     public List<ChargeHoraireProfesseurDTO> getChargeHoraireParAnnee(Long id) {
 
-        return planificationRepository.getChargeHoraireParAnnee(id);
+        return null;//planificationRepository.getChargeHoraireParAnnee(id);
     }
 }
