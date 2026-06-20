@@ -36,9 +36,6 @@ public class Matiere {
     private int nombreControle;
     private Boolean examenRealise;
 
-    private LocalDate dateControle;
-
-    private LocalDate dateExamen;
     @CreationTimestamp
     private LocalDateTime createdAt;
     @UpdateTimestamp

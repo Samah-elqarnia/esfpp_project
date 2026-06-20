@@ -38,8 +38,6 @@ public class MatiereServiceImp implements MatiereService {
         existingMatiere.setDescription(matiereDetails.getDescription());
         existingMatiere.setNombreControle(matiereDetails.getNombreControle());
         existingMatiere.setExamenRealise(matiereDetails.getExamenRealise());
-        existingMatiere.setDateControle(matiereDetails.getDateControle());
-        existingMatiere.setDateExamen(matiereDetails.getDateExamen());
         existingMatiere.setClasse(matiereDetails.getClasse());
 
         if (matiereDetails.getControleRealise() != null) {

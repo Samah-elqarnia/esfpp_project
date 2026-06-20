@@ -3,6 +3,7 @@ package net.esfpp.backend;
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.entity.*;
 import net.esfpp.backend.repository.*;
+import net.esfpp.backend.service.AnneeAcadServiceImp;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -26,7 +27,8 @@ public class BackendApplication {
             MatiereRepository matiereRepository,
             ProfesseurRepository professeurRepository,
             AffectationRepository affectationRepository,
-            PlanificationRepository planificationRepository
+            PlanificationRepository planificationRepository,
+            AnneeAcadServiceImp anneeAcadServiceImp
     ) {
         return args -> {
 
@@ -55,9 +57,9 @@ public class BackendApplication {
 
             AnneeAcademique annee =
                     AnneeAcademique.builder()
-                            .libelle("2025-2026")
-                            .dateDebut(LocalDate.of(2025, 9, 1))
-                            .dateFin(LocalDate.of(2026, 7, 31))
+                            .libelle("2024-2025")
+                            .dateDebut(LocalDate.of(2024, 9, 1))
+                            .dateFin(LocalDate.of(2025, 7, 31))
                             .build();
 
             anneeRepository.save(annee);
@@ -68,11 +70,17 @@ public class BackendApplication {
 
             Semestre s1 =
                     Semestre.builder()
-                            .nom("Semestre 1")
+                            .nom("S1")
+                            .anneeAcademique(annee)
+                            .build();
+            Semestre s2 =
+                    Semestre.builder()
+                            .nom("S2")
                             .anneeAcademique(annee)
                             .build();
 
             semestreRepository.save(s1);
+            semestreRepository.save(s2);
 
             // ==========================
             // FILIERE
