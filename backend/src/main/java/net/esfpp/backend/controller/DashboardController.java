@@ -2,6 +2,7 @@ package net.esfpp.backend.controller;
 
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.AlerteDTO;
+import net.esfpp.backend.dto.ChargeHoraireProfesseurDTO;
 import net.esfpp.backend.dto.DashboardDetailsDTO;
 import net.esfpp.backend.service.DashbordService;
 import org.springframework.http.ResponseEntity;
@@ -34,5 +35,9 @@ public class DashboardController {
             @RequestParam(required = false) Long semestreId) {
 
         return ResponseEntity.ok(dashboardService.getDashboardDetails(filiereId, semestreId));
+    }
+    @GetMapping("/professeurs/charges-horaires")
+    public ResponseEntity<List<ChargeHoraireProfesseurDTO>> getChargesHoraires() {
+        return ResponseEntity.ok(dashboardService.getChargeHoraireGlobale());
     }
 }

@@ -23,4 +23,9 @@ public interface AffectationRepository extends JpaRepository<Affectation,Long> {
             "(:filiereId IS NULL OR a.matiere.classe.filiere.id = :filiereId) " +
             "AND (:semestreId IS NULL OR a.matiere.classe.filiere.semestre.id = :semestreId)")
     long countDistinctProfesseursFiltre(@Param("filiereId") Long filiereId, @Param("semestreId") Long semestreId);
+
+    // Calcule la somme du VHG de toutes les matières affectées à un professeur spécifique
+    @Query("SELECT COALESCE(SUM(a.matiere.vhg), 0) " +
+            "FROM Affectation a WHERE a.professeur.id = :professeurId")
+    long sumChargeHoraireByProfesseurId(@Param("professeurId") Long professeurId);
 }

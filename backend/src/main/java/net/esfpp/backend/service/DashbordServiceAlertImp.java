@@ -2,8 +2,10 @@ package net.esfpp.backend.service;
 
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.AlerteDTO;
+import net.esfpp.backend.dto.ChargeHoraireProfesseurDTO;
 import net.esfpp.backend.dto.DashboardDetailsDTO;
 import net.esfpp.backend.entity.Matiere;
+import net.esfpp.backend.entity.Professeur;
 import net.esfpp.backend.repository.AffectationRepository;
 import net.esfpp.backend.repository.MatiereRepository;
 import net.esfpp.backend.repository.PlanificationRepository;
@@ -98,5 +100,28 @@ public class DashbordServiceAlertImp implements DashbordService{
                 .examensNonRealises(examensNonRealises)
                 .heuresTotales(heuresTotales)
                 .build();
+    }
+
+    @Override
+    public List<ChargeHoraireProfesseurDTO> getChargeHoraireGlobale() {
+        // 1. Récupérer tous les profs
+        List<Professeur> professeurs = professeurRepository.findAll();
+
+        // 2. Préparer notre liste de réponse
+        List<ChargeHoraireProfesseurDTO> chargesHoraires = new ArrayList<>();
+
+        // 3. Boucler sur chaque prof pour calculer ses heures
+        for (Professeur prof : professeurs) {
+            long heures = affectationRepository.sumChargeHoraireByProfesseurId(prof.getId());
+
+            // On construit le DTO et on l'ajoute à la liste
+            chargesHoraires.add(ChargeHoraireProfesseurDTO.builder()
+                    .professeurId(prof.getId())
+                    .nomProfesseur(prof.getNom())
+                    .heuresAssignees(heures)
+                    .build());
+        }
+
+        return chargesHoraires;
     }
 }
