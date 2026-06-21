@@ -2,13 +2,25 @@ package net.esfpp.backend.repository;
 
 import net.esfpp.backend.entity.Affectation;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
 public interface AffectationRepository extends JpaRepository<Affectation,Long> {
     List<Affectation> findByProfesseurId(Long professeurId);
 
-    List<Affectation> findByMatiereId(Long matiereId);
-
     boolean existsByMatiereId(Long matiereId);
+
+
+    @Query("SELECT COUNT(a) FROM Affectation a WHERE " +
+            "(:filiereId IS NULL OR a.matiere.classe.filiere.id = :filiereId) " +
+            "AND (:semestreId IS NULL OR a.matiere.classe.filiere.semestre.id = :semestreId)")
+    long countAffectationsFiltre(@Param("filiereId") Long filiereId, @Param("semestreId") Long semestreId);
+
+    // Compter les professeurs uniques qui ont une affectation dans cette filière/semestre
+    @Query("SELECT COUNT(DISTINCT a.professeur) FROM Affectation a WHERE " +
+            "(:filiereId IS NULL OR a.matiere.classe.filiere.id = :filiereId) " +
+            "AND (:semestreId IS NULL OR a.matiere.classe.filiere.semestre.id = :semestreId)")
+    long countDistinctProfesseursFiltre(@Param("filiereId") Long filiereId, @Param("semestreId") Long semestreId);
 }

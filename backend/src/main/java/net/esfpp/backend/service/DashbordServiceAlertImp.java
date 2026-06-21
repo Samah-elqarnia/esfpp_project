@@ -2,6 +2,7 @@ package net.esfpp.backend.service;
 
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.AlerteDTO;
+import net.esfpp.backend.dto.DashboardDetailsDTO;
 import net.esfpp.backend.entity.Matiere;
 import net.esfpp.backend.repository.AffectationRepository;
 import net.esfpp.backend.repository.MatiereRepository;
@@ -17,6 +18,9 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class DashbordServiceAlertImp implements DashbordService{
     private final MatiereRepository matiereRepository;
+    private final ProfesseurRepository professeurRepository;
+    private final AffectationRepository affectationRepository;
+    private final PlanificationRepository planificationRepository;
 
     @Override
     public List<AlerteDTO> getAlertesExamens() {
@@ -45,5 +49,54 @@ public class DashbordServiceAlertImp implements DashbordService{
             }
         }
         return alertes;
+    }
+
+
+    @Override
+    public DashboardDetailsDTO getDashboardDetails(Long filiereId, Long semestreId) {
+
+        long nbProfesseurs;
+        if (filiereId == null && semestreId == null) {
+            // Si aucun filtre n'est appliqué, on affiche tous les profs inscrits dans l'école
+            nbProfesseurs = professeurRepository.count();
+        } else {
+            // S'il y a un filtre, on ne compte que les profs qui enseignent VRAIMENT dans cette filière/semestre
+            nbProfesseurs = affectationRepository.countDistinctProfesseursFiltre(filiereId, semestreId);
+        }
+
+        // 2. Affectations et Planifications avec filtres !
+        long nbAffectations = affectationRepository.countAffectationsFiltre(filiereId, semestreId);
+        long nbPlanifications = planificationRepository.countPlanificationsFiltre(filiereId, semestreId);
+
+        // ... LE RESTE DU CODE RESTE EXACTEMENT LE MÊME ...
+
+        long nbMatieres = matiereRepository.findAllWithFilters(filiereId, semestreId).size();
+        long matieresSansProf = matiereRepository.countMatieresSansProfFiltre(filiereId, semestreId);
+        long examensNonRealises = matiereRepository.countExamensNonRealisesFiltre(filiereId, semestreId);
+        long heuresTotales = matiereRepository.sumVolumeHoraireGlobalFiltre(filiereId, semestreId);
+
+        // Calcul des contrôles non réalisés (seulement sur les matières filtrées)
+        long controlesNonRealises = 0;
+        List<Matiere> matieresFiltrees = matiereRepository.findAllWithFilters(filiereId, semestreId);
+        for (Matiere m : matieresFiltrees) {
+            long controlesFaits = 0;
+            if (m.getControleRealise() != null) {
+                controlesFaits = m.getControleRealise().stream().filter(b -> b != null && b).count();
+            }
+            if (m.getNombreControle() > controlesFaits) {
+                controlesNonRealises += (m.getNombreControle() - controlesFaits);
+            }
+        }
+
+        return DashboardDetailsDTO.builder()
+                .nbProfesseurs(nbProfesseurs)
+                .nbMatieres(nbMatieres)
+                .nbAffectations(nbAffectations)
+                .nbPlanifications(nbPlanifications)
+                .matieresSansProf(matieresSansProf)
+                .controlesNonRealises(controlesNonRealises)
+                .examensNonRealises(examensNonRealises)
+                .heuresTotales(heuresTotales)
+                .build();
     }
 }
