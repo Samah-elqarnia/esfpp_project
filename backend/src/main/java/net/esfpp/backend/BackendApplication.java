@@ -57,7 +57,7 @@ public class BackendApplication {
 
             AnneeAcademique annee =
                     AnneeAcademique.builder()
-                            .libelle("2024-2025")
+                            .libelle("2023-2024")
                             .dateDebut(LocalDate.of(2024, 9, 1))
                             .dateFin(LocalDate.of(2025, 7, 31))
                             .build();
@@ -70,12 +70,12 @@ public class BackendApplication {
 
             Semestre s1 =
                     Semestre.builder()
-                            .nom("S1")
+                            .nom(TypeSemistre.SEMISTRE_2)
                             .anneeAcademique(annee)
                             .build();
             Semestre s2 =
                     Semestre.builder()
-                            .nom("S2")
+                            .nom(TypeSemistre.SEMISTRE_1)
                             .anneeAcademique(annee)
                             .build();
 

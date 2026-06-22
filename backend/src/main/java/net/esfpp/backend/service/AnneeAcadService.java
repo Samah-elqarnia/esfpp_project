@@ -5,4 +5,5 @@ import net.esfpp.backend.entity.AnneeAcademique;
 
 public interface AnneeAcadService {
     AnneeAcademique dupliquerAnnee() ;
+    void deleteAnneAcadimique(Long id);
 }

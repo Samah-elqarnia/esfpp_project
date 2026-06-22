@@ -17,7 +17,7 @@ import java.util.Map;
 @Service
 @Transactional
 @RequiredArgsConstructor
-public class AnneeAcadServiceImp {
+public class AnneeAcadServiceImp implements AnneeAcadService{
     private final AnneeAcademiqueRepository anneeAcademiqueRepository;
     private final SemestreRepository semestreRepository;
     private final FiliereRepository filiereRepository;
@@ -25,6 +25,8 @@ public class AnneeAcadServiceImp {
     private final MatiereRepository matiereRepository;
     private final AffectationRepository affectationRepository;
     private final PlanificationRepository planificationRepository;
+
+    // géniration créer nouvelle label
     private String genererNouveauLibelle(String ancienLibelle) {
 
         String[] parties = ancienLibelle.split("-");
@@ -34,8 +36,9 @@ public class AnneeAcadServiceImp {
 
         return (debut + 1) + "-" + (fin + 1);
     }
+    //création de 1er lundi
     private LocalDate premierLundi(){
-        return LocalDate.of(2025, // année courante
+        return LocalDate.of(LocalDate.now().getYear(), // année courante
                 9,                         // septembre
                 1                          // premier jour du mois
         ).with(TemporalAdjusters.firstInMonth(DayOfWeek.MONDAY));
@@ -43,8 +46,7 @@ public class AnneeAcadServiceImp {
     public AnneeAcademique dupliquerAnnee() {
         LocalDate premierLundi = this.premierLundi();
 
-        AnneeAcademique ancienneAnnee = anneeAcademiqueRepository.findTopByOrderByIdDesc()
-                            .orElseThrow(() -> new RuntimeException("Aucune année académique trouvée"));
+        AnneeAcademique ancienneAnnee = anneeAcademiqueRepository.findTopByOrderByIdDesc().orElseThrow(() -> new RuntimeException("Aucune année académique trouvée"));
 
         // 1. Nouvelle année
         AnneeAcademique nouvelleAnnee = new AnneeAcademique();
@@ -77,7 +79,7 @@ public class AnneeAcadServiceImp {
             nouveau.setNom(ancien.getNom());
             nouveau.setAnneeAcademique(nouvelleAnnee);
             LocalDate dateFinS1=premierLundi.plusWeeks(24);
-            if(ancien.getNom().equals("S1")){
+            if(ancien.getNom().equals("Semistre 1")){
                 nouveau.setDateDebut(premierLundi);
                 nouveau.setDateFin(dateFinS1);
             }else{
@@ -108,7 +110,7 @@ public class AnneeAcadServiceImp {
             nouvelle.setSemestre(semestreMap.get(ancienne.getSemestre().getId()));
 
             nouvelle = filiereRepository.save(nouvelle);
-
+            semestreMap.get(ancienne.getSemestre().getId()).getFilieres().add(nouvelle);
             filiereMap.put(ancienne.getId(), nouvelle);
         }
 
@@ -132,6 +134,7 @@ public class AnneeAcadServiceImp {
             nouvelle.setEffectif(ancienne.getEffectif());
 
             nouvelle = classeRepository.save(nouvelle);
+            filiereMap.get(ancienne.getFiliere().getId()).getClasses().add(nouvelle);
 
             classeMap.put(ancienne.getId(), nouvelle);
         }
@@ -161,6 +164,7 @@ public class AnneeAcadServiceImp {
             nouvelle.setExamenRealise(false);
 
             nouvelle = matiereRepository.save(nouvelle);
+            classeMap.get(ancienne.getClasse().getId()).getMatieres().add(nouvelle);
 
             matiereMap.put(ancienne.getId(), nouvelle);
         }
@@ -187,7 +191,8 @@ public class AnneeAcadServiceImp {
 
             nouvelle.setMatiere(matiereMap.get(ancienne.getMatiere().getId()));
 
-            affectationRepository.save(nouvelle);
+            nouvelle=affectationRepository.save(nouvelle);
+            matiereMap.get(ancienne.getMatiere().getId()).getAffectations().add(nouvelle);
         }
 
         // ==========================
@@ -198,7 +203,6 @@ public class AnneeAcadServiceImp {
 
         int conteruWeek=0;
         for (Planification ancienne : anciennesPlanifications) {
-
 
             if (!matiereMap.containsKey(ancienne.getMatiere().getId()))
                 continue;
@@ -213,10 +217,18 @@ public class AnneeAcadServiceImp {
 
             nouvelle.setMatiere(matiereMap.get(ancienne.getMatiere().getId()));
 
-            planificationRepository.save(nouvelle);
+            nouvelle=planificationRepository.save(nouvelle);
+            matiereMap.get(ancienne.getMatiere().getId()).getPlanifications().add(nouvelle);
         }
 
 
-        return nouvelleAnnee;
+        return anneeAcademiqueRepository.findById(nouvelleAnnee.getId()).orElseThrow();
     }
+
+    @Override
+    public void deleteAnneAcadimique(Long id) {
+        anneeAcademiqueRepository.deleteById(id);
+    }
+
+
 }

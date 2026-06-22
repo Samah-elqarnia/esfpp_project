@@ -10,6 +10,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -35,6 +36,8 @@ public class Matiere {
 
     private int nombreControle;
     private Boolean examenRealise;
+    private int vHGRealise;
+    private double pourcentageRealise;
 
     @CreationTimestamp
     private LocalDateTime createdAt;
@@ -50,12 +53,12 @@ public class Matiere {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
-    private List<ObjectifPedagogique> objectifs;
+    private List<ObjectifPedagogique> objectifs= new ArrayList<>();
 
     @OneToMany(mappedBy = "matiere")
-    private List<Planification> planifications;
+    private List<Planification> planifications= new ArrayList<>();
 
     @OneToMany(mappedBy = "matiere")
     @JsonIgnore
-    private List<Affectation> affectations;
+    private List<Affectation> affectations= new ArrayList<>();
 }

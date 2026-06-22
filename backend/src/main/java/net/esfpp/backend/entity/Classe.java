@@ -7,6 +7,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -36,5 +37,5 @@ public class Classe {
 
     @OneToMany(mappedBy = "classe")
     @JsonIgnore
-    private List<Matiere> matieres;
+    private List<Matiere> matieres = new ArrayList<>();
 }

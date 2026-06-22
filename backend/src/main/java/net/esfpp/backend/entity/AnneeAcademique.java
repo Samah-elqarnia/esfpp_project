@@ -6,6 +6,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -32,5 +33,5 @@ public class AnneeAcademique {
     @ManyToOne
     private Utilisateur utilisateur;
     @OneToMany(mappedBy = "anneeAcademique")
-    private List<Semestre> semestres;
+    private List<Semestre> semestres =new ArrayList<>();
 }
