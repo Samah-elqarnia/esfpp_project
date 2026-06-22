@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.AlerteDTO;
 import net.esfpp.backend.dto.ChargeHoraireProfesseurDTO;
 import net.esfpp.backend.dto.DashboardDetailsDTO;
+import net.esfpp.backend.dto.MatiereDetailDTO;
 import net.esfpp.backend.service.DashbordService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,15 +30,20 @@ public class DashboardController {
         return ResponseEntity.ok(dashboardService.getAlertesExamens());
     }
 
-    @GetMapping("/details")
-    public ResponseEntity<DashboardDetailsDTO> getDashboardDetails(
-            @RequestParam(required = false) Long filiereId,
-            @RequestParam(required = false) Long semestreId) {
-
-        return ResponseEntity.ok(dashboardService.getDashboardDetails(filiereId, semestreId));
-    }
     @GetMapping("/professeurs/charges-horaires")
     public ResponseEntity<List<ChargeHoraireProfesseurDTO>> getChargesHoraires() {
         return ResponseEntity.ok(dashboardService.getChargeHoraireGlobale());
+    }
+
+    @GetMapping("/matieres-data")
+    public ResponseEntity<List<MatiereDetailDTO>> getMatieresDataGrid(
+            @RequestParam(required = false) Long filiereId,
+            @RequestParam(required = false) Long promotionId,
+            @RequestParam(required = false) Long semestreId,
+            @RequestParam(required = false) Long anneeId,
+            @RequestParam(required = false) Long professeurId) {
+
+        return ResponseEntity.ok(dashboardService.getMatieresDataGrid(
+                filiereId, promotionId, semestreId, anneeId, professeurId));
     }
 }

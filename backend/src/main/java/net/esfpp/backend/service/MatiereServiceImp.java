@@ -1,9 +1,7 @@
 package net.esfpp.backend.service;
 
 import lombok.RequiredArgsConstructor;
-import net.esfpp.backend.entity.Classe;
 import net.esfpp.backend.entity.Matiere;
-import net.esfpp.backend.repository.ClasseRepository;
 import net.esfpp.backend.repository.MatiereRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +10,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class MatiereServiceImp implements MatiereService {
+
     private final MatiereRepository matiereRepository;
 
     @Override
@@ -33,18 +32,21 @@ public class MatiereServiceImp implements MatiereService {
     @Override
     public Matiere updateMatiere(Long id, Matiere matiereDetails) {
         Matiere existingMatiere = getMatiereById(id);
+
+        // Mise à jour classique des attributs
         existingMatiere.setNom(matiereDetails.getNom());
         existingMatiere.setVhg(matiereDetails.getVhg());
         existingMatiere.setDescription(matiereDetails.getDescription());
         existingMatiere.setNombreControle(matiereDetails.getNombreControle());
         existingMatiere.setExamenRealise(matiereDetails.getExamenRealise());
-        existingMatiere.setDateControle(matiereDetails.getDateControle());
         existingMatiere.setDateExamen(matiereDetails.getDateExamen());
         existingMatiere.setClasse(matiereDetails.getClasse());
 
+        // Mise à jour propre de la liste des booléens de contrôle
         if (matiereDetails.getControleRealise() != null) {
             existingMatiere.setControleRealise(matiereDetails.getControleRealise());
         }
+
         return matiereRepository.save(existingMatiere);
     }
 

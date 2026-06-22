@@ -8,54 +8,14 @@ import java.util.List;
 
 public interface MatiereRepository extends JpaRepository<Matiere, Long> {
 
-    // 1. Compter les matières qui n'ont aucune affectation (sans prof)
-    @Query("SELECT COUNT(m) FROM Matiere m WHERE m.affectations IS EMPTY")
-    long countMatieresSansProf();
-
-    // 2. Compter les examens non réalisés
-    @Query("SELECT COUNT(m) FROM Matiere m WHERE m.examenRealise = false OR m.examenRealise IS NULL")
-    long countExamensNonRealises();
-
-    // 3. Faire la somme totale du VHG (Volume Horaire Global)
-@Query("SELECT COALESCE(SUM(m.vhg), 0) FROM Matiere m")
-    long sumVolumeHoraireGlobal();
-
-    // Alerte 1 : Examens dont la date est passée mais non réalisés
-    @Query("SELECT m " +
-            "FROM Matiere m " +
-            "WHERE m.examenRealise = false AND m.dateExamen < CURRENT_DATE")
-    List<Matiere> findExamensEnRetard();
-
-    // Alerte 2 : Contrôles dont la date est passée
-    @Query("SELECT m " +
-            "FROM Matiere m W" +
-            "HERE m.dateControle < CURRENT_DATE")
-    List<Matiere> findControlesPotentiellementEnRetard();
-
-
-
-    // 1. Compter les matières sans prof (avec filtres optionnels)
-    @Query("SELECT COUNT(m) FROM Matiere m WHERE m.affectations IS EMPTY " +
-            "AND (:filiereId IS NULL OR m.classe.filiere.id = :filiereId) " +
-            "AND (:semestreId IS NULL OR m.classe.filiere.semestre.id = :semestreId)")
-    long countMatieresSansProfFiltre(@Param("filiereId") Long filiereId, @Param("semestreId") Long semestreId);
-
-    // 2. Compter les examens non réalisés (avec filtres optionnels)
-    @Query("SELECT COUNT(m) FROM Matiere m WHERE (m.examenRealise = false OR m.examenRealise IS NULL) " +
-            "AND (:filiereId IS NULL OR m.classe.filiere.id = :filiereId) " +
-            "AND (:semestreId IS NULL OR m.classe.filiere.semestre.id = :semestreId)")
-    long countExamensNonRealisesFiltre(@Param("filiereId") Long filiereId, @Param("semestreId") Long semestreId);
-
-    // 3. Somme du VHG (avec filtres optionnels)
-    @Query("SELECT COALESCE(SUM(m.vhg), 0) FROM Matiere m WHERE " +
-            "(:filiereId IS NULL OR m.classe.filiere.id = :filiereId) " +
-            "AND (:semestreId IS NULL OR m.classe.filiere.semestre.id = :semestreId)")
-    long sumVolumeHoraireGlobalFiltre(@Param("filiereId") Long filiereId, @Param("semestreId") Long semestreId);
-
-    // 4. Récupérer les matières filtrées pour le calcul en Java (Contrôles)
+    // Récupérer la liste complète des matières filtrées (pour le Data-Grid)
     @Query("SELECT m FROM Matiere m WHERE " +
             "(:filiereId IS NULL OR m.classe.filiere.id = :filiereId) " +
-            "AND (:semestreId IS NULL OR m.classe.filiere.semestre.id = :semestreId)")
-    List<Matiere> findAllWithFilters(@Param("filiereId") Long filiereId, @Param("semestreId") Long semestreId);
-
+            "AND (:promotionId IS NULL OR m.classe.id = :promotionId) " +
+            "AND (:semestreId IS NULL OR m.classe.filiere.semestre.id = :semestreId) " +
+            "AND (:anneeId IS NULL OR m.classe.filiere.semestre.anneeAcademique.id = :anneeId) " +
+            "AND (:professeurId IS NULL OR EXISTS (SELECT a FROM Affectation a WHERE a.matiere = m AND a.professeur.id = :professeurId))")
+    List<Matiere> findAllWithFilters(
+            @Param("filiereId") Long filiereId, @Param("promotionId") Long promotionId,
+            @Param("semestreId") Long semestreId, @Param("anneeId") Long anneeId, @Param("professeurId") Long professeurId);
 }
