@@ -32,7 +32,7 @@ public class Matiere {
     private String description;
 
     @ElementCollection
-    private List<Boolean> controleRealise;
+    private List<Boolean> controleRealise= new ArrayList<>();
 
     private int nombreControle;
     private Boolean examenRealise;

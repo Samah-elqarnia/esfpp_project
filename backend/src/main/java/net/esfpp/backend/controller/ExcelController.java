@@ -20,9 +20,9 @@ public class ExcelController {
             value = "/excel",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
-    public ResponseEntity<String> importExcel(@Parameter(description = "Fichier Excel") @RequestPart("file") MultipartFile file)
+    public ResponseEntity<String> importExcel(@Parameter(description = "Fichier Excel") @RequestPart("file") MultipartFile[] files)
             throws IOException {
-        excelImportService.importExcel(file);
+        excelImportService.importExcel(files);
         return ResponseEntity.ok("Fichier reçu");
     }
 }

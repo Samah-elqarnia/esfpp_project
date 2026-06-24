@@ -4,5 +4,6 @@ public enum TypeSemaine {
     COURS,
     CONTROLE,
     EXAMEN,
-    VACANCE
+    VACANCE,
+    PROJET
 }

@@ -25,6 +25,7 @@ public class Planification {
     private LocalDate date;
 
     private Integer nbHeures;
+    private String description;
     @Column(nullable = false)
     private  boolean seanceRealise=false;
     @CreationTimestamp

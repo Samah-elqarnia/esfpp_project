@@ -6,5 +6,5 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 
 public interface ExcelImportService {
-    void importExcel(MultipartFile file) throws IOException;;
+    void importExcel(MultipartFile [] files) throws IOException;;
 }
