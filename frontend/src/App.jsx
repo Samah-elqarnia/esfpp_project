@@ -5,14 +5,16 @@ import Header from './components/Header/Header';
 import Dashboard from './components/Dashboard/Dashboard';
 import Referentiel from './components/Referentiel/Referentiel';
 import Users from './components/Users/Users';
+import Rapports from './components/Rapports/Rapports';
 
 const viewTitles = {
   dashboard: 'Tableau de bord',
   users: 'Gestion des utilisateurs',
   referentiel: 'Référentiel',
+  rapports: 'Rapports',
 };
 
-const validViews = ['dashboard', 'users', 'referentiel'];
+const validViews = ['dashboard', 'users', 'referentiel', 'rapports'];
 
 function App() {
   const [currentView, setCurrentView] = useState('dashboard');
@@ -55,6 +57,8 @@ function App() {
         return <Users />;
       case 'referentiel':
         return <Referentiel />;
+      case 'rapports':
+        return <Rapports />;
       default:
         return <Dashboard />;
     }

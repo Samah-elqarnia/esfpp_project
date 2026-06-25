@@ -2,6 +2,7 @@ import {
   LayoutDashboard,
   Users,
   Settings as SettingsIcon,
+  FileText as FileTextIcon,
   LogOut
 } from 'lucide-react';
 import './Sidebar.css';
@@ -10,6 +11,7 @@ const navItems = [
   { id: 'dashboard', label: 'Tableau de bord', icon: LayoutDashboard },
   { id: 'users', label: 'Utilisateurs', icon: Users },
   { id: 'referentiel', label: 'Référentiel', icon: SettingsIcon },
+  { id: 'rapports', label: 'Rapports', icon: FileTextIcon },
 ];
 
 export default function Sidebar({ currentView, setCurrentView }) {

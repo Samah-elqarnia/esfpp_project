@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { filieres, semestres, anneesAcademiques, planningMatières, vacances } from '../../data/mockData';
+import exportToPDF from '../../utils/exportToPDF';
 import './Dashboard.css';
 
 function getAcademicYearId() {
@@ -143,6 +144,19 @@ export default function Dashboard() {
   };
 
   const currentAcademicYear = getAcademicYearLabel(selectedAcademicYear);
+  const planningRef = useRef(null);
+
+  const handleExportPlanning = async () => {
+    if (!planningData || !planningRef.current) return;
+    const filiereName = filieres.find((f) => f.id === selectedFiliere)?.nom || 'general';
+    const filename = `rapport_dashboard_${filiereName}_${new Date().toISOString().slice(0,10)}.pdf`;
+    await exportToPDF(planningRef.current, filename, {
+      filiere: filiereName,
+      semestre: selectedSemestre,
+      annee: selectedAcademicYear,
+      enseignant: selectedTeacher
+    });
+  };
 
   return (
     <div className="dashboard-container">
@@ -207,6 +221,12 @@ export default function Dashboard() {
         </button>
       </div>
 
+      <div className="filter-actions">
+        <button className="btn-danger" onClick={handleExportPlanning} disabled={!planningData}>
+          Exporter PDF
+        </button>
+      </div>
+
       <div className="dashboard-note">
         <span>Affichage par semaine, semaine de référence : lundi.</span>
         <span>Année académique sélectionnée : {currentAcademicYear || 'Auto-détectée selon la 2ᵉ semaine de septembre'}.</span>
@@ -227,7 +247,7 @@ export default function Dashboard() {
       )}
 
       {planningData && (
-        <div className="planning-section">
+        <div className="planning-section" ref={planningRef}>
           <div className="planning-legend">
             <span className="legend-item"><span className="box box-cours"></span> Cours</span>
             <span className="legend-item"><span className="box box-cc"></span> Contrôle continu</span>

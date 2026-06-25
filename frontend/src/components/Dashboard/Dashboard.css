@@ -40,6 +40,16 @@
   font-size: 0.95rem;
 }
 
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+.filter-actions .btn-danger {
+  min-width: 160px;
+}
+
 .dashboard-alerts {
   display: grid;
   gap: 1rem;
