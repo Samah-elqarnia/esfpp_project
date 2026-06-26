@@ -41,7 +41,7 @@ export async function exportToPDF(elementOrRef, filename, metadata = {}) {
   // Add header
   const headerLines = [];
   if (metadata.filiere) headerLines.push(`Filière: ${metadata.filiere}`);
-  if (metadata.semestre) headerLines.push(`Semestre: ${metadata.semestre}`);
+  if (metadata.periode) headerLines.push(`Période: ${metadata.periode}`);
   if (metadata.annee) headerLines.push(`Année: ${metadata.annee}`);
   if (metadata.enseignant) headerLines.push(`Enseignant: ${metadata.enseignant}`);
   headerLines.push(`Exporté le: ${new Date().toLocaleString()}`);

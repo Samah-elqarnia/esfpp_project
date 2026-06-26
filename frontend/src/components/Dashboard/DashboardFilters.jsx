@@ -47,7 +47,7 @@ export default function DashboardFilters({
         onChange={(e) => setSelectedSemestre(e.target.value)}
         disabled={!selectedPromotion}
       >
-        <option value="">Semestre ▾</option>
+        <option value="">Période ▾</option>
         {semestres.map((s) => (
           <option key={s.id} value={s.id}>{s.nom}</option>
         ))}
@@ -67,7 +67,7 @@ export default function DashboardFilters({
         value={selectedTeacher}
         onChange={(e) => setSelectedTeacher(e.target.value)}
       >
-        <option value="">Filtrer par enseignant ▾</option>
+        <option value="">Par Professeur ▾</option>
         {availableTeachers.map((teacher) => (
           <option key={teacher} value={teacher}>{teacher}</option>
         ))}
