@@ -23,7 +23,7 @@ public class Affectation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private LocalDate dateAffectation;
+    private String dateAffectation;
 
     private String statut;
     @CreationTimestamp

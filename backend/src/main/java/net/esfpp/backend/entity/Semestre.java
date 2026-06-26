@@ -1,4 +1,5 @@
 package net.esfpp.backend.entity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import lombok.*;
@@ -7,6 +8,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -21,7 +23,7 @@ public class Semestre {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nom;
+    private TypeSemistre nom;
 
     private LocalDate dateDebut;
 
@@ -31,9 +33,5 @@ public class Semestre {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @ManyToOne
-    private AnneeAcademique anneeAcademique;
 
-    @OneToMany(mappedBy = "semestre")
-    private List<Filiere> filieres;
 }

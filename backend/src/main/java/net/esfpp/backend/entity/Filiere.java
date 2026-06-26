@@ -7,6 +7,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -20,7 +21,6 @@ public class Filiere {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String nom;
 
     private String description;
@@ -30,9 +30,9 @@ public class Filiere {
     private LocalDateTime updatedAt;
     @ManyToOne
     @JsonIgnore
-    private Semestre semestre;
+    private AnneeAcademique anneeAcademique;
 
     @OneToMany(mappedBy = "filiere")
     @JsonIgnore
-    private List<Classe> classes;
+    private List<Classe> classes = new ArrayList<>();
 }

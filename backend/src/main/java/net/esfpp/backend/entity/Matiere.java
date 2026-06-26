@@ -10,6 +10,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -29,14 +30,17 @@ public class Matiere {
     private Integer vhg;
 
     private String description;
+    private boolean semistre1=false;
+    private boolean semistre2=true;
 
-    private List<Boolean> controleRealise;
+    @ElementCollection
+    private List<Boolean> controleRealise= new ArrayList<>();
+
     private int nombreControle;
     private Boolean examenRealise;
+    private int vHGRealise;
+    private double pourcentageRealise;
 
-    private LocalDate dateControle;
-
-    private LocalDate dateExamen;
     @CreationTimestamp
     private LocalDateTime createdAt;
     @UpdateTimestamp
@@ -51,12 +55,12 @@ public class Matiere {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
-    private List<ObjectifPedagogique> objectifs;
+    private List<ObjectifPedagogique> objectifs= new ArrayList<>();
 
     @OneToMany(mappedBy = "matiere")
-    private List<Planification> planifications;
+    private List<Planification> planifications= new ArrayList<>();
 
     @OneToMany(mappedBy = "matiere")
     @JsonIgnore
-    private List<Affectation> affectations;
+    private List<Affectation> affectations= new ArrayList<>();
 }

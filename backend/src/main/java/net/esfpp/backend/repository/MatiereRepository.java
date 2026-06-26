@@ -22,3 +22,4 @@ public interface MatiereRepository extends JpaRepository<Matiere, Long> {
     List<Matiere> findMatieresSansProfesseur();
 
 }
+
