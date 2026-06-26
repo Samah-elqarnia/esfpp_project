@@ -60,57 +60,28 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
         // MAPS
         // ==========================
 
-        Map<Long, Semestre> semestreMap = new HashMap<>();
         Map<Long, Filiere> filiereMap = new HashMap<>();
         Map<Long, Classe> classeMap = new HashMap<>();
         Map<Long, Matiere> matiereMap = new HashMap<>();
 
-        // ==========================
-        // SEMESTRES
-        // ==========================
 
-        List<Semestre> anciensSemestres = semestreRepository.findByAnneeAcademiqueId(ancienneAnnee.getId());
-        List<Semestre> nouveauSemestres=new ArrayList<>();
-
-        for (Semestre ancien : anciensSemestres) {
-
-            Semestre nouveau = new Semestre();
-
-            nouveau.setNom(ancien.getNom());
-            nouveau.setAnneeAcademique(nouvelleAnnee);
-            LocalDate dateFinS1=premierLundi.plusWeeks(24);
-            if(ancien.getNom().equals("Semistre 1")){
-                nouveau.setDateDebut(premierLundi);
-                nouveau.setDateFin(dateFinS1);
-            }else{
-                nouveau.setDateDebut(dateFinS1.plusWeeks(1));
-                nouveau.setDateFin(dateFinS1.plusWeeks(22));
-            }
-            nouveau = semestreRepository.save(nouveau);
-            semestreMap.put(ancien.getId(), nouveau);
-            nouveauSemestres.add(nouveau);
-        }
-        nouvelleAnnee.setSemestres(nouveauSemestres);
         // ==========================
         // FILIERES
         // ==========================
 
-        List<Filiere> anciennesFilieres = filiereRepository.findAll();
+        List<Filiere> anciennesFilieres = filiereRepository.findByAnneeAcademiqueId(ancienneAnnee.getId());
 
         for (Filiere ancienne : anciennesFilieres) {
 
-            if (!semestreMap.containsKey(ancienne.getSemestre().getId()))
-                continue;
 
             Filiere nouvelle = new Filiere();
 
             nouvelle.setNom(ancienne.getNom());
             nouvelle.setDescription(ancienne.getDescription());
 
-            nouvelle.setSemestre(semestreMap.get(ancienne.getSemestre().getId()));
+            nouvelle.setAnneeAcademique(nouvelleAnnee);
 
             nouvelle = filiereRepository.save(nouvelle);
-            semestreMap.get(ancienne.getSemestre().getId()).getFilieres().add(nouvelle);
             filiereMap.put(ancienne.getId(), nouvelle);
         }
 

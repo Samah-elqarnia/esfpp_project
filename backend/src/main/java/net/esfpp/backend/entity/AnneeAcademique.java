@@ -33,5 +33,5 @@ public class AnneeAcademique {
     @ManyToOne
     private Utilisateur utilisateur;
     @OneToMany(mappedBy = "anneeAcademique")
-    private List<Semestre> semestres =new ArrayList<>();
+    private List<Filiere> filiereList =new ArrayList<>();
 }

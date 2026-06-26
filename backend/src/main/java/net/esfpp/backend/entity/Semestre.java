@@ -33,10 +33,5 @@ public class Semestre {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @ManyToOne
-    @JsonIgnore
-    private AnneeAcademique anneeAcademique;
 
-    @OneToMany(mappedBy = "semestre")
-    private List<Filiere> filieres=new ArrayList<>();
 }

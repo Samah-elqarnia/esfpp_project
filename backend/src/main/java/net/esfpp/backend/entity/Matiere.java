@@ -30,6 +30,8 @@ public class Matiere {
     private Integer vhg;
 
     private String description;
+    private boolean semistre1=false;
+    private boolean semistre2=true;
 
     @ElementCollection
     private List<Boolean> controleRealise= new ArrayList<>();

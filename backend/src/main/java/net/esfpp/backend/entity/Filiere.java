@@ -30,7 +30,7 @@ public class Filiere {
     private LocalDateTime updatedAt;
     @ManyToOne
     @JsonIgnore
-    private Semestre semestre;
+    private AnneeAcademique anneeAcademique;
 
     @OneToMany(mappedBy = "filiere")
     @JsonIgnore
