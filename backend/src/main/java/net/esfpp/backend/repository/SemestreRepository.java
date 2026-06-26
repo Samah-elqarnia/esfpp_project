@@ -8,5 +8,4 @@ import java.util.List;
 
 public interface SemestreRepository extends JpaRepository<Semestre, Long> {
 
-
 }

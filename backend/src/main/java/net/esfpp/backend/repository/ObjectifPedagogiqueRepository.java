@@ -8,5 +8,4 @@ import java.util.List;
 public interface ObjectifPedagogiqueRepository
         extends JpaRepository<ObjectifPedagogique, Long> {
 
-
 }
