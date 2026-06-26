@@ -9,9 +9,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class DashbordAlertResponse {
+public class AlerteDTO {
 
-    private String type;
-
+    private String matiere;
     private String message;
 }
