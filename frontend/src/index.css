@@ -1,17 +1,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Syne:wght@400..800&display=swap');
 
 :root {
-  /* Color Palette - Light Professional */
-  --bg: #f0f6ff;
-  --surface: #ffffff;
-  --surface-alt: #e8f2fc;
-  --primary: #1a6fb4;
-  --primary-light: #4a9fd4;
-  --primary-pale: #dbeafe;
-  --border: #c5ddf5;
-  --text-primary: #1e293b;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --color-primary: #0A1628;
+  --color-primary-light: #112240;
+  --color-primary-surface: #1A2F4E;
+  --color-accent: #C9A84C;
+  --color-accent-hover: #B8943F;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A8B8CC;
+  --color-border: #1E3A5F;
+  --color-hover: #162D4A;
+  --primary: var(--color-accent);
+  --primary-light: var(--color-accent-hover);
+  --primary-pale: rgba(201, 168, 76, 0.14);
+
+  --bg: var(--color-primary);
+  --surface: var(--color-primary-surface);
+  --surface-alt: #112240;
+  --surface-variant: #1B3451;
+  --border: var(--color-border);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: #7C95AB;
+  --page-bg: #FFFFFF;
+  --page-text: #1A2F4E;
+  --section-title: #1A2F4E;
+  --label-text: #5A7A99;
+  --card-bg: #F4F7FB;
+  --card-border-color: #D8E3EE;
+  --card-shadow: 0 2px 12px rgba(10, 22, 40, 0.08);
+  --table-header-bg: #EDF2F8;
+  --table-header-text: #5A7A99;
+  --table-row-hover: #F0F5FB;
+  --table-row-border: #E2EAF4;
+  --table-cell-text: #0A1628;
+  --input-bg: #FFFFFF;
+  --input-border: #D8E3EE;
+  --placeholder-text: #5A7A99;
   --success: #16a34a;
   --danger: #dc2626;
   --warning: #d97706;
@@ -21,16 +46,19 @@
   --font-body: 'Instrument Sans', system-ui, sans-serif;
   
   /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --shadow-card: 0 1px 4px rgba(0,0,0,0.07);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.16);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.22);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
   
   /* Radii */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
   --radius-xl: 1rem;
+  --bg-secondary: #112240;
+  --bg-tertiary: #1A2F4E;
+  --border-color: var(--color-border);
 }
 
 body {
@@ -40,6 +68,36 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  transition: all 0.2s ease;
+}
+
+input,
+select,
+textarea {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--table-cell-text);
+  border-radius: 0.5rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+}
+
+::placeholder {
+  color: var(--placeholder-text);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -119,7 +177,7 @@ dialog::backdrop {
 }
 
 .badge-warning {
-  background-color: #fef3c7;
+  background-color: rgba(217, 144, 6, 0.18);
   color: var(--warning);
   padding: 0.25rem 0.5rem;
   border-radius: var(--radius-sm);

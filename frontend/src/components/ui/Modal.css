@@ -2,11 +2,11 @@
   padding: 0;
   width: 100%;
   max-width: 500px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  color: var(--text-primary);
+  color: #FFFFFF;
 }
 
 .modal-dialog::backdrop {

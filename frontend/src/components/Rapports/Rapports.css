@@ -1,0 +1,8 @@
+.rapports-page {
+  padding: 1rem;
+}
+.rapports-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem }
+.tabs .tab { margin-right:0.5rem; padding:0.4rem 0.8rem; background: var(--surface-alt); border:1px solid var(--border); border-radius:4px; color: #FFFFFF; }
+.tabs .tab.active { background: var(--primary); color: var(--text-primary); }
+.actions .btn-secondary { padding:0.4rem 0.8rem }
+.report-preview { margin-top:1rem }

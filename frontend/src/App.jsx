@@ -5,14 +5,18 @@ import Header from './components/Header/Header';
 import Dashboard from './components/Dashboard/Dashboard';
 import Referentiel from './components/Referentiel/Referentiel';
 import Users from './components/Users/Users';
+import Login from './components/Login/Login';
+import PrivateRoute from './components/PrivateRoute';
+import { useAuth } from './context/AuthContext';
 
 const viewTitles = {
   dashboard: 'Tableau de bord',
   users: 'Gestion des utilisateurs',
   referentiel: 'Référentiel',
+  login: 'Connexion',
 };
 
-const validViews = ['dashboard', 'users', 'referentiel'];
+const validViews = ['dashboard', 'users', 'referentiel', 'login'];
 
 function App() {
   const [currentView, setCurrentView] = useState('dashboard');
@@ -28,7 +32,8 @@ function App() {
       return validViews.includes(view) ? view : 'dashboard';
     };
 
-    setCurrentView(resolveView(window.location.pathname));
+    const initialView = resolveView(window.location.pathname);
+    setCurrentView(initialView);
 
     const handlePopState = () => {
       setCurrentView(resolveView(window.location.pathname));
@@ -38,33 +43,65 @@ function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  const { user, allowedViews, logout } = useAuth();
+
   const navigate = (view) => {
-    if (!validViews.includes(view)) {
-      view = 'dashboard';
+    const resolvedView = validViews.includes(view) ? view : user ? 'dashboard' : 'login';
+    let nextView = resolvedView;
+
+    if (!user && nextView !== 'login') {
+      nextView = 'login';
     }
-    setCurrentView(view);
-    const path = view === 'dashboard' ? '/' : `/${view}`;
+
+    setCurrentView(nextView);
+    const path = nextView === 'dashboard' ? '/' : `/${nextView}`;
     window.history.pushState(null, '', path);
   };
 
   const renderView = () => {
-    switch (currentView) {
-      case 'dashboard':
-        return <Dashboard />;
-      case 'users':
-        return <Users />;
-      case 'referentiel':
-        return <Referentiel />;
-      default:
-        return <Dashboard />;
+    if (!user) {
+      return <Login onNavigate={navigate} />;
     }
+
+    const viewContent = (() => {
+      switch (currentView) {
+        case 'dashboard':
+          return <Dashboard />;
+        case 'users':
+          return <Users />;
+        case 'referentiel':
+          return <Referentiel />;
+        default:
+          return <Dashboard />;
+      }
+    })();
+
+    return <PrivateRoute>{viewContent}</PrivateRoute>;
   };
+
+  useEffect(() => {
+    if (!user && currentView !== 'login') {
+      navigate('login');
+    }
+    if (user && currentView === 'login') {
+      navigate('dashboard');
+    }
+  }, [user, currentView]);
 
   return (
     <div className="app-container">
-      <Sidebar currentView={currentView} setCurrentView={navigate} />
+      {user && (
+        <Sidebar
+          currentView={currentView}
+          setCurrentView={navigate}
+          allowedViews={allowedViews}
+          onLogout={logout}
+          user={user}
+        />
+      )}
+
       <div className="main-wrapper">
-        <Header title={viewTitles[currentView]} />
+        {user && <Header title={viewTitles[currentView]} />}
         <main className="main-content">
           {renderView()}
         </main>

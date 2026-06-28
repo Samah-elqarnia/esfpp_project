@@ -69,7 +69,7 @@
 }
 
 .users-table tbody tr:hover {
-  background-color: #f8fbff;
+  background-color: var(--surface-alt);
 }
 
 .permissions-cell {
@@ -113,14 +113,14 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   color: var(--text-primary);
-  background-color: var(--surface);
+  background-color: var(--surface-alt);
 }
 
 .permission-section {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1rem;
-  background-color: var(--surface-alt);
+  background-color: var(--surface);
 }
 
 .permission-section-header {
@@ -154,20 +154,20 @@
   padding: 0.8rem 1rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background-color: var(--surface);
+  background-color: var(--surface-alt);
   color: var(--text-primary);
   transition: all 0.2s ease;
   cursor: pointer;
 }
 
 .permission-chip.active {
-  border-color: var(--primary);
+  border-color: var(--color-accent);
   background-color: var(--primary-pale);
-  color: var(--primary);
+  color: var(--color-accent);
 }
 
 .permission-chip:hover {
-  border-color: var(--primary);
+  border-color: var(--color-accent);
 }
 
 .form-error {

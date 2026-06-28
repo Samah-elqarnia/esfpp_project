@@ -1,5 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { filieres, semestres, anneesAcademiques, planningMatières, vacances } from '../../data/mockData';
+import exportToPDF from '../../utils/exportToPDF';
+import { getWeekMondays } from '../../utils/weekUtils';
+import DashboardFilters from './DashboardFilters';
 import './Dashboard.css';
 
 function getAcademicYearId() {
@@ -11,6 +14,11 @@ function getAcademicYearId() {
 
 function getAcademicYearLabel(id) {
   return anneesAcademiques.find((year) => year.id === id)?.libelle || id;
+}
+
+function getSemestreLabel(id) {
+  if (id === 'A') return 'Année universitaire complète';
+  return semestres.find((item) => item.id === id)?.nom || id;
 }
 
 function getModuleTotalHours(matiere) {
@@ -33,32 +41,6 @@ function getControleAlert(matiere) {
   };
 }
 
-function getProgressAlert(matiere) {
-  const progress = matiere.progress ?? 0;
-  const hasExam = matiere.planification.examens.length > 0;
-  const examRealised = matiere.planification.examens.every((examen) => examen.realise);
-
-  if (progress >= 75 && hasExam && !examRealised) {
-    return {
-      id: `exam-${matiere.id}`,
-      type: 'danger',
-      title: 'Examen attendu',
-      message: `Le module "${matiere.nom}" a atteint ${progress}% de complétion. Un examen doit être programmé ou validé.`
-    };
-  }
-
-  if (progress < 40) {
-    return {
-      id: `delay-${matiere.id}`,
-      type: 'warning',
-      title: 'Retard de progression',
-      message: `Le module "${matiere.nom}" est en retard avec seulement ${progress}% de progression.`
-    };
-  }
-
-  return null;
-}
-
 export default function Dashboard() {
   const [selectedFiliere, setSelectedFiliere] = useState('');
   const [selectedPromotion, setSelectedPromotion] = useState('');
@@ -68,6 +50,7 @@ export default function Dashboard() {
   const [planningData, setPlanningData] = useState(null);
   const [localPlanningOverrides, setLocalPlanningOverrides] = useState({});
   const [dismissedAlerts, setDismissedAlerts] = useState([]);
+  const [weekLabels, setWeekLabels] = useState([]);
 
   const availablePromotions = useMemo(() => {
     if (!selectedFiliere) return [];
@@ -83,23 +66,131 @@ export default function Dashboard() {
   useEffect(() => {
     if (!selectedAcademicYear) {
       const defaultYear = getAcademicYearId();
-      const year = anneesAcademiques.find((item) => item.libelle === defaultYear) || anneesAcademiques[0];
-      setSelectedAcademicYear(year?.id ?? '');
+      const yearItem = anneesAcademiques.find((item) => item.libelle === defaultYear) || anneesAcademiques[0];
+      setSelectedAcademicYear(yearItem?.id ?? '');
     }
   }, [selectedAcademicYear]);
 
-  const handleShowPlanning = () => {
-    if (selectedFiliere && selectedPromotion && selectedSemestre) {
-      const key = `${selectedFiliere}_${selectedPromotion}_${selectedSemestre}`;
-      setPlanningData({
-        key,
-        matieres: planningMatières[key] || [],
-        vacances: vacances[key] || []
+  useEffect(() => {
+    if (!selectedAcademicYear) return;
+    const year = anneesAcademiques.find((item) => item.id === selectedAcademicYear);
+    if (!year) return;
+    const mondays = getWeekMondays(year.dateDebut, 17);
+    setWeekLabels(mondays);
+  }, [selectedAcademicYear]);
+
+  const buildPlanningData = () => {
+    const keys = Object.keys(planningMatières).filter((key) => {
+      const [filiere, promotion, periode] = key.split('_');
+      if (selectedFiliere && filiere !== selectedFiliere) return false;
+      if (selectedPromotion && promotion !== selectedPromotion) return false;
+      if (selectedSemestre && selectedSemestre !== 'A' && periode !== selectedSemestre) return false;
+      return true;
+    });
+
+    const vacancesSet = new Set();
+    const matiereMap = new Map();
+
+    keys.forEach((key) => {
+      const periodeVacances = vacances[key] || [];
+      periodeVacances.forEach((week) => vacancesSet.add(week));
+
+      planningMatières[key].forEach((matiere) => {
+        if (selectedTeacher && matiere.formateur !== selectedTeacher) return;
+
+        const existing = matiereMap.get(matiere.id);
+        if (!existing) {
+          matiereMap.set(matiere.id, {
+            ...matiere,
+            filiere: key.split('_')[0],
+            planification: {
+              cours: { ...matiere.planification.cours },
+              controles: [...matiere.planification.controles],
+              examens: [...matiere.planification.examens]
+            }
+          });
+        } else {
+          existing.planification.cours = {
+            ...existing.planification.cours,
+            ...matiere.planification.cours
+          };
+          existing.planification.controles = [...existing.planification.controles, ...matiere.planification.controles];
+          existing.planification.examens = [...existing.planification.examens, ...matiere.planification.examens];
+        }
       });
-      setLocalPlanningOverrides({});
-      setDismissedAlerts([]);
-    }
+    });
+
+    return {
+      key: `${selectedFiliere || 'ALL'}_${selectedPromotion || 'ALL'}_${selectedSemestre || 'ALL'}`,
+      matieres: Array.from(matiereMap.values()),
+      vacances: Array.from(vacancesSet).sort((a, b) => a - b)
+    };
   };
+
+  const handleShowPlanning = () => {
+    if (!selectedTeacher && (!selectedFiliere || !selectedPromotion || !selectedSemestre)) {
+      return;
+    }
+
+    const data = buildPlanningData();
+    setPlanningData(data);
+    setLocalPlanningOverrides({});
+    setDismissedAlerts([]);
+  };
+
+  const renderMatiereRow = (m, index) => (
+    <tr key={m.id}>
+      <td>{index + 1}</td>
+      <td>{m.nom}</td>
+      <td>{m.formateur}</td>
+      <td>{m.vhg}h</td>
+      {Array.from({ length: 17 }).map((_, i) => {
+        const semaine = i + 1;
+        const isVacance = planningData.vacances.includes(semaine);
+        if (isVacance) {
+          return <td key={semaine} className="cell cell-vac">VAC</td>;
+        }
+
+        const coursHours = m.planification.cours[semaine];
+        const controle = m.planification.controles.find((c) => c.semaine === semaine);
+        const examen = m.planification.examens.find((e) => e.semaine === semaine);
+
+        if (examen) {
+          const realise = isRealise(m, 'examens', examen, semaine);
+          return (
+            <td
+              key={semaine}
+              className={`cell cell-clickable ${realise ? 'cell-exa-realise' : 'cell-exa-non-realise'}`}
+              onClick={() => toggleRealise(m.id, 'examens', semaine)}
+              title="Cliquer pour marquer comme réalisé / annuler"
+            >
+              {realise ? 'EXA ✓' : 'EXA'}
+            </td>
+          );
+        }
+
+        if (controle) {
+          const realise = isRealise(m, 'controles', controle, semaine);
+          return (
+            <td
+              key={semaine}
+              className={`cell cell-clickable ${realise ? 'cell-cc-realise' : 'cell-cc'}`}
+              onClick={() => toggleRealise(m.id, 'controles', semaine)}
+              title="Cliquer pour marquer comme réalisé / annuler"
+            >
+              {realise ? 'CC ✓' : 'CC'}
+            </td>
+          );
+        }
+
+        if (coursHours) {
+          return <td key={semaine} className="cell cell-cours">{coursHours}h</td>;
+        }
+
+        return <td key={semaine} className="cell cell-empty"></td>;
+      })}
+    </tr>
+  );
 
   const toggleRealise = (matiereId, type, semaineIndex) => {
     setLocalPlanningOverrides((prev) => {
@@ -119,10 +210,19 @@ export default function Dashboard() {
 
   const filteredMatieres = useMemo(() => {
     if (!planningData) return [];
-    return planningData.matieres.filter((matiere) =>
-      !selectedTeacher || matiere.formateur === selectedTeacher
-    );
-  }, [planningData, selectedTeacher]);
+    return planningData.matieres;
+  }, [planningData]);
+
+  const groupedMatieres = useMemo(() => {
+    if (!filteredMatieres.length || !selectedTeacher) return null;
+    const groups = {};
+    filteredMatieres.forEach((matiere) => {
+      const group = matiere.filiere || 'Autres';
+      if (!groups[group]) groups[group] = [];
+      groups[group].push(matiere);
+    });
+    return groups;
+  }, [filteredMatieres, selectedTeacher]);
 
   const alerts = useMemo(() => {
     if (!planningData) return [];
@@ -130,9 +230,7 @@ export default function Dashboard() {
     const derivedAlerts = [];
     filteredMatieres.forEach((matiere) => {
       const controleAlert = getControleAlert(matiere);
-      const progressAlert = getProgressAlert(matiere);
       if (controleAlert) derivedAlerts.push(controleAlert);
-      if (progressAlert) derivedAlerts.push(progressAlert);
     });
 
     return derivedAlerts.filter((alert) => !dismissedAlerts.includes(alert.id));
@@ -143,73 +241,51 @@ export default function Dashboard() {
   };
 
   const currentAcademicYear = getAcademicYearLabel(selectedAcademicYear);
+  const planningRef = useRef(null);
+
+  const handleExportPlanning = async () => {
+    if (!planningData || !planningRef.current) return;
+    const filiereName = filieres.find((f) => f.id === selectedFiliere)?.nom || 'general';
+    const filename = `rapport_dashboard_${filiereName}_${new Date().toISOString().slice(0,10)}.pdf`;
+    await exportToPDF(planningRef.current, filename, {
+      filiere: filiereName,
+      periode: selectedSemestre,
+      annee: selectedAcademicYear,
+      enseignant: selectedTeacher
+    });
+  };
 
   return (
     <div className="dashboard-container">
-      <div className="filter-bar">
-        <select
-          value={selectedFiliere}
-          onChange={(e) => {
-            setSelectedFiliere(e.target.value);
-            setSelectedPromotion('');
-          }}
-        >
-          <option value="">Filière ▾</option>
-          {filieres.map((f) => (
-            <option key={f.id} value={f.id}>{f.nom}</option>
-          ))}
-        </select>
+      <DashboardFilters
+        selectedFiliere={selectedFiliere}
+        setSelectedFiliere={(value) => {
+          setSelectedFiliere(value);
+          setSelectedPromotion('');
+        }}
+        selectedPromotion={selectedPromotion}
+        setSelectedPromotion={setSelectedPromotion}
+        availablePromotions={availablePromotions}
+        selectedSemestre={selectedSemestre}
+        setSelectedSemestre={setSelectedSemestre}
+        selectedAcademicYear={selectedAcademicYear}
+        setSelectedAcademicYear={setSelectedAcademicYear}
+        selectedTeacher={selectedTeacher}
+        setSelectedTeacher={setSelectedTeacher}
+        availableTeachers={availableTeachers}
+        onShow={handleShowPlanning}
+      />
 
-        <select
-          value={selectedPromotion}
-          onChange={(e) => setSelectedPromotion(e.target.value)}
-          disabled={!selectedFiliere}
-        >
-          <option value="">Promotion / Classe ▾</option>
-          {availablePromotions.map((p) => (
-            <option key={p} value={p}>{p}</option>
-          ))}
-        </select>
-
-        <select
-          value={selectedSemestre}
-          onChange={(e) => setSelectedSemestre(e.target.value)}
-          disabled={!selectedPromotion}
-        >
-          <option value="">Semestre ▾</option>
-          {semestres.map((s) => (
-            <option key={s.id} value={s.id}>{s.nom}</option>
-          ))}
-        </select>
-
-        <select
-          value={selectedAcademicYear}
-          onChange={(e) => setSelectedAcademicYear(e.target.value)}
-        >
-          <option value="">Année universitaire ▾</option>
-          {anneesAcademiques.map((year) => (
-            <option key={year.id} value={year.id}>{year.libelle}</option>
-          ))}
-        </select>
-
-        <select
-          value={selectedTeacher}
-          onChange={(e) => setSelectedTeacher(e.target.value)}
-        >
-          <option value="">Filtrer par enseignant ▾</option>
-          {availableTeachers.map((teacher) => (
-            <option key={teacher} value={teacher}>{teacher}</option>
-          ))}
-        </select>
-
-        <button className="btn-primary" onClick={handleShowPlanning}>
-          Afficher le planning
+      <div className="filter-actions">
+        <button className="btn-danger" onClick={handleExportPlanning} disabled={!planningData}>
+          Exporter PDF
         </button>
       </div>
 
       <div className="dashboard-note">
         <span>Affichage par semaine, semaine de référence : lundi.</span>
         <span>Année académique sélectionnée : {currentAcademicYear || 'Auto-détectée selon la 2ᵉ semaine de septembre'}.</span>
+        <span>Vue : {selectedSemestre ? getSemestreLabel(selectedSemestre) : 'Aucune période sélectionnée'}.</span>
       </div>
 
       {planningData && alerts.length > 0 && (
@@ -227,7 +303,7 @@ export default function Dashboard() {
       )}
 
       {planningData && (
-        <div className="planning-section">
+        <div className="planning-section" ref={planningRef}>
           <div className="planning-legend">
             <span className="legend-item"><span className="box box-cours"></span> Cours</span>
             <span className="legend-item"><span className="box box-cc"></span> Contrôle continu</span>
@@ -242,83 +318,29 @@ export default function Dashboard() {
                 <tr className="month-row">
                   <th colSpan="4">Matière</th>
                   <th colSpan="17">Semaines</th>
-                  <th rowSpan="2">Progression</th>
                 </tr>
                 <tr className="week-row">
                   <th>#</th>
                   <th>Nom de la matière</th>
                   <th>Formateur</th>
                   <th>VHG</th>
-                  {Array.from({ length: 17 }).map((_, i) => (
-                    <th key={i}>S{i + 1}</th>
-                  ))}
+                  {weekLabels.length > 0
+                    ? weekLabels.map((label, index) => <th key={index}>{label}</th>)
+                    : Array.from({ length: 17 }).map((_, i) => <th key={i}>S{i + 1}</th>)}
                 </tr>
               </thead>
               <tbody>
-                {filteredMatieres.map((m, index) => {
-                  return (
-                    <tr key={m.id}>
-                      <td>{index + 1}</td>
-                      <td>{m.nom}</td>
-                      <td>{m.formateur}</td>
-                      <td>{m.vhg}h</td>
-                      {Array.from({ length: 17 }).map((_, i) => {
-                        const semaine = i + 1;
-                        const isVacance = planningData.vacances.includes(semaine);
-                        if (isVacance) {
-                          return <td key={semaine} className="cell cell-vac">VAC</td>;
-                        }
-
-                        const coursHours = m.planification.cours[semaine];
-                        const controle = m.planification.controles.find((c) => c.semaine === semaine);
-                        const examen = m.planification.examens.find((e) => e.semaine === semaine);
-
-                        if (examen) {
-                          const realise = isRealise(m, 'examens', examen, semaine);
-                          return (
-                            <td
-                              key={semaine}
-                              className={`cell cell-clickable ${realise ? 'cell-exa-realise' : 'cell-exa-non-realise'}`}
-                              onClick={() => toggleRealise(m.id, 'examens', semaine)}
-                              title="Cliquer pour marquer comme réalisé / annuler"
-                            >
-                              {realise ? 'EXA ✓' : 'EXA'}
-                            </td>
-                          );
-                        }
-
-                        if (controle) {
-                          const realise = isRealise(m, 'controles', controle, semaine);
-                          return (
-                            <td
-                              key={semaine}
-                              className={`cell cell-clickable ${realise ? 'cell-cc-realise' : 'cell-cc'}`}
-                              onClick={() => toggleRealise(m.id, 'controles', semaine)}
-                              title="Cliquer pour marquer comme réalisé / annuler"
-                            >
-                              {realise ? 'CC ✓' : 'CC'}
-                            </td>
-                          );
-                        }
-
-                        if (coursHours) {
-                          return <td key={semaine} className="cell cell-cours">{coursHours}h</td>;
-                        }
-
-                        return <td key={semaine} className="cell cell-empty"></td>;
-                      })}
-                      <td className="progress-cell">
-                        <div className="progress-track">
-                          <div className="progress-fill" style={{ width: `${m.progress ?? 0}%` }}></div>
-                        </div>
-                        <span>{m.progress ?? 0}%</span>
-                      </td>
-                    </tr>
-                  );
-                })}
+                {selectedTeacher && groupedMatieres
+                  ? Object.entries(groupedMatieres).flatMap(([filiere, matieres]) => [
+                      <tr key={`group-${filiere}`} className="group-row">
+                        <td colSpan={21} className="group-header">Filière: {filiere}</td>
+                      </tr>,
+                      ...matieres.map((m, index) => renderMatiereRow(m, index))
+                    ])
+                  : filteredMatieres.map((m, index) => renderMatiereRow(m, index))}
                 {filteredMatieres.length === 0 && (
                   <tr>
-                    <td colSpan={22} style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
+                    <td colSpan={21} style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
                       Aucune matière ne correspond à cette sélection.
                     </td>
                   </tr>
@@ -326,17 +348,21 @@ export default function Dashboard() {
               </tbody>
             </table>
           </div>
-
           <div className="planning-summary">
             {planningData.matieres.length > 0 && (
               <>
                 <span>Vacances: {planningData.vacances.length} semaines</span>
                 <span>{filteredMatieres.length} matière(s) affichée(s)</span>
               </>
-            )}
+            )} 
+
           </div>
         </div>
-      )}
+      )} 
     </div>
   );
 }
+
+
+
+
