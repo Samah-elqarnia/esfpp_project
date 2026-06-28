@@ -19,4 +19,7 @@ public interface DashbordService {
 
         // Module 4 : Charge Horaire Globale par Professeur
         List<ChargeHoraireProfesseurDTO> getChargeHoraireGlobale();
+
+        DashboardDetailsDTO getDashboardDetails(
+                Long filiereId, Long promotionId, Long semestreId, Long anneeId, Long professeurId);
 }

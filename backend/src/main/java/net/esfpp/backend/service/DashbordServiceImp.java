@@ -155,4 +155,55 @@ public class DashbordServiceImp implements DashbordService{
 
         return chargesHoraires;
     }
+
+
+    @Override
+    public DashboardDetailsDTO getDashboardDetails(
+            Long filiereId, Long promotionId, Long semestreId, Long anneeId, Long professeurId) {
+
+        // 1. Calcul du nombre de professeurs
+        long nbProfesseurs;
+        if (professeurId != null) {
+            nbProfesseurs = 1;
+        } else if (filiereId == null && promotionId == null && semestreId == null && anneeId == null) {
+            nbProfesseurs = professeurRepository.count();
+        } else {
+            nbProfesseurs = affectationRepository.countDistinctProfesseursFiltre(filiereId, promotionId, semestreId, anneeId);
+        }
+
+        // 2. Calculs via tes méthodes SQL (JPQL)
+        long nbAffectations = affectationRepository.countAffectationsFiltre(filiereId, promotionId, semestreId, anneeId, professeurId);
+        long nbPlanifications = planificationRepository.countPlanificationsFiltre(filiereId, promotionId, semestreId, anneeId, professeurId);
+        long matieresSansProf = matiereRepository.countMatieresSansProfFiltre(filiereId, promotionId, semestreId, anneeId, professeurId);
+        long examensNonRealises = matiereRepository.countExamensNonRealisesFiltre(filiereId, promotionId, semestreId, anneeId, professeurId);
+        long heuresTotales = matiereRepository.sumVolumeHoraireGlobalFiltre(filiereId, promotionId, semestreId, anneeId, professeurId);
+
+        // 3. Calculs via Java pour le reste
+        List<net.esfpp.backend.entity.Matiere> matieresFiltrees = matiereRepository.findAllWithFilters(filiereId, promotionId, semestreId, anneeId, professeurId);
+        long nbMatieres = matieresFiltrees.size();
+
+        long controlesNonRealises = 0;
+        for (net.esfpp.backend.entity.Matiere m : matieresFiltrees) {
+            long controlesFaits = 0;
+            if (m.getControleRealise() != null) {
+                controlesFaits = m.getControleRealise().stream().filter(b -> b != null && b).count();
+            }
+            // Si le nombre de contrôles exigés est supérieur à ce qui est fait
+            if (m.getNombreControle() > controlesFaits) {
+                controlesNonRealises += (m.getNombreControle() - controlesFaits);
+            }
+        }
+
+        // 4. Construction et renvoi du DTO final
+        return DashboardDetailsDTO.builder()
+                .nbProfesseurs(nbProfesseurs)
+                .nbMatieres(nbMatieres)
+                .nbAffectations(nbAffectations)
+                .nbPlanifications(nbPlanifications)
+                .matieresSansProf(matieresSansProf)
+                .controlesNonRealises(controlesNonRealises)
+                .examensNonRealises(examensNonRealises)
+                .heuresTotales(heuresTotales)
+                .build();
+    }
 }
