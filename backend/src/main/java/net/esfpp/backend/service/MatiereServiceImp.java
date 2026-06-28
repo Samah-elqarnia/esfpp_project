@@ -59,7 +59,7 @@ public class MatiereServiceImp implements MatiereService {
     public Matiere updateMatiere(Long id, Matiere matiereDetails) {
         Matiere existingMatiere = getMatiereById(id);
 
-        // Mise à jour classique des attributs
+        // Champs classiques
         existingMatiere.setNom(matiereDetails.getNom());
         existingMatiere.setVhg(matiereDetails.getVhg());
         existingMatiere.setDescription(matiereDetails.getDescription());
@@ -67,7 +67,12 @@ public class MatiereServiceImp implements MatiereService {
         existingMatiere.setExamenRealise(matiereDetails.getExamenRealise());
         existingMatiere.setClasse(matiereDetails.getClasse());
 
-        // Mise à jour propre de la liste des booléens de contrôle
+        // Les nouveaux champs ajoutés par ton collègue
+        existingMatiere.setSemistre1(matiereDetails.isSemistre1());
+        existingMatiere.setSemistre2(matiereDetails.isSemistre2());
+        existingMatiere.setVHGRealise(matiereDetails.getVHGRealise());
+        existingMatiere.setPourcentageRealise(matiereDetails.getPourcentageRealise());
+
         if (matiereDetails.getControleRealise() != null) {
             existingMatiere.setControleRealise(matiereDetails.getControleRealise());
         }

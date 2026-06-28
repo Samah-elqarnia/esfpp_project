@@ -9,7 +9,6 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface AffectationRepository extends JpaRepository<Affectation,Long> {
-    List<Affectation> findByProfesseurId(Long professeurId);
 
     boolean existsByMatiereId(Long matiereId);
 
@@ -18,5 +17,7 @@ public interface AffectationRepository extends JpaRepository<Affectation,Long> {
     @Query("SELECT COALESCE(SUM(a.matiere.vhg), 0) " +
             "FROM Affectation a WHERE a.professeur.id = :professeurId")
     long sumChargeHoraireByProfesseurId(@Param("professeurId") Long professeurId);
+
+    List<Affectation> findByProfesseurIdAndDateAffectation(Long id, String annee);
 }
 

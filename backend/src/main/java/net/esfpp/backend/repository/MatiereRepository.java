@@ -12,8 +12,8 @@ public interface MatiereRepository extends JpaRepository<Matiere, Long> {
     @Query("SELECT m FROM Matiere m WHERE " +
             "(:filiereId IS NULL OR m.classe.filiere.id = :filiereId) " +
             "AND (:promotionId IS NULL OR m.classe.id = :promotionId) " +
-            "AND (:semestreId IS NULL OR m.classe.filiere.semestre.id = :semestreId) " +
-            "AND (:anneeId IS NULL OR m.classe.filiere.semestre.anneeAcademique.id = :anneeId) " +
+            "AND (:anneeId IS NULL OR m.classe.filiere.anneeAcademique.id = :anneeId) " +
+            "AND (:semestreId IS NULL OR (:semestreId = 1 AND m.semistre1 = true) OR (:semestreId = 2 AND m.semistre2 = true)) " +
             "AND (:professeurId IS NULL OR EXISTS (SELECT a FROM Affectation a WHERE a.matiere = m AND a.professeur.id = :professeurId))")
     List<Matiere> findAllWithFilters(
             @Param("filiereId") Long filiereId, @Param("promotionId") Long promotionId,

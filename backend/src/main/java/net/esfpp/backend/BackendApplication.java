@@ -1,16 +1,16 @@
 package net.esfpp.backend;
 
-import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.entity.*;
 import net.esfpp.backend.repository.*;
-import net.esfpp.backend.service.AnneeAcadServiceImp;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 
 @SpringBootApplication
@@ -19,7 +19,6 @@ public class BackendApplication {
     public static void main(String[] args) {
         SpringApplication.run(BackendApplication.class, args);
     }
-
 
     @Bean
     CommandLineRunner initData(
@@ -49,7 +48,6 @@ public class BackendApplication {
                     .email("admin@test.com")
                     .motDePasse("123456")
                     .actif(true)
-                    // .role(Role.SUPER_ADMIN)
                     .build();
             utilisateurRepository.save(admin);
 
@@ -67,7 +65,9 @@ public class BackendApplication {
             // SEMESTRE
             // ==========================
             Semestre s1 = Semestre.builder()
-                    .nom(TypeSemistre.SEMISTRE_1)
+                    .nom(TypeSemistre.SEMISTRE_1) // Utilisation du nouvel Enum
+                    .dateDebut(LocalDate.of(2025, 9, 1))
+                    .dateFin(LocalDate.of(2026, 1, 31))
                     .build();
             semestreRepository.save(s1);
 
@@ -77,13 +77,10 @@ public class BackendApplication {
             Filiere filiere = Filiere.builder()
                     .nom("Développement Informatique")
                     .description("Formation en ingénierie logicielle")
-                    .anneeAcademique(annee)
+                    .anneeAcademique(annee) // Lien direct avec l'année !
                     .build();
             filiereRepository.save(filiere);
 
-            // ==========================
-            // CLASSE
-            // ==========================
             Classe classe = Classe.builder()
                     .nom("1ère Année")
                     .niveau("A1")
@@ -93,35 +90,40 @@ public class BackendApplication {
             classeRepository.save(classe);
 
             // ==========================
-            // MATIÈRES (Utilisation de l'entité Matiere d'origine)
+            // MATIÈRES
             // ==========================
-
-            // --- 1. MATIÈRE JAVA (Avec alertes) ---
             Matiere java = Matiere.builder()
                     .nom("Java")
                     .vhg(60)
                     .description("Cours Java Avancé")
-                    .nombreControle(2) // 2 contrôles prévus
-                    .controleRealise(Arrays.asList(true, false)) // Seulement 1 fait (Le dashboard va détecter l'alerte !)
-                    .examenRealise(false) // Alerte examen !
+                    .semistre1(true)
+                    .semistre2(false)
+                    .nombreControle(2)
+                    .controleRealise(new ArrayList<>(Arrays.asList(true, false)))
+                    .examenRealise(false)
+                    .vHGRealise(20)
+                    .pourcentageRealise(33.33)
                     .classe(classe)
                     .build();
             matiereRepository.save(java);
 
-            // --- 2. MATIÈRE WEB (Sans prof, mais tout est en règle) ---
             Matiere web = Matiere.builder()
                     .nom("Web")
                     .vhg(45)
                     .description("Cours Web React")
+                    .semistre1(false)
+                    .semistre2(true)
                     .nombreControle(1)
-                    .controleRealise(Arrays.asList(true)) // Tout est en règle
+                    .controleRealise(new ArrayList<>(List.of(true)))
                     .examenRealise(true)
+                    .vHGRealise(45)
+                    .pourcentageRealise(100.0)
                     .classe(classe)
                     .build();
             matiereRepository.save(web);
 
             // ==========================
-            // PROFESSEURS
+            // PROFESSEURS & AFFECTATION
             // ==========================
             Professeur prof1 = Professeur.builder()
                     .nom("Ahmed")
@@ -141,21 +143,16 @@ public class BackendApplication {
                     .build();
             professeurRepository.save(prof2);
 
-            // ==========================
-            // AFFECTATION
-            // ==========================
             Affectation affectation = Affectation.builder()
-                    .dateAffectation("")
+                    .dateAffectation(String.valueOf(LocalDate.now()))
                     .matiere(java)
                     .professeur(prof1)
                     .build();
             affectationRepository.save(affectation);
 
             // ==========================
-            // PLANIFICATIONS (Créneaux de COURS et de CONTRÔLES)
+            // PLANIFICATIONS
             // ==========================
-
-            // Un cours normal pour Java
             Planification coursJava = Planification.builder()
                     .date(LocalDate.now().minusDays(20))
                     .nbHeures(4)
@@ -163,7 +160,6 @@ public class BackendApplication {
                     .matiere(java)
                     .build();
 
-            // Le premier contrôle de Java (celui qui a été fait)
             Planification controleJava1 = Planification.builder()
                     .date(LocalDate.now().minusDays(15))
                     .nbHeures(2)
@@ -171,15 +167,20 @@ public class BackendApplication {
                     .matiere(java)
                     .build();
 
-            // Le deuxième contrôle de Java (celui qui a été raté/oublié)
             Planification controleJava2 = Planification.builder()
-                    .date(LocalDate.now().minusDays(5)) // Date dépassée
+                    .date(LocalDate.now().minusDays(5))
                     .nbHeures(2)
                     .typeSemaine(TypeSemaine.CONTROLE)
                     .matiere(java)
                     .build();
 
-            // Le contrôle de Web (fait)
+            Planification examenJava = Planification.builder()
+                    .date(LocalDate.now().minusDays(2))
+                    .nbHeures(4)
+                    .typeSemaine(TypeSemaine.EXAMEN)
+                    .matiere(java)
+                    .build();
+
             Planification controleWeb = Planification.builder()
                     .date(LocalDate.now().minusMonths(2))
                     .nbHeures(2)
@@ -187,10 +188,16 @@ public class BackendApplication {
                     .matiere(web)
                     .build();
 
-            planificationRepository.saveAll(Arrays.asList(coursJava, controleJava1, controleJava2, controleWeb));
+            Planification examenWeb = Planification.builder()
+                    .date(LocalDate.now().minusMonths(1))
+                    .nbHeures(4)
+                    .typeSemaine(TypeSemaine.EXAMEN)
+                    .matiere(web)
+                    .build();
 
-            System.out.println("✅ Données de test générées : API prête pour le Data-Grid et les Alertes !");
+            planificationRepository.saveAll(Arrays.asList(coursJava, controleJava1, controleJava2, examenJava, controleWeb, examenWeb));
+
+            System.out.println("✅ Base de données initialisée avec succès !");
         };
     }
 }
-

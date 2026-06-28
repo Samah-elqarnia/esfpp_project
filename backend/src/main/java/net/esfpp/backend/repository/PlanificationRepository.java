@@ -10,11 +10,4 @@ import java.util.List;
 
 public interface PlanificationRepository extends JpaRepository<Planification, Long> {
 
-
-    List<Planification> findByMatiereId(Long matiereId);
-
 }
-
-
-
-

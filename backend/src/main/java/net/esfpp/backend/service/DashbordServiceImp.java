@@ -33,11 +33,19 @@ public class DashbordServiceImp implements DashbordService{
         List<Matiere> matieres = matiereRepository.findAll();
         List<AlerteDTO> alertes = new ArrayList<>();
 
-        // Vérification sécurisée côté Java pour éviter les crashs SQL
         for (Matiere m : matieres) {
-            if (m.getDateExamen() != null && m.getDateExamen().isBefore(LocalDate.now()) &&
-                    (m.getExamenRealise() == null || !m.getExamenRealise())) {
-                alertes.add(new AlerteDTO(m.getNom(), "Examen non réalisé (Date dépassée)"));
+            // 1. On cherche s'il y a un créneau "EXAMEN" planifié dans le passé
+            boolean examenPlanifiePasse = false;
+            if (m.getPlanifications() != null) {
+                examenPlanifiePasse = m.getPlanifications().stream()
+                        .anyMatch(p -> p.getTypeSemaine() == TypeSemaine.EXAMEN
+                                && p.getDate() != null
+                                && p.getDate().isBefore(LocalDate.now()));
+            }
+
+            // 2. Si la date de l'examen est passée MAIS qu'il n'est pas validé = ALERTE !
+            if (examenPlanifiePasse && (m.getExamenRealise() == null || !m.getExamenRealise())) {
+                alertes.add(new AlerteDTO(m.getNom(), "Examen en retard par rapport au planning"));
             }
         }
         return alertes;
