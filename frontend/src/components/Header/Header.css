@@ -10,7 +10,7 @@
 .header-title h2 {
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #FFFFFF;
 }
 
 .header-actions {
@@ -31,18 +31,18 @@
 }
 
 .search-bar:focus-within {
-  border-color: var(--primary);
+  border-color: var(--color-accent);
   background-color: var(--surface);
 }
 
 .search-icon {
-  color: var(--text-muted);
+  color: #FFFFFF;
 }
 
 .search-bar input {
   background: transparent;
   border: none;
-  color: var(--text-primary);
+  color: #FFFFFF;
   outline: none;
   font-family: inherit;
   font-size: 0.95rem;
@@ -51,7 +51,7 @@
 
 .academic-year-badge {
   background-color: var(--primary-pale);
-  color: var(--primary);
+  color: var(--color-accent);
   font-weight: 600;
   font-size: 0.85rem;
   padding: 0.4rem 0.8rem;

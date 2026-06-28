@@ -71,7 +71,7 @@ export const users = [
 export const semestres = [
   { id: 'S1', nom: 'Semestre 1' },
   { id: 'S2', nom: 'Semestre 2' },
-  { id: 'A', nom: 'Année universitaire complète' },
+  { id: 'A', nom: 'Année' },
 ];
 
 // Reconstructed logigrammes mock data
@@ -228,60 +228,6 @@ export const planningMatières = {
         cours: { 6: 3, 7: 3, 8: 3, 9: 3, 10: 6, 11: 6, 12: 6, 13: 6, 14: 6 },
         controles: [],
         examens: [{ semaine: 17, realise: false }]
-      }
-    }
-  ],
-  'F1_AS1_S2': [
-    {
-      id: 'm19', nom: "Soins du patient en fin de vie", formateur: 'ZOURARAH CHAFIA', vhg: 18, progress: 20,
-      planification: {
-        cours: { 18: 2, 19: 2, 20: 2, 21: 2, 22: 2, 23: 2, 24: 2, 25: 2, 26: 2, 27: 2 },
-        controles: [{ semaine: 28, realise: false }],
-        examens: [{ semaine: 32, realise: false }]
-      }
-    },
-    {
-      id: 'm20', nom: "Soins d'hygiène avancés", formateur: 'Aimouche', vhg: 20, progress: 10,
-      planification: {
-        cours: { 18: 2, 19: 2, 20: 2, 21: 2, 22: 2, 23: 2, 24: 2, 25: 2, 26: 2, 27: 2 },
-        controles: [{ semaine: 29, realise: false }],
-        examens: [{ semaine: 33, realise: false }]
-      }
-    }
-  ],
-  'F2_IA1_S2': [
-    {
-      id: 'm21', nom: "Soins d'urgence", formateur: 'Mr Adam Kamal', vhg: 40, progress: 50,
-      planification: {
-        cours: { 18: 4, 19: 4, 20: 4, 21: 4, 22: 4, 23: 4, 24: 4, 25: 4, 26: 4 },
-        controles: [{ semaine: 28, realise: false }],
-        examens: [{ semaine: 34, realise: false }]
-      }
-    },
-    {
-      id: 'm22', nom: "Pratiques infirmières spécialisées", formateur: 'Khalifi Abdelmajid', vhg: 50, progress: 40,
-      planification: {
-        cours: { 18: 3, 19: 3, 20: 3, 21: 3, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 3, 28: 3 },
-        controles: [{ semaine: 30, realise: false }],
-        examens: [{ semaine: 34, realise: false }]
-      }
-    }
-  ],
-  'F3_Radio1_S2': [
-    {
-      id: 'm23', nom: "Imagerie médicale avancée", formateur: 'Dr Tahiri', vhg: 50, progress: 60,
-      planification: {
-        cours: { 18: 4, 19: 4, 20: 4, 21: 4, 22: 4, 23: 4, 24: 4, 25: 4, 26: 4 },
-        controles: [{ semaine: 29, realise: false }],
-        examens: [{ semaine: 34, realise: false }]
-      }
-    },
-    {
-      id: 'm24', nom: "Sécurité radiologique", formateur: 'Mr Benabbou', vhg: 30, progress: 45,
-      planification: {
-        cours: { 18: 3, 19: 3, 20: 3, 21: 3, 22: 3, 23: 3, 24: 3, 25: 3, 26: 3, 27: 3 },
-        controles: [{ semaine: 31, realise: false }],
-        examens: [{ semaine: 34, realise: false }]
       }
     }
   ]

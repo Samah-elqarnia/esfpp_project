@@ -1,8 +1,8 @@
 .card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border-color);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--card-shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -18,7 +18,7 @@
 .card-title {
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--color-primary);
   margin: 0;
 }
 
@@ -33,4 +33,5 @@
   background-color: var(--surface-alt);
   display: flex;
   align-items: center;
+  color: #FFFFFF;
 }

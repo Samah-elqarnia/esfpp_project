@@ -27,12 +27,12 @@
 }
 
 .tab-btn:hover {
-  color: var(--primary);
+  color: var(--color-accent);
 }
 
 .tab-btn.active {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
 }
 
 .tab-content {
@@ -62,15 +62,15 @@
 }
 
 .import-message.success {
-  background-color: #ecfdf5;
-  border-color: #bbf7d0;
-  color: #166534;
+  background-color: rgba(22, 163, 74, 0.14);
+  border-color: rgba(22, 163, 74, 0.3);
+  color: #9fe2b1;
 }
 
 .import-message.error {
-  background-color: #fef2f2;
-  border-color: #fecaca;
-  color: #991b1b;
+  background-color: rgba(220, 38, 38, 0.14);
+  border-color: rgba(220, 38, 38, 0.3);
+  color: #f7a8a8;
 }
 
 .import-preview {
@@ -106,6 +106,7 @@
   padding: 1rem;
   margin-bottom: 1rem;
   background-color: var(--surface-alt);
+  color: #FFFFFF;
 }
 
 .preview-card-header {
@@ -120,7 +121,7 @@
   display: flex;
   gap: 0.75rem;
   margin-bottom: 0.75rem;
-  color: var(--text-secondary);
+  color: #FFFFFF;
 }
 
 .preview-row .label {
@@ -140,7 +141,7 @@
 }
 
 .preview-programme thead th {
-  color: var(--text-secondary);
+  color: #FFFFFF;
   font-size: 0.9rem;
 }
 

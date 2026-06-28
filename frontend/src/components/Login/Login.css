@@ -70,14 +70,14 @@
 
 .login-form input:focus {
   border-color: var(--primary);
-  background-color: #eef6ff;
+  background-color: var(--surface);
 }
 
 .login-error {
   padding: 0.85rem 1rem;
   border-radius: var(--radius-md);
-  background-color: #fee2e2;
-  color: #8b1c1c;
+  background-color: rgba(220, 38, 38, 0.16);
+  color: #f8c3c3;
   font-weight: 600;
 }
 

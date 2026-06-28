@@ -10,7 +10,7 @@
 
 .badge-default {
   background-color: var(--bg-tertiary);
-  color: var(--text-secondary);
+  color: #FFFFFF;
 }
 
 .badge-success {

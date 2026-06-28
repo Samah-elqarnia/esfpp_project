@@ -52,9 +52,6 @@ export default function Dashboard() {
   const [dismissedAlerts, setDismissedAlerts] = useState([]);
   const [weekLabels, setWeekLabels] = useState([]);
 
-  const weekCount = selectedSemestre === 'A' ? 34 : 17;
-  const columnCount = 4 + weekCount;
-
   const availablePromotions = useMemo(() => {
     if (!selectedFiliere) return [];
     return filieres.find((f) => f.id === selectedFiliere)?.promotions || [];
@@ -78,9 +75,9 @@ export default function Dashboard() {
     if (!selectedAcademicYear) return;
     const year = anneesAcademiques.find((item) => item.id === selectedAcademicYear);
     if (!year) return;
-    const mondays = getWeekMondays(year.dateDebut, weekCount);
+    const mondays = getWeekMondays(year.dateDebut, 17);
     setWeekLabels(mondays);
-  }, [selectedAcademicYear, weekCount]);
+  }, [selectedAcademicYear]);
 
   const buildPlanningData = () => {
     const keys = Object.keys(planningMatières).filter((key) => {
@@ -147,7 +144,7 @@ export default function Dashboard() {
       <td>{m.nom}</td>
       <td>{m.formateur}</td>
       <td>{m.vhg}h</td>
-      {Array.from({ length: weekCount }).map((_, i) => {
+      {Array.from({ length: 17 }).map((_, i) => {
         const semaine = i + 1;
         const isVacance = planningData.vacances.includes(semaine);
         if (isVacance) {
@@ -320,7 +317,7 @@ export default function Dashboard() {
               <thead>
                 <tr className="month-row">
                   <th colSpan="4">Matière</th>
-                  <th colSpan={weekCount}>Semaines</th>
+                  <th colSpan="17">Semaines</th>
                 </tr>
                 <tr className="week-row">
                   <th>#</th>
@@ -329,7 +326,7 @@ export default function Dashboard() {
                   <th>VHG</th>
                   {weekLabels.length > 0
                     ? weekLabels.map((label, index) => <th key={index}>{label}</th>)
-                    : Array.from({ length: weekCount }).map((_, i) => <th key={i}>S{i + 1}</th>)}
+                    : Array.from({ length: 17 }).map((_, i) => <th key={i}>S{i + 1}</th>)}
                 </tr>
               </thead>
               <tbody>
@@ -351,7 +348,6 @@ export default function Dashboard() {
               </tbody>
             </table>
           </div>
-
           <div className="planning-summary">
             {planningData.matieres.length > 0 && (
               <>
@@ -366,7 +362,6 @@ export default function Dashboard() {
     </div>
   );
 }
-
 
 
 

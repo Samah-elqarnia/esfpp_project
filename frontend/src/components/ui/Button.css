@@ -18,26 +18,26 @@
 
 /* Variants */
 .btn-primary {
-  background-color: var(--primary);
-  color: white;
+  background-color: var(--color-accent);
+  color: #FFFFFF;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--primary-light);
+  background-color: var(--color-accent-hover);
 }
 
 .btn-secondary {
   background-color: var(--surface-alt);
-  color: var(--text-primary);
+  color: #FFFFFF;
   border: 1px solid var(--border);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: var(--border);
+  background-color: var(--surface-variant);
 }
 
 .btn-danger {
-  background-color: #fee2e2;
+  background-color: rgba(220, 38, 38, 0.14);
   color: var(--danger);
   border: 1px solid var(--danger);
 }
