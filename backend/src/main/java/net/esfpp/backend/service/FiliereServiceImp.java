@@ -1,10 +1,13 @@
 package net.esfpp.backend.service;
 
 import lombok.RequiredArgsConstructor;
+import net.esfpp.backend.dto.FiliereDto;
+import net.esfpp.backend.entity.Classe;
 import net.esfpp.backend.entity.Filiere;
 import net.esfpp.backend.repository.FiliereRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -13,8 +16,22 @@ public class FiliereServiceImp implements FiliereService{
     private final FiliereRepository filiereRepository;
 
     @Override
-    public List<Filiere> getAllFilieres() {
-        return filiereRepository.findAll();
+    public List<FiliereDto> getAllFilieres() {
+        List<Filiere> filiereList=filiereRepository.findAll();
+        List<FiliereDto> filiereDtoList=new ArrayList<>();
+        for (Filiere filiere:filiereList){
+            FiliereDto filiereDto=new FiliereDto();
+            filiereDto.setId(filiere.getId());
+            filiereDto.setNom(filiere.getNom());
+            filiereDto.setDescription(filiere.getDescription());
+            for(Classe classe:filiere.getClasses()){
+                filiereDto.getPromotionList().add(classe.getNom());
+                filiereDto.setNumbreMatier(filiereDto.getNumbreMatier()+classe.getMatieres().size());
+            }
+            filiereDtoList.add(filiereDto);
+        }
+
+        return filiereDtoList;
     }
 
     @Override
