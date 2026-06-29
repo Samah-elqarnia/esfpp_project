@@ -34,17 +34,7 @@ public class DashboardController {
     public ResponseEntity<List<ChargeHoraireProfesseurDTO>> getChargesHoraires() {
         return ResponseEntity.ok(dashboardService.getChargeHoraireGlobale());
     }
-    @GetMapping("/details")
-    public ResponseEntity<DashboardDetailsDTO> getDashboardDetails(
-            @RequestParam(required = false) Long filiereId,
-            @RequestParam(required = false) Long promotionId,
-            @RequestParam(required = false) Long semestreId,
-            @RequestParam(required = false) Long anneeId,
-            @RequestParam(required = false) Long professeurId) {
 
-        return ResponseEntity.ok(dashboardService.getDashboardDetails(
-                filiereId, promotionId, semestreId, anneeId, professeurId));
-    }
     @GetMapping("/matieres-data")
     public ResponseEntity<List<MatiereDetailDTO>> getMatieresDataGrid(
             @RequestParam(required = false) Long filiereId,
