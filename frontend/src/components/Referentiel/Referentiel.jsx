@@ -1,11 +1,13 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from 'xlsx';
-import { filieres as initialFilieres, formateurs, anneesAcademiques } from '../../data/mockData';
+import { filieres as initialFilieres, formateurs, anneesAcademiques } from '../../data/mockData.js';
 import './Referentiel.css';
+import axios from "axios";
+
 
 export default function Referentiel() {
   const [activeTab, setActiveTab] = useState('filieres');
-  const [filieres, setFilieres] = useState([...initialFilieres]);
+  const [filieres, setFilieres] = useState([]);
   const [importPreview, setImportPreview] = useState(null);
   const [importMessage, setImportMessage] = useState('');
   const [importError, setImportError] = useState('');
@@ -16,6 +18,19 @@ export default function Referentiel() {
       fileInputRef.current.click();
     }
   };
+  const getFilieres = async () => {
+    try {
+      const response = await axios.get("http://localhost:8080/api/filieres");
+      setFilieres(response.data);
+      console.log("very goode")
+      console.log(response.data)
+    } catch (error) {
+      console.error("Erreur lors du chargement des filières :", error);
+    }
+  };
+  useEffect(() => {
+    getFilieres();
+  }, []);
 
   const parseExcelRow = (row) => {
     const normalize = (value) => String(value ?? '').trim();
@@ -208,9 +223,9 @@ export default function Referentiel() {
                 {filieres.map((f) => (
                   <tr key={f.id}>
                     <td>{f.nom}</td>
-                    <td>{f.niveau}</td>
-                    <td>{f.promotions.join(', ')}</td>
-                    <td>{f.description?.includes('Importé') ? 'Importé' : '-'}</td>
+                    <td>{f.description}</td>
+                    <td></td>
+                    <td></td>
                     <td>
                       <div className="action-buttons">
                         <button className="btn-outline btn-sm">Modifier</button>

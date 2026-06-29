@@ -1,11 +1,12 @@
 package net.esfpp.backend.service;
 
+import net.esfpp.backend.dto.FiliereDto;
 import net.esfpp.backend.entity.Filiere;
 
 import java.util.List;
 
 public interface FiliereService {
-     List<Filiere> getAllFilieres();
+     List<FiliereDto> getAllFilieres();
      Filiere getFiliereById(Long id);
 
      Filiere createFiliere(Filiere filiere);

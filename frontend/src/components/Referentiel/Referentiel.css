@@ -150,6 +150,9 @@
   border-collapse: collapse;
   text-align: left;
 }
+.data-table td{
+  color: #FFFFFF;
+}
 
 .data-table th, .data-table td {
   padding: 1rem;
