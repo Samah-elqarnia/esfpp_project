@@ -1,11 +1,12 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from "react"; 
+import axios from 'axios';
 import * as XLSX from 'xlsx';
 import { filieres as initialFilieres, formateurs, anneesAcademiques } from '../../data/mockData';
 import './Referentiel.css';
 
 export default function Referentiel() {
   const [activeTab, setActiveTab] = useState('filieres');
-  const [filieres, setFilieres] = useState([...initialFilieres]);
+  const [filieres, setFilieres] = useState([]);
   const [importPreview, setImportPreview] = useState(null);
   const [importMessage, setImportMessage] = useState('');
   const [importError, setImportError] = useState('');
@@ -16,6 +17,16 @@ export default function Referentiel() {
       fileInputRef.current.click();
     }
   };
+  const getFilieres = async () => {
+    try {
+      const response = await axios.get("http://localhost:8080/api/filieres");
+      setFilieres(response.data);
+    } catch (error) {
+      console.error("Erreur lors du chargement des filières :", error);
+    }
+  };
+
+  useEffect(() => {getFilieres();}, []);
 
   const parseExcelRow = (row) => {
     const normalize = (value) => String(value ?? '').trim();
