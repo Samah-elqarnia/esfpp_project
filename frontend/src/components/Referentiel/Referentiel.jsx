@@ -8,10 +8,14 @@ import axios from "axios";
 export default function Referentiel() {
   const [activeTab, setActiveTab] = useState('filieres');
   const [filieres, setFilieres] = useState([]);
+  const [anneeAcadimiques, setAnneeAcadimiques] = useState([]);
+  const [professur, setProfessur] = useState([]);
   const [importPreview, setImportPreview] = useState(null);
   const [importMessage, setImportMessage] = useState('');
   const [importError, setImportError] = useState('');
   const fileInputRef = useRef(null);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [selectedFiliere, setSelectedFiliere] = useState(null);
 
   const handleFileClick = () => {
     if (fileInputRef.current) {
@@ -22,15 +26,85 @@ export default function Referentiel() {
     try {
       const response = await axios.get("http://localhost:8080/api/filieres");
       setFilieres(response.data);
-      console.log("very goode")
-      console.log(response.data)
     } catch (error) {
       console.error("Erreur lors du chargement des filières :", error);
     }
   };
+  const getAnneAcadimique = async () => {
+    try {
+
+      const response = await axios.get("http://localhost:8080/api/AnneeAcadimique");
+      setAnneeAcadimiques(response.data);
+    } catch (error) {
+      console.error("Erreur lors du chargement des filières :", error);
+    }
+  };
+  const getProfessur = async () => {
+    try {
+
+      const response = await axios.get("http://localhost:8080/api/dashboard/professeurs/charges-horaires");
+      setProfessur(response.data);
+    } catch (error) {
+      console.error("Erreur lors du chargement des filières :", error);
+    }
+  };
+  const creerNouvelleAnnee = async () => {
+
+    try {
+
+      const response = await axios.post(
+        "http://localhost:8080/api/AnneeAcadimique"
+      );
+
+      // Recharger la liste
+      await getAnneesAcademiques();
+
+      alert("Nouvelle année créée avec succès.");
+
+    } catch (error) {
+
+      console.error(error);
+      alert("Erreur lors de la création.");
+
+    }
+
+  };
   useEffect(() => {
     getFilieres();
   }, []);
+  useEffect(() => {
+    getAnneAcadimique();
+  }, []);
+  useEffect(() => {
+    getProfessur();
+  }, []);
+  const openDeleteModal = (filiere) => {
+    setSelectedFiliere(filiere);
+    setShowDeleteModal(true);
+  };
+  const closeDeleteModal = () => {
+    setShowDeleteModal(false);
+    setSelectedFiliere(null);
+  };
+  const deleteAnneeAcadimique = async (id) => {
+    console.log(id)
+    
+
+    try {
+      console.log("affiche")
+
+      await axios.delete(`http://localhost:8080/api/AnneeAcadimique/${id}` );
+
+      closeDeleteModal();
+
+      getFilieres();
+
+    } catch (error) {
+      console.error(error);
+      alert("Erreur lors de la suppression.");
+    }
+  };
+
 
   const parseExcelRow = (row) => {
     const normalize = (value) => String(value ?? '').trim();
@@ -42,64 +116,47 @@ export default function Referentiel() {
       volume: normalize(row['Volume horaire'] ?? row['Volume_horaire'] ?? row['VH'] ?? '0')
     };
   };
+  
 
   const handleFileChange = async (event) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+    const files = event.target.files;
+
+    if (!files || files.length === 0) {
+      return;
+    }
+
+    await uploadFiles(files);
+
+    event.target.value = "";
+  };
+  const uploadFiles = async (files) => {
+
+    const formData = new FormData();
+
+    for (let i = 0; i < files.length; i++) {
+      formData.append("files", files[i]);
+    }
 
     try {
-      const buffer = await file.arrayBuffer();
-      const workbook = XLSX.read(buffer, { type: 'array' });
-      const sheet = workbook.Sheets[workbook.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
-      if (rows.length === 0) {
-        throw new Error('Le fichier est vide.');
-      }
 
-      const grouped = {};
-      rows.forEach((rawRow) => {
-        const row = parseExcelRow(rawRow);
-        if (!row.filiere || !row.matiere) return;
-
-        const key = `${row.filiere}|${row.niveau}`;
-        grouped[key] = grouped[key] || {
-          id: `IMPORT_${row.filiere}_${row.niveau}`,
-          nom: row.filiere,
-          niveau: row.niveau || 'Niveau non précisé',
-          promotions: new Set(),
-          programme: []
-        };
-
-        if (row.promotion) {
-          grouped[key].promotions.add(row.promotion);
+      const response = await axios.post(
+        "http://localhost:8080/api/excel/excel",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data"
+          }
         }
+        
+      );
+      await getFilieres();
 
-        grouped[key].programme.push({
-          matiere: row.matiere,
-          volume: row.volume || '0'
-        });
-      });
+      alert("Import terminé avec succès !");
 
-      const preview = Object.values(grouped).map((item) => ({
-        ...item,
-        promotions: Array.from(item.promotions)
-      }));
+      console.log(response.data);
 
-      if (preview.length === 0) {
-        throw new Error('Aucune filière valide trouvée dans le fichier.');
-      }
-
-      setImportPreview(preview);
-      setImportMessage('Aperçu prêt. Vérifiez les filières avant la confirmation.');
-      setImportError('');
     } catch (error) {
-      setImportPreview(null);
-      setImportMessage('');
-      setImportError(error.message || 'Impossible de lire le fichier Excel.');
-    } finally {
-      if (fileInputRef.current) {
-        fileInputRef.current.value = '';
-      }
+      console.error(error);
     }
   };
 
@@ -157,6 +214,7 @@ export default function Referentiel() {
               ref={fileInputRef}
               type="file"
               accept=".xlsx,.xls"
+              multiple
               className="hidden-file-input"
               onChange={handleFileChange}
             />
@@ -164,50 +222,7 @@ export default function Referentiel() {
             {importMessage && <div className="import-message success">{importMessage}</div>}
             {importError && <div className="import-message error">{importError}</div>}
 
-            {importPreview && (
-              <div className="import-preview">
-                <div className="preview-header">
-                  <div>
-                    <h4>Aperçu de l'import</h4>
-                    <p>Contrôlez les filières et les programmes avant confirmation.</p>
-                  </div>
-                  <div className="preview-actions">
-                    <button className="btn-outline" onClick={cancelImport}>Annuler</button>
-                    <button className="btn-primary" onClick={confirmImport}>Confirmer l'import</button>
-                  </div>
-                </div>
-                {importPreview.map((row) => (
-                  <div key={row.id} className="preview-card">
-                    <div className="preview-card-header">
-                      <strong>{row.nom}</strong>
-                      <span>{row.niveau}</span>
-                    </div>
-                    <div className="preview-row">
-                      <span className="label">Promotions:</span>
-                      <span>{row.promotions.join(', ')}</span>
-                    </div>
-                    <div className="preview-programme">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Matière</th>
-                            <th>Volume horaire</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {row.programme.map((item, index) => (
-                            <tr key={index}>
-                              <td>{item.matiere}</td>
-                              <td>{item.volume}h</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+            
 
             <table className="data-table">
               <thead>
@@ -221,11 +236,12 @@ export default function Referentiel() {
               </thead>
               <tbody>
                 {filieres.map((f) => (
+                  
                   <tr key={f.id}>
                     <td>{f.nom}</td>
                     <td>{f.description}</td>
-                    <td></td>
-                    <td></td>
+                    <td>{f.promotionList.join(" / ")}</td>
+                    <td>{f.numbreMatier}</td>
                     <td>
                       <div className="action-buttons">
                         <button className="btn-outline btn-sm">Modifier</button>
@@ -247,33 +263,31 @@ export default function Referentiel() {
             <table className="data-table">
               <thead>
                 <tr>
+                  <th>Id</th>
                   <th>Nom complet</th>
-                  <th>Statut</th>
                   <th>Heures affectées</th>
-                  <th>Filières enseignées</th>
                   <th>Charge (Workload)</th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
-                {formateurs.map((f) => (
-                  <tr key={f.id}>
-                    <td>{f.nom}</td>
-                    <td>{f.statut}</td>
-                    <td>{f.heuresAffectees}h</td>
-                    <td>{f.filieres.join(', ')}</td>
+                {professur.map((f) => (
+                  <tr key={f.professeurId}>
+                    <td>{f.professeurId}</td>
+                    <td>{f.nomProfesseur}</td>
+                    <td>{f.heuresAssignees}h</td>
                     <td>
                       <div className="workload-bar-container">
                         <div
-                          className={`workload-bar ${f.heuresAffectees > 350 ? 'workload-red' : f.heuresAffectees > 200 ? 'workload-amber' : 'workload-green'}`}
-                          style={{ width: `${Math.min(100, (f.heuresAffectees / f.chargeMax) * 100)}%` }}
+                          className={`workload-bar ${f.heuresAssignees > 100 ? 'workload-red' : f.heuresAssignees > 50 ? 'workload-amber' : 'workload-green'}`}
+                          style={{ width: `${Math.min(100, (f.heuresAssignees / f.chargeMax) * 100)}%` }}
                         ></div>
                       </div>
                     </td>
                     <td>
                       <div className="action-buttons">
                         <button className="btn-outline btn-sm">Modifier</button>
-                        <button className="btn-danger btn-sm">Supprimer</button>
+                        <button className="btn-danger btn-sm" >Supprimer</button>
                       </div>
                     </td>
                   </tr>
@@ -286,7 +300,7 @@ export default function Referentiel() {
         {activeTab === 'annees' && (
           <div className="tab-pane">
             <div className="tab-actions">
-              <button className="btn-primary">Ajouter année</button>
+              <button className="btn-primary" onClick={creerNouvelleAnnee}>Ajouter année</button>
             </div>
             <table className="data-table">
               <thead>
@@ -299,23 +313,20 @@ export default function Referentiel() {
                 </tr>
               </thead>
               <tbody>
-                {anneesAcademiques.map((a) => (
+                {anneeAcadimiques.map((a) => (
                   <tr key={a.id}>
                     <td>{a.libelle}</td>
                     <td>{a.dateDebut}</td>
                     <td>{a.dateFin}</td>
                     <td>
-                      <span className={`badge ${a.statut === 'Active' ? 'badge-success' : 'badge-warning'}`}>
-                        {a.statut}
+                      <span className="badge-success">
+                        Active
                       </span>
                     </td>
                     <td>
                       <div className="action-buttons">
                         <button className="btn-outline btn-sm">Modifier</button>
-                        {a.statut !== 'Active' && (
-                          <button className="btn-success btn-sm">Définir comme active</button>
-                        )}
-                        <button className="btn-danger btn-sm">Supprimer</button>
+                        <button className="btn-danger btn-sm" onClick={() => deleteAnneeAcadimique(a.id)}>Supprimer</button>
                       </div>
                     </td>
                   </tr>
@@ -325,6 +336,7 @@ export default function Referentiel() {
           </div>
         )}
       </div>
+      
     </div>
   );
 }
