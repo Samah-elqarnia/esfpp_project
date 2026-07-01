@@ -41,4 +41,17 @@ export async function getDashboardAlertesControles() {
   return data;
 }
 
+/**
+ * Toggle the seanceRealise status of a planification.
+ * Uses PATCH /api/planification/{id}/realise — only sends the boolean value.
+ * @param {number} planifId - planification ID
+ * @param {boolean} seanceRealise - new value to set
+ */
+export async function updatePlanificationRealise(planifId, seanceRealise) {
+  const { data } = await api.patch(`/planification/${planifId}/realise`, {
+    seanceRealise,
+  });
+  return data;
+}
+
 export default api;

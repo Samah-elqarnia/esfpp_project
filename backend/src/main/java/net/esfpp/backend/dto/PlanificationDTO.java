@@ -15,4 +15,5 @@ public class PlanificationDTO {
     private LocalDate date;
     private Integer nbHeures;
     private String typeSemaine;
+    private boolean seanceRealise;
 }

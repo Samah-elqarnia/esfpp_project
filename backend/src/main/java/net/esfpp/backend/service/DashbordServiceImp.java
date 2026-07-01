@@ -116,21 +116,37 @@ public class DashbordServiceImp implements DashbordService{
                                 .date(p.getDate())
                                 .nbHeures(p.getNbHeures())
                                 .typeSemaine(p.getTypeSemaine() != null ? p.getTypeSemaine().name() : "NON_DEFINI")
+                                .seanceRealise(p.isSeanceRealise())
                                 .build())
                         .collect(Collectors.toList());
             }
+
+            // ── Compute vHGRealise live from planifications ──────────────────────
+            // A séance counts as réalisée if seanceRealise=true OR its date is in the past.
+            int vHGRealise = 0;
+            if (m.getPlanifications() != null) {
+                vHGRealise = m.getPlanifications().stream()
+                        .filter(p -> p.getNbHeures() != null
+                                && p.getTypeSemaine() != TypeSemaine.VACANCE
+                                && (p.isSeanceRealise()
+                                    || (p.getDate() != null && p.getDate().isBefore(LocalDate.now()))))
+                        .mapToInt(p -> p.getNbHeures())
+                        .sum();
+            }
+
+            int vhg = m.getVhg() != null ? m.getVhg() : 0;
+            double pourcentageRealise = (vhg > 0) ? (vHGRealise * 100.0 / vhg) : 0.0;
 
             return MatiereDetailDTO.builder()
                     .id(m.getId())
                     .nomMatiere(m.getNom())
                     .nomClasse(m.getClasse() != null ? m.getClasse().getNom() : "Non définie")
-                    .vhg(m.getVhg())
+                    .vhg(vhg)
                     .professeur(nomProfesseur)
                     .statutExamen(statutExamen)
                     .nombreControlesFaits(controlesFaits)
-                    .vHGRealise(m.getVHGRealise())
-                    .pourcentageRealise(m.getPourcentageRealise())
-
+                    .vHGRealise(vHGRealise)
+                    .pourcentageRealise(pourcentageRealise)
                     .planifications(planificationsList)
                     .build();
 
