@@ -3,6 +3,7 @@ package net.esfpp.backend.service;
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.*;
 import net.esfpp.backend.entity.Matiere;
+import net.esfpp.backend.entity.Planification;
 import net.esfpp.backend.entity.Professeur;
 import net.esfpp.backend.entity.TypeSemaine;
 import net.esfpp.backend.repository.AffectationRepository;
@@ -12,6 +13,7 @@ import net.esfpp.backend.repository.ProfesseurRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -32,20 +34,30 @@ public class DashbordServiceImp implements DashbordService{
     public List<AlerteDTO> getAlertesExamens() {
         List<Matiere> matieres = matiereRepository.findAll();
         List<AlerteDTO> alertes = new ArrayList<>();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         for (Matiere m : matieres) {
-            // 1. On cherche s'il y a un créneau "EXAMEN" planifié dans le passé
-            boolean examenPlanifiePasse = false;
-            if (m.getPlanifications() != null) {
-                examenPlanifiePasse = m.getPlanifications().stream()
-                        .anyMatch(p -> p.getTypeSemaine() == TypeSemaine.EXAMEN
-                                && p.getDate() != null
-                                && p.getDate().isBefore(LocalDate.now()));
-            }
+            // On vérifie si la matière n'a pas encore son examen de validé
+            if (m.getExamenRealise() == null || !m.getExamenRealise()) {
 
-            // 2. Si la date de l'examen est passée MAIS qu'il n'est pas validé = ALERTE !
-            if (examenPlanifiePasse && (m.getExamenRealise() == null || !m.getExamenRealise())) {
-                alertes.add(new AlerteDTO(m.getNom(), "Examen en retard par rapport au planning"));
+                // On cherche s'il y a une planification d'examen dont la date est déjà passée
+                LocalDate dateExamenRetard = null;
+                if (m.getPlanifications() != null) {
+                    dateExamenRetard = m.getPlanifications().stream()
+                            .filter(p -> p.getTypeSemaine() == TypeSemaine.EXAMEN)
+                            .filter(p -> p.getDate() != null && p.getDate().isBefore(LocalDate.now()))
+                            .map(Planification::getDate)
+                            .findFirst()
+                            .orElse(null);
+                }
+
+                // S'il y a bien une date dépassée, on génère l'alerte avec la date précise
+                if (dateExamenRetard != null) {
+                    alertes.add(new AlerteDTO(
+                            m.getNom(),
+                            "L'examen final prévu le " + dateExamenRetard.format(formatter) + " est en retard."
+                    ));
+                }
             }
         }
         return alertes;
@@ -55,32 +67,39 @@ public class DashbordServiceImp implements DashbordService{
     public List<AlerteDTO> getAlertesControles() {
         List<Matiere> matieres = matiereRepository.findAll();
         List<AlerteDTO> alertes = new ArrayList<>();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         for (Matiere m : matieres) {
-            // 1. On compte combien de contrôles ont été validés (true)
+            // 1. On compte combien de contrôles le professeur a déjà validé
             long controlesFaits = 0;
             if (m.getControleRealise() != null) {
                 controlesFaits = m.getControleRealise().stream().filter(b -> b != null && b).count();
             }
 
-            // 2. On compte combien de créneaux "CONTROLE" étaient prévus dans le passé
-            long controlesPlanifiesPasses = 0;
             if (m.getPlanifications() != null) {
-                controlesPlanifiesPasses = m.getPlanifications().stream()
-                        .filter(p -> p.getTypeSemaine() == TypeSemaine.CONTROLE
-                                && p.getDate() != null
-                                && p.getDate().isBefore(LocalDate.now()))
-                        .count();
-            }
+                // 2. On récupère toutes les dates de contrôles qui sont DÉJÀ PASSÉES dans le calendrier
+                List<LocalDate> datesControlesPasses = m.getPlanifications().stream()
+                        .filter(p -> p.getTypeSemaine() == TypeSemaine.CONTROLE)
+                        .filter(p -> p.getDate() != null && p.getDate().isBefore(LocalDate.now()))
+                        .map(Planification::getDate)
+                        .sorted() // On les trie du plus ancien au plus récent
+                        .collect(Collectors.toList());
 
-            // 3. Si on a fait moins de contrôles que ce qui était planifié = ALERTE !
-            if (controlesFaits < controlesPlanifiesPasses) {
-                alertes.add(new AlerteDTO(m.getNom(), "Contrôle en retard par rapport au planning semestriel"));
+                // 3. Si le calendrier indique plus de dates passées que ce que le prof a validé = RETARD !
+                if (datesControlesPasses.size() > controlesFaits) {
+
+                    // On récupère la date exacte du contrôle manquant (grâce à l'index)
+                    LocalDate dateEnRetard = datesControlesPasses.get((int) controlesFaits);
+
+                    alertes.add(new AlerteDTO(
+                            m.getNom(),
+                            "Le contrôle continu prévu le " + dateEnRetard.format(formatter) + " n'a pas été réalisé."
+                    ));
+                }
             }
         }
         return alertes;
     }
-
     // ==========================================
     // MODULE 3 : DATA-GRID (LISTE DÉTAILLÉE)
     // ==========================================
@@ -96,7 +115,7 @@ public class DashbordServiceImp implements DashbordService{
             String nomProfesseur = "Sans Professeur";
             if (m.getAffectations() != null && !m.getAffectations().isEmpty()) {
                 nomProfesseur = m.getAffectations().stream()
-                        .map(a -> a.getProfesseur().getNom() + " " + a.getProfesseur().getPrenom())
+                        .map(a -> a.getProfesseur().getNom())
                         .collect(Collectors.joining(", "));
             }
 

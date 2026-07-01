@@ -175,7 +175,7 @@
 .box-cc      { background-color: #fde8c8; }
 .box-exa-red { background-color: #fcd5d5; }
 .box-realise { background-color: #c3f0ca; }
-.box-vac     { background-color: #7c3aed; } /* purple */
+.box-vac     { background-color: #7dd3fc; } /* sky blue */
 
 /* ===== Grid Container ===== */
 .grid-container {
@@ -227,11 +227,45 @@
   min-width: 42px;
 }
 
-/* ── Vacation week header: purple, date still visible in white ── */
+/* ── Vacation week header: sky blue, date visible in dark text ── */
 .th-vac-col {
-  background-color: #7c3aed !important;
-  color: #ffffff !important;
+  background-color: #7dd3fc !important;
+  color: #0c4a6e !important;
   font-weight: 700;
+}
+
+/* ── Annual view S1 / S2 top header ── */
+.th-s1-header {
+  background-color: #dbeafe !important;
+  color: #1e3a5f !important;
+  font-weight: 800;
+  border-right: 4px solid #93c5fd !important;
+}
+.th-s2-header {
+  background-color: #dcfce7 !important;
+  color: #14532d !important;
+  font-weight: 800;
+  border-left: 4px solid #86efac !important;
+}
+
+/* ── Semester separator column (both header and body rows) ── */
+.th-separator,
+.th-semester-sep {
+  background-color: #93c5fd !important;
+  width: 8px !important;
+  min-width: 8px !important;
+  max-width: 8px !important;
+  padding: 0 !important;
+  border-left: 2px solid #3b82f6 !important;
+  border-right: 2px solid #3b82f6 !important;
+}
+.td-semester-sep {
+  background-color: #bfdbfe;
+  width: 8px;
+  min-width: 8px;
+  padding: 0;
+  border-left: 2px solid #93c5fd;
+  border-right: 2px solid #93c5fd;
 }
 
 /* ── Exam week header: light pink ── */
@@ -366,10 +400,10 @@
   color: #15803d;
 }
 
-/* ── Vacation column cell — purple ── */
+/* ── Vacation column cell: sky blue ── */
 .cell-vac-col {
-  background-color: #7c3aed;
-  color: #ffffff;
+  background-color: #7dd3fc;
+  color: #0c4a6e;
   font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.03em;

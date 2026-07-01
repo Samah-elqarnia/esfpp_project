@@ -161,7 +161,10 @@ export default function Dashboard() {
   const [selectedTeacher, setSelectedTeacher] = useState("");
   const [donneesTableau, setDonneesTableau] = useState([]);
   const [alertesMetier, setAlertesMetier] = useState([]);
-  const [dismissedAlerts, setDismissedAlerts] = useState([]);
+  // Dismissed alerts are persisted to localStorage so they survive page reloads
+  const [dismissedAlerts, setDismissedAlerts] = useState(
+    () => JSON.parse(localStorage.getItem("dismissedAlerts") || "[]"),
+  );
   const [loading, setLoading] = useState(false);
   const [weekLabels, setWeekLabels] = useState([]);
   const [totalWeeks, setTotalWeeks] = useState(52);
@@ -316,7 +319,7 @@ export default function Dashboard() {
         ...mapAlertes(alertesExamens, "danger"),
         ...mapAlertes(alertesControles, "warning"),
       ]);
-      setDismissedAlerts([]);
+      // Do NOT reset dismissedAlerts on reload — keep persisted ones
       setRealiseOverrides({});
       setFiltersInitialized(true);
       if (!options.silent) toast.success("Tableau mis à jour");
@@ -381,22 +384,29 @@ export default function Dashboard() {
     [alertesMetier, dismissedAlerts],
   );
 
-  const closeAlert = (alertId) => setDismissedAlerts((prev) => [...prev, alertId]);
+  const closeAlert = (alertId) => {
+    setDismissedAlerts((prev) => {
+      const next = [...prev, alertId];
+      localStorage.setItem("dismissedAlerts", JSON.stringify(next));
+      return next;
+    });
+  };
 
   // ── Render helpers ────────────────────────────────────────────────────────
 
   /**
    * Determine effective réalisé state for a cell.
-   * Priority: optimistic override > auto (past date) > seanceRealise from API
+   * For EXAMEN: override > auto (past date) > seanceRealise from API
+   * For CONTROLE: override > seanceRealise from API (NO auto-date — must be manual)
    */
-  function isRealise(data) {
+  function isRealise(data, isControle = false) {
     if (!data) return false;
     const { planifId, seanceRealise, date } = data;
     if (planifId !== undefined && realiseOverrides[planifId] !== undefined) {
       return realiseOverrides[planifId];
     }
-    // Auto: past date → réalisé
-    if (isPastDate(date)) return true;
+    // Controls are manual only — do NOT auto-check based on date
+    if (!isControle && isPastDate(date)) return true;
     return seanceRealise;
   }
 
@@ -406,7 +416,8 @@ export default function Dashboard() {
     Array.from({ length: totalWeeks }).forEach((_, i) => {
       const data = m.weekData[i + 1];
       if (data && data.type !== "VACANCE" && data.type !== "NON_DEFINI") {
-        if (isRealise(data)) {
+        const ctrl = data.type === "CONTROLE";
+        if (isRealise(data, ctrl)) {
           dynamicVhRealise += (data.nbHeures || 0);
         }
       }
@@ -504,9 +515,10 @@ export default function Dashboard() {
           return <td key={semaine} className="cell cell-empty" />;
         })}
 
-        {/* Annual view extra columns */}
+        {/* Annual view separator + extra summary columns */}
         {isAnneeView && (
           <>
+            <td className="td-semester-sep" />
             <td className="td-annual td-vh-realise">{dynamicVhRealise}h</td>
             <td className="td-annual td-vh-restant">{dynamicVhRestant}h</td>
             <td className="td-annual td-taux">
@@ -521,176 +533,196 @@ export default function Dashboard() {
         )}
       </tr>
     );
+  };
 
-    // ── Filter change ─────────────────────────────────────────────────────────
+  // ── Filter change ─────────────────────────────────────────────────────────
 
-    const handleFilterChange = (nextState) => {
-      if (Object.prototype.hasOwnProperty.call(nextState, "filiereId")) setSelectedFiliere(nextState.filiereId);
-      if (Object.prototype.hasOwnProperty.call(nextState, "promotionId")) setSelectedPromotion(nextState.promotionId);
-      if (Object.prototype.hasOwnProperty.call(nextState, "semestreId")) setSelectedSemestre(nextState.semestreId);
-      if (Object.prototype.hasOwnProperty.call(nextState, "anneeId")) setSelectedAcademicYear(nextState.anneeId);
-      if (Object.prototype.hasOwnProperty.call(nextState, "professeurId")) setSelectedTeacher(nextState.professeurId);
-    };
+  const handleFilterChange = (nextState) => {
+    if (Object.prototype.hasOwnProperty.call(nextState, "filiereId")) setSelectedFiliere(nextState.filiereId);
+    if (Object.prototype.hasOwnProperty.call(nextState, "promotionId")) setSelectedPromotion(nextState.promotionId);
+    if (Object.prototype.hasOwnProperty.call(nextState, "semestreId")) setSelectedSemestre(nextState.semestreId);
+    if (Object.prototype.hasOwnProperty.call(nextState, "anneeId")) setSelectedAcademicYear(nextState.anneeId);
+    if (Object.prototype.hasOwnProperty.call(nextState, "professeurId")) setSelectedTeacher(nextState.professeurId);
+  };
 
-    const canShowPlanning = Boolean(
-      selectedFiliere && selectedPromotion && selectedSemestre && selectedAcademicYear,
+  const canShowPlanning = Boolean(
+    selectedFiliere && selectedPromotion && selectedSemestre && selectedAcademicYear,
+  );
+
+  const handleShowPlanning = () => {
+    if (!canShowPlanning) {
+      toast.info("Personnalisez les filtres avant d'afficher le planning");
+      return;
+    }
+    loadDashboardData(
+      {
+        filiereId: selectedFiliere,
+        promotionId: selectedPromotion,
+        semestreId: selectedSemestre,
+        anneeId: selectedAcademicYear,
+        professeurId: selectedTeacher,
+      },
+      { silent: false },
     );
+  };
 
-    const handleShowPlanning = () => {
-      if (!canShowPlanning) {
-        toast.info("Personnalisez les filtres avant d'afficher le planning");
-        return;
-      }
-      loadDashboardData(
-        {
-          filiereId: selectedFiliere,
-          promotionId: selectedPromotion,
-          semestreId: selectedSemestre,
-          anneeId: selectedAcademicYear,
-          professeurId: selectedTeacher,
-        },
-        { silent: false },
-      );
-    };
+  const handleExportPlanning = async () => {
+    if (!planningRef.current || !filteredMatieres.length) return;
+    const filiereName =
+      listesFilieres.find((f) => String(f.id) === String(selectedFiliere))?.nom || "general";
+    const filename = `rapport_dashboard_${filiereName}_${new Date().toISOString().slice(0, 10)}.pdf`;
+    await exportToPDF(planningRef.current, filename, {
+      filiere: filiereName,
+      periode: getSemestreLabel(selectedSemestre),
+      annee: currentAcademicYear,
+    });
+  };
 
-    const handleExportPlanning = async () => {
-      if (!planningRef.current || !filteredMatieres.length) return;
-      const filiereName =
-        listesFilieres.find((f) => String(f.id) === String(selectedFiliere))?.nom || "general";
-      const filename = `rapport_dashboard_${filiereName}_${new Date().toISOString().slice(0, 10)}.pdf`;
-      await exportToPDF(planningRef.current, filename, {
-        filiere: filiereName,
-        periode: getSemestreLabel(selectedSemestre),
-        annee: currentAcademicYear,
-      });
-    };
+  const renderSummaryValue = (value) => getValueLabel(value, "0");
 
-    const renderSummaryValue = (value) => getValueLabel(value, "0");
+  // ── Semester boundary vars (used in annual view for separator column) ───
+  const s1Half = Math.ceil(totalWeeks / 2);
+  const s1WeekCount = isAnneeView ? s1Half : displayedWeekCount;
+  const s2WeekCount = isAnneeView ? (totalWeeks - s1Half) : 0;
 
-    // ── The total number of <th> columns when annual view ─────────────────────
-    const totalColspan = 4 + displayedWeekCount + (isAnneeView ? 3 : 0);
+  // ── Total colspan for empty-state row ─────────────────────────────
+  // annual = 4 info cols + week cols + 1 separator + 3 VH cols
+  const totalColspan = 4 + displayedWeekCount + (isAnneeView ? 4 : 0);
 
-    // ── JSX ───────────────────────────────────────────────────────────────────
+  // ── JSX ───────────────────────────────────────────────────────────────────
 
-    return (
-      <div className="dashboard-container">
-        <DashboardFilters
-          selectedFiliere={selectedFiliere}
-          setSelectedFiliere={(value) => handleFilterChange({ filiereId: value, promotionId: "" })}
-          selectedPromotion={selectedPromotion}
-          setSelectedPromotion={(value) => handleFilterChange({ promotionId: value })}
-          availablePromotions={availablePromotions}
-          selectedSemestre={selectedSemestre}
-          setSelectedSemestre={(value) => handleFilterChange({ semestreId: value })}
-          selectedAcademicYear={selectedAcademicYear}
-          setSelectedAcademicYear={(value) => handleFilterChange({ anneeId: value })}
-          selectedTeacher={selectedTeacher}
-          setSelectedTeacher={(value) => handleFilterChange({ professeurId: value })}
-          availableTeachers={listesProfesseurs}
-          availableFilieres={listesFilieres}
-          availableAnneesAcademiques={availableAnneesAcademiques}
-          onShow={handleShowPlanning}
-          canShow={canShowPlanning}
-        />
+  return (
+    <div className="dashboard-container">
+      <DashboardFilters
+        selectedFiliere={selectedFiliere}
+        setSelectedFiliere={(value) => handleFilterChange({ filiereId: value, promotionId: "" })}
+        selectedPromotion={selectedPromotion}
+        setSelectedPromotion={(value) => handleFilterChange({ promotionId: value })}
+        availablePromotions={availablePromotions}
+        selectedSemestre={selectedSemestre}
+        setSelectedSemestre={(value) => handleFilterChange({ semestreId: value })}
+        selectedAcademicYear={selectedAcademicYear}
+        setSelectedAcademicYear={(value) => handleFilterChange({ anneeId: value })}
+        selectedTeacher={selectedTeacher}
+        setSelectedTeacher={(value) => handleFilterChange({ professeurId: value })}
+        availableTeachers={listesProfesseurs}
+        availableFilieres={listesFilieres}
+        availableAnneesAcademiques={availableAnneesAcademiques}
+        onShow={handleShowPlanning}
+        canShow={canShowPlanning}
+      />
 
-        <div className="filter-actions">
+      <div className="filter-actions">
+        <button
+          className="btn-danger"
+          onClick={handleExportPlanning}
+          disabled={!filteredMatieres.length || loading}
+        >
+          Exporter PDF
+        </button>
+      </div>
+
+      {alerts.length > 0 && (
+        <div className="dashboard-alerts-wrapper">
           <button
-            className="btn-danger"
-            onClick={handleExportPlanning}
-            disabled={!filteredMatieres.length || loading}
+            className="alerts-toggle-btn"
+            onClick={() => setAlertsOpen(!alertsOpen)}
           >
-            Exporter PDF
+            Notifications ({alerts.length}) {alertsOpen ? "▲" : "▼"}
           </button>
-        </div>
-
-        {alerts.length > 0 && (
-          <div className="dashboard-alerts-wrapper">
-            <button
-              className="alerts-toggle-btn"
-              onClick={() => setAlertsOpen(!alertsOpen)}
-            >
-              Notifications ({alerts.length}) {alertsOpen ? "▲" : "▼"}
-            </button>
-            {alertsOpen && (
-              <div className="dashboard-alerts">
-                {alerts.map((alert) => (
-                  <div key={alert.id} className={`alert-card alert-${alert.type}`}>
-                    <div>
-                      <strong>{alert.title}</strong>
-                      <p>{alert.message}</p>
-                    </div>
-                    <button className="alert-close" onClick={() => closeAlert(alert.id)}>
-                      ✕
-                    </button>
+          {alertsOpen && (
+            <div className="dashboard-alerts">
+              {alerts.map((alert) => (
+                <div key={alert.id} className={`alert-card alert-${alert.type}`}>
+                  <div>
+                    <strong>{alert.title}</strong>
+                    <p>{alert.message}</p>
                   </div>
-                ))}
-              </div>
+                  <button className="alert-close" onClick={() => closeAlert(alert.id)}>
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {loading && (
+        <div className="dashboard-loading">Chargement des données du tableau de bord...</div>
+      )}
+
+      {!loading && !filtersInitialized && (
+        <div className="dashboard-empty-state">
+          Personnalisez vos filtres pour afficher le planning.
+        </div>
+      )}
+
+      {!loading && filteredMatieres.length > 0 && (
+        <div className="planning-section" ref={planningRef}>
+          {/* Legend */}
+          <div className="planning-legend">
+            <span className="legend-item">
+              <span className="box box-cours" /> Cours
+            </span>
+            <span className="legend-item">
+              <span className="box box-cc" /> Contrôle continu
+            </span>
+            <span className="legend-item">
+              <span className="box box-exa-red" /> Examen non réalisé
+            </span>
+            <span className="legend-item">
+              <span className="box box-realise" /> Réalisé
+            </span>
+            <span className="legend-item">
+              <span className="box box-vac" /> Vacance
+            </span>
+            {isAnneeView && (
+              <span className="legend-hint">
+                ℹ️ Vue annuelle : colonnes VH Réalisé / Restant / Taux visibles
+              </span>
             )}
           </div>
-        )}
 
-        {loading && (
-          <div className="dashboard-loading">Chargement des données du tableau de bord...</div>
-        )}
-
-        {!loading && !filtersInitialized && (
-          <div className="dashboard-empty-state">
-            Personnalisez vos filtres pour afficher le planning.
-          </div>
-        )}
-
-        {!loading && filteredMatieres.length > 0 && (
-          <div className="planning-section" ref={planningRef}>
-            {/* Legend */}
-            <div className="planning-legend">
-              <span className="legend-item">
-                <span className="box box-cours" /> Cours
-              </span>
-              <span className="legend-item">
-                <span className="box box-cc" /> Contrôle continu
-              </span>
-              <span className="legend-item">
-                <span className="box box-exa-red" /> Examen non réalisé
-              </span>
-              <span className="legend-item">
-                <span className="box box-realise" /> Réalisé
-              </span>
-              <span className="legend-item">
-                <span className="box box-vac" /> Vacance
-              </span>
-              {isAnneeView && (
-                <span className="legend-hint">
-                  ℹ️ Vue annuelle : colonnes VH Réalisé / Restant / Taux visibles
-                </span>
-              )}
-            </div>
-
-            {/* Planning table */}
-            <div className="grid-container">
-              <table className="planning-grid">
-                <thead>
-                  <tr className="month-row">
-                    <th colSpan={4} className="th-matiere">Matière</th>
-                    <th colSpan={displayedWeekCount} className="th-semaines">
-                      {isAnneeView ? "Année universitaire" : getSemestreLabel(selectedSemestre)}
-                    </th>
-                    {isAnneeView && (
+          {/* Planning table */}
+          <div className="grid-container">
+            <table className="planning-grid">
+              <thead>
+                <tr className="month-row">
+                  <th colSpan={4} className="th-matiere">Matière</th>
+                  {isAnneeView ? (
+                    <>
+                      {/* Two-tier S1 | separator | S2 header */}
+                      <th colSpan={s1WeekCount} className="th-semaines th-s1-header">Semestre 1</th>
+                      <th className="th-separator" />
+                      <th colSpan={s2WeekCount} className="th-semaines th-s2-header">Semestre 2</th>
+                      <th className="th-annual th-vh-realise">VH Réalisé</th>
+                      <th className="th-annual th-vh-restant">VH Restant</th>
+                      <th className="th-annual th-taux">Taux de réalisation</th>
+                    </>
+                  ) : (
+                    <>
+                      <th colSpan={displayedWeekCount} className="th-semaines">
+                        {getSemestreLabel(selectedSemestre)}
+                      </th>
+                    </>
+                  )}
+                </tr>
+                <tr className="week-row">
+                  <th>#</th>
+                  <th>Nom de la matière</th>
+                  <th>Formateur</th>
+                  <th>VHG</th>
+                  {displayedWeekLabels.map((label, index) => {
+                    const semaine = weekStart + index;
+                    const globalType = globalWeekTypes[semaine];
+                    // Insert visual separator before week half+1 in annual view
+                    const isSeparatorBefore = isAnneeView && semaine === s1Half + 1;
+                    return (
                       <>
-                        <th className="th-annual th-vh-realise">VH Réalisé</th>
-                        <th className="th-annual th-vh-restant">VH Restant</th>
-                        <th className="th-annual th-taux">Taux de réalisation</th>
-                      </>
-                    )}
-                  </tr>
-                  <tr className="week-row">
-                    <th>#</th>
-                    <th>Nom de la matière</th>
-                    <th>Formateur</th>
-                    <th>VHG</th>
-                    {displayedWeekLabels.map((label, index) => {
-                      const semaine = weekStart + index;
-                      const globalType = globalWeekTypes[semaine];
-                      return (
+                        {isSeparatorBefore && (
+                          <th key={`sep-${semaine}`} className="th-semester-sep" />
+                        )}
                         <th
                           key={index}
                           className={
@@ -710,47 +742,47 @@ export default function Dashboard() {
                         >
                           {label}
                         </th>
-                      );
-                    })}
-                    {isAnneeView && (
-                      <>
-                        <th className="th-annual" />
-                        <th className="th-annual" />
-                        <th className="th-annual" />
                       </>
-                    )}
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredMatieres.map((m, index) => renderMatiereRow(m, index))}
-                  {filteredMatieres.length === 0 && (
-                    <tr>
-                      <td
-                        colSpan={totalColspan}
-                        style={{ textAlign: "center", padding: "2rem", color: "var(--text-muted)" }}
-                      >
-                        Aucune matière ne correspond à cette sélection.
-                      </td>
-                    </tr>
+                    );
+                  })}
+                  {isAnneeView && (
+                    <>
+                      <th className="th-annual" />
+                      <th className="th-annual" />
+                      <th className="th-annual" />
+                    </>
                   )}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Summary */}
-            <div className="planning-summary">
-              <span>Vacances: {vacationWeeksCount} semaine(s)</span>
-              <span>{renderSummaryValue(filteredMatieres.length)} matière(s) affichée(s)</span>
-            </div>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredMatieres.map((m, index) => renderMatiereRow(m, index))}
+                {filteredMatieres.length === 0 && (
+                  <tr>
+                    <td
+                      colSpan={totalColspan}
+                      style={{ textAlign: "center", padding: "2rem", color: "var(--text-muted)" }}
+                    >
+                      Aucune matière ne correspond à cette sélection.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
-        )}
 
-        {!loading && filtersInitialized && filteredMatieres.length === 0 && (
-          <div className="dashboard-empty-state">
-            Aucune donnée n&apos;est disponible pour cette sélection.
+          {/* Summary */}
+          <div className="planning-summary">
+            <span>Vacances: {vacationWeeksCount} semaine(s)</span>
+            <span>{renderSummaryValue(filteredMatieres.length)} matière(s) affichée(s)</span>
           </div>
-        )}
-      </div>
-    );
-  }
+        </div>
+      )}
+
+      {!loading && filtersInitialized && filteredMatieres.length === 0 && (
+        <div className="dashboard-empty-state">
+          Aucune donnée n&apos;est disponible pour cette sélection.
+        </div>
+      )}
+    </div>
+  );
 }
