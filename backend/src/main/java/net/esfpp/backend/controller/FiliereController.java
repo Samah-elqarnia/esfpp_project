@@ -2,6 +2,7 @@ package net.esfpp.backend.controller;
 
 
 import lombok.RequiredArgsConstructor;
+import net.esfpp.backend.dto.FiliereDto;
 import net.esfpp.backend.entity.Filiere;
 import net.esfpp.backend.service.FiliereService;
 import org.springframework.http.HttpStatus;
@@ -13,11 +14,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/filieres")
 @RequiredArgsConstructor
+@CrossOrigin("*")
 public class FiliereController {
     private final FiliereService filiereService;
 
     @GetMapping
-    public ResponseEntity<List<Filiere>> getAll() {
+    public ResponseEntity<List<FiliereDto>> getAll() {
         return ResponseEntity.ok(filiereService.getAllFilieres());
     }
 

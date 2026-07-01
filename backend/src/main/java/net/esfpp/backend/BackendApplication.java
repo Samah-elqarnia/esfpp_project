@@ -24,20 +24,8 @@ public class BackendApplication {
     CommandLineRunner initData(UtilisateurRepository utilisateurRepository) {
         return args -> {
 
-            // On vérifie si la base est vide. Si oui, on crée juste l'Admin pour pouvoir se connecter.
-            if (utilisateurRepository.count() == 0) {
-                Utilisateur admin = Utilisateur.builder()
-                        .nom("Directeur")
-                        .prenom("ESFPP")
-                        .email("admin@esfpp.ma")
-                        .motDePasse("123456")
-                        .actif(true)
-                        .build();
-                utilisateurRepository.save(admin);
-
-                System.out.println("✅ Base de données vierge initialisée.");
-                System.out.println("✅ Compte Admin créé. L'application est prête pour l'importation de fichiers !");
-            }
+            
+            System.out.println("✅ Base de données initialisée avec succès !");
         };
     }
 }
