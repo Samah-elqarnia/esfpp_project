@@ -53,6 +53,16 @@
   font-size: 0.95rem;
 }
 
+.dashboard-loading,
+.dashboard-empty-state {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: var(--text-secondary);
+  padding: 1rem 1.25rem;
+}
+
 .filter-actions {
   display: flex;
   justify-content: flex-end;
@@ -156,11 +166,21 @@
   border-radius: 4px;
 }
 
-.box-cours { background-color: var(--primary-pale); }
-.box-cc { background-color: rgba(201, 168, 76, 0.18); }
-.box-exa-red { background-color: rgba(220, 38, 38, 0.14); }
-.box-realise { background-color: #dcfce7; }
-.box-vac { background-color: var(--surface-alt); }
+.box-cours {
+  background-color: var(--primary-pale);
+}
+.box-cc {
+  background-color: rgba(201, 168, 76, 0.18);
+}
+.box-exa-red {
+  background-color: rgba(220, 38, 38, 0.14);
+}
+.box-realise {
+  background-color: #dcfce7;
+}
+.box-vac {
+  background-color: var(--surface-alt);
+}
 
 .grid-container {
   overflow-x: auto;
@@ -177,7 +197,8 @@
   font-size: 0.85rem;
 }
 
-.planning-grid th, .planning-grid td {
+.planning-grid th,
+.planning-grid td {
   border: 1px solid var(--border);
   padding: 0.5rem;
 }
@@ -230,13 +251,34 @@
   transition: background-color 0.2s;
 }
 
-.cell-cours { background-color: var(--primary-pale); color: var(--primary); }
-.cell-cc { background-color: rgba(201, 168, 76, 0.16); color: var(--warning); }
-.cell-exa-non-realise { background-color: rgba(220, 38, 38, 0.14); color: var(--danger); }
-.cell-exa-realise { background-color: #dcfce7; color: var(--success); }
-.cell-cc-realise { background-color: #dcfce7; color: var(--success); }
-.cell-vac { background-color: var(--surface-alt); color: var(--text-secondary); font-size: 0.75rem; }
-.cell-empty { background-color: transparent; }
+.cell-cours {
+  background-color: var(--primary-pale);
+  color: var(--primary);
+}
+.cell-cc {
+  background-color: rgba(201, 168, 76, 0.16);
+  color: var(--warning);
+}
+.cell-exa-non-realise {
+  background-color: rgba(220, 38, 38, 0.14);
+  color: var(--danger);
+}
+.cell-exa-realise {
+  background-color: #dcfce7;
+  color: var(--success);
+}
+.cell-cc-realise {
+  background-color: #dcfce7;
+  color: var(--success);
+}
+.cell-vac {
+  background-color: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.cell-empty {
+  background-color: transparent;
+}
 
 .cell-clickable {
   cursor: pointer;

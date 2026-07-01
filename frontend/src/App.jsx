@@ -8,6 +8,7 @@ import Users from './components/Users/Users';
 import Login from './components/Login/Login';
 import PrivateRoute from './components/PrivateRoute';
 import { useAuth } from './context/AuthContext';
+import NotificationCenter from './components/ui/NotificationCenter';
 
 const viewTitles = {
   dashboard: 'Tableau de bord',
@@ -90,6 +91,7 @@ function App() {
 
   return (
     <div className="app-container">
+      <NotificationCenter />
       {user && (
         <Sidebar
           currentView={currentView}
