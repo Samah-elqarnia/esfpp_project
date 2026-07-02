@@ -95,6 +95,7 @@ export default function DashboardFilters({
       <select
         value={selectedTeacher}
         onChange={(e) => setSelectedTeacher(e.target.value)}
+        disabled={!selectedFiliere || !selectedPromotion || !selectedAcademicYear}
       >
         <option value="">Par Professeur ▾</option>
         {availableTeachers.map((teacher) => (

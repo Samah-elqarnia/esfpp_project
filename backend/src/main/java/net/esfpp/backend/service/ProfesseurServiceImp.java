@@ -55,4 +55,9 @@ public class ProfesseurServiceImp implements ProfesseurService {
 
         professeurRepository.delete(professeur);
     }
+
+    @Override
+    public List<Professeur> getProfesseursByFilters(Long filiereId, Long promotionId, Long anneeId) {
+        return professeurRepository.findProfesseursByFilters(filiereId, promotionId, anneeId);
+    }
 }

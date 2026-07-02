@@ -15,4 +15,6 @@ public interface ProfesseurService {
     Professeur updateProfesseur(Long id, Professeur professeur);
 
     void deleteProfesseur(Long id);
+
+    List<Professeur> getProfesseursByFilters(Long filiereId, Long promotionId, Long anneeId);
 }

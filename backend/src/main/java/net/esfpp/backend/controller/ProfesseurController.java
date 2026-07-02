@@ -17,13 +17,18 @@ public class ProfesseurController {
     private final ProfesseurService professeurService;
 
     @GetMapping
-    public ResponseEntity<?> getAllProf() {
-        try{
+    public ResponseEntity<?> getAllProf(
+            @RequestParam(required = false) Long filiereId,
+            @RequestParam(required = false) Long promotionId,
+            @RequestParam(required = false) Long anneeId) {
+        try {
+            if (filiereId != null || promotionId != null || anneeId != null) {
+                return ResponseEntity.ok(professeurService.getProfesseursByFilters(filiereId, promotionId, anneeId));
+            }
             return ResponseEntity.ok(professeurService.getAllProfesseur());
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         }
-
     }
 
     @GetMapping("/{id}")

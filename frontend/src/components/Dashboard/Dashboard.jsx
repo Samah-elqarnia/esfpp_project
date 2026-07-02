@@ -265,15 +265,13 @@ export default function Dashboard() {
     let cancelled = false;
     async function loadReferenceData() {
       try {
-        const [filieresData, classesData, professeursData] = await Promise.all([
+        const [filieresData, classesData] = await Promise.all([
           getFilieres(),
           getClasses(),
-          getProfesseurs(),
         ]);
         if (cancelled) return;
         setListesFilieres(Array.isArray(filieresData) ? filieresData : []);
         setListesPromotions(Array.isArray(classesData) ? classesData : []);
-        setListesProfesseurs(Array.isArray(professeursData) ? professeursData : []);
 
         const yearsFromFilieres = Array.isArray(filieresData)
           ? filieresData
@@ -291,9 +289,6 @@ export default function Dashboard() {
             yearsFromFilieres[0];
           if (defaultYear) setSelectedAcademicYear(String(defaultYear.id));
         }
-        // NOTE: Alerts are NOT loaded here — they require a filière selection
-        // to avoid fetching 100+ irrelevant alerts across all filières.
-        // They will be loaded in loadDashboardData() with the active filters.
       } catch {
         if (!cancelled) toast.error("Impossible de charger les filtres");
       }
@@ -301,6 +296,31 @@ export default function Dashboard() {
     loadReferenceData();
     return () => { cancelled = true; };
   }, []);
+
+  // Load professors dynamically when the required filter conditions are met
+  useEffect(() => {
+    let cancelled = false;
+    async function loadFilteredProfesseurs() {
+      if (!selectedFiliere || !selectedPromotion || !selectedAcademicYear) {
+        setListesProfesseurs([]);
+        setSelectedTeacher("");
+        return;
+      }
+      try {
+        const data = await getProfesseurs({
+          filiereId: selectedFiliere,
+          promotionId: selectedPromotion,
+          anneeId: getBackendAcademicYearId(selectedAcademicYear),
+        });
+        if (cancelled) return;
+        setListesProfesseurs(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("Failed to load filtered professors", err);
+      }
+    }
+    loadFilteredProfesseurs();
+    return () => { cancelled = true; };
+  }, [selectedFiliere, selectedPromotion, selectedAcademicYear]);
 
   // ── Data loading ──────────────────────────────────────────────────────────
 

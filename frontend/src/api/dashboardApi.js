@@ -14,8 +14,15 @@ export async function getClasses() {
   return data;
 }
 
-export async function getProfesseurs() {
-  const { data } = await api.get("/professeurs");
+export async function getProfesseurs(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(
+      ([, value]) => value !== null && value !== undefined && value !== "",
+    ),
+  );
+  const { data } = await api.get("/professeurs", {
+    params: cleanParams,
+  });
   return data;
 }
 
