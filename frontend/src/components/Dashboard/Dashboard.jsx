@@ -128,6 +128,7 @@ function buildPlanningRow(matiere, selectedAcademicYear, academicYears) {
     id: matiere.id,
     nom: matiere.nomMatiere,
     formateur: matiere.professeur,
+    professeurIds: matiere.professeurIds ?? [],
     vhg,
     vhRealise,
     vhRestant,
@@ -345,7 +346,6 @@ export default function Dashboard() {
           promotionId: filters.promotionId || null,
           semestreId: getBackendSemestreId(filters.semestreId),
           anneeId: getBackendAcademicYearId(filters.anneeId),
-          professeurId: filters.professeurId || null,
         }),
         getDashboardAlertesExamens(alertFilterParams),
         getDashboardAlertesControles(alertFilterParams),
@@ -398,7 +398,12 @@ export default function Dashboard() {
 
   // ── Derived data ──────────────────────────────────────────────────────────
 
-  const filteredMatieres = useMemo(() => donneesTableau, [donneesTableau]);
+  const filteredMatieres = useMemo(() => {
+    if (!selectedTeacher) return donneesTableau;
+    return donneesTableau.filter((m) =>
+      m.professeurIds?.some((id) => String(id) === String(selectedTeacher))
+    );
+  }, [donneesTableau, selectedTeacher]);
 
   /**
    * globalWeekTypes: per week index → 'VACANCE' | 'EXAMEN' (first match across all matieres).
@@ -406,7 +411,7 @@ export default function Dashboard() {
    */
   const globalWeekTypes = useMemo(() => {
     const types = {};
-    filteredMatieres.forEach((matiere) => {
+    donneesTableau.forEach((matiere) => {
       Object.entries(matiere.weekData || {}).forEach(([week, data]) => {
         const wIndex = Number(week);
         if (data.type === "VACANCE" && !types[wIndex]) {
@@ -417,7 +422,7 @@ export default function Dashboard() {
       });
     });
     return types;
-  }, [filteredMatieres]);
+  }, [donneesTableau]);
 
   const vacationWeeksCount = useMemo(() => {
     const vacSet = new Set();

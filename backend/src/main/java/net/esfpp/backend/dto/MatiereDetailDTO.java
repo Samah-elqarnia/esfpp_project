@@ -16,6 +16,7 @@ public class MatiereDetailDTO {
     private String nomClasse;
     private Integer vhg;
     private String professeur;
+    private List<Long> professeurIds;
     private String statutExamen;
     private long nombreControlesFaits;
 

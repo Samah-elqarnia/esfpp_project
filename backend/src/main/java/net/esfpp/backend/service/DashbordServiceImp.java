@@ -120,10 +120,18 @@ public class DashbordServiceImp implements DashbordService{
 
         return matieres.stream().map(m -> {
 
+            List<Long> professeurIds = new ArrayList<>();
             String nomProfesseur = "Sans Professeur";
             if (m.getAffectations() != null && !m.getAffectations().isEmpty()) {
                 nomProfesseur = m.getAffectations().stream()
-                        .map(a -> a.getProfesseur().getNom())
+                        .map(a -> {
+                            if (a.getProfesseur() != null) {
+                                professeurIds.add(a.getProfesseur().getId());
+                                return a.getProfesseur().getNom();
+                            }
+                            return "";
+                        })
+                        .filter(nom -> !nom.isEmpty())
                         .collect(Collectors.joining(", "));
             }
 
@@ -170,6 +178,7 @@ public class DashbordServiceImp implements DashbordService{
                     .nomClasse(m.getClasse() != null ? m.getClasse().getNom() : "Non définie")
                     .vhg(vhg)
                     .professeur(nomProfesseur)
+                    .professeurIds(professeurIds)
                     .statutExamen(statutExamen)
                     .nombreControlesFaits(controlesFaits)
                     .vHGRealise(vHGRealise)
