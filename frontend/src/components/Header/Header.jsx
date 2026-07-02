@@ -3,7 +3,7 @@ import { useAlerts } from '../../context/AlertsContext';
 import './Header.css';
 
 export default function Header({ title }) {
-  const { alertCount } = useAlerts();
+  const { alertCount, alertsOpen, setAlertsOpen } = useAlerts();
 
   return (
     <header className="header">
@@ -14,7 +14,11 @@ export default function Header({ title }) {
         <div className="academic-year-badge">
           Année 2025-2026
         </div>
-        <button className="icon-button" title={`${alertCount} notification(s)`}>
+        <button
+          className={`icon-button ${alertsOpen ? 'icon-button--active' : ''}`}
+          title={alertCount > 0 ? `${alertCount} notification(s) — cliquer pour ${alertsOpen ? 'fermer' : 'ouvrir'}` : 'Aucune notification'}
+          onClick={() => setAlertsOpen(!alertsOpen)}
+        >
           <Bell size={20} />
           {alertCount > 0 && (
             <span className="notification-badge notification-badge--count">

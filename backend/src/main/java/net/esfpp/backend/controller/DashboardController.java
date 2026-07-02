@@ -19,13 +19,19 @@ public class DashboardController {
     private final DashbordService dashboardService;
 
     @GetMapping("/alertes/controles")
-    public ResponseEntity<List<AlerteDTO>> getAlertesControles() {
-        return ResponseEntity.ok(dashboardService.getAlertesControles());
+    public ResponseEntity<List<AlerteDTO>> getAlertesControles(
+            @RequestParam(required = false) Long filiereId,
+            @RequestParam(required = false) Long promotionId,
+            @RequestParam(required = false) Long anneeId) {
+        return ResponseEntity.ok(dashboardService.getAlertesControles(filiereId, promotionId, anneeId));
     }
 
     @GetMapping("/alertes/examens")
-    public ResponseEntity<List<AlerteDTO>> getAlertesExamens() {
-        return ResponseEntity.ok(dashboardService.getAlertesExamens());
+    public ResponseEntity<List<AlerteDTO>> getAlertesExamens(
+            @RequestParam(required = false) Long filiereId,
+            @RequestParam(required = false) Long promotionId,
+            @RequestParam(required = false) Long anneeId) {
+        return ResponseEntity.ok(dashboardService.getAlertesExamens(filiereId, promotionId, anneeId));
     }
 
     @GetMapping("/professeurs/charges-horaires")

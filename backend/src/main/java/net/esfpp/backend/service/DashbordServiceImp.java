@@ -45,9 +45,12 @@ public class DashbordServiceImp implements DashbordService{
     // ==========================================
 
     @Override
-    public List<AlerteDTO> getAlertesExamens() {
+    public List<AlerteDTO> getAlertesExamens(Long filiereId, Long promotionId, Long anneeId) {
         autoUpdatePastCours();
-        List<Matiere> matieres = matiereRepository.findAll();
+        // Re-use the same filtered query as the data-grid — semestreId/professeurId not needed for alerts
+        List<Matiere> matieres = (filiereId != null || promotionId != null || anneeId != null)
+                ? matiereRepository.findAllWithFilters(filiereId, promotionId, null, anneeId, null)
+                : matiereRepository.findAll();
         List<AlerteDTO> alertes = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -75,9 +78,11 @@ public class DashbordServiceImp implements DashbordService{
     }
 
     @Override
-    public List<AlerteDTO> getAlertesControles() {
+    public List<AlerteDTO> getAlertesControles(Long filiereId, Long promotionId, Long anneeId) {
         autoUpdatePastCours();
-        List<Matiere> matieres = matiereRepository.findAll();
+        List<Matiere> matieres = (filiereId != null || promotionId != null || anneeId != null)
+                ? matiereRepository.findAllWithFilters(filiereId, promotionId, null, anneeId, null)
+                : matiereRepository.findAll();
         List<AlerteDTO> alertes = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 

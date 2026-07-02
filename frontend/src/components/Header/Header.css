@@ -78,6 +78,12 @@
   color: var(--primary);
 }
 
+.icon-button--active {
+  background-color: var(--surface-alt);
+  color: var(--primary);
+  border-color: var(--color-accent);
+}
+
 .notification-badge {
   position: absolute;
   top: -4px;

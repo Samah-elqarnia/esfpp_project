@@ -31,13 +31,19 @@ export async function getDashboardMatieresData(params = {}) {
   return data;
 }
 
-export async function getDashboardAlertesExamens() {
-  const { data } = await api.get("/dashboard/alertes/examens");
+export async function getDashboardAlertesExamens(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(([, v]) => v !== null && v !== undefined && v !== ""),
+  );
+  const { data } = await api.get("/dashboard/alertes/examens", { params: cleanParams });
   return data;
 }
 
-export async function getDashboardAlertesControles() {
-  const { data } = await api.get("/dashboard/alertes/controles");
+export async function getDashboardAlertesControles(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(([, v]) => v !== null && v !== undefined && v !== ""),
+  );
+  const { data } = await api.get("/dashboard/alertes/controles", { params: cleanParams });
   return data;
 }
 
