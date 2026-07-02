@@ -17,6 +17,7 @@ import {
   getFilieres,
   getProfesseurs,
   updatePlanificationRealise,
+  assignOrUpdateProfessor,
 } from "../../api/dashboardApi";
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
@@ -178,6 +179,8 @@ export default function Dashboard() {
   const [totalWeeks, setTotalWeeks] = useState(52);
   const [filtersInitialized, setFiltersInitialized] = useState(false);
   const [realiseOverrides, setRealiseOverrides] = useState({});
+  const [editingMatiereId, setEditingMatiereId] = useState(null);
+  const [allProfesseurs, setAllProfesseurs] = useState([]);
   const planningRef = useRef(null);
   const { setAlertCount, alertsOpen, setAlertsOpen } = useAlerts();
 
@@ -266,13 +269,15 @@ export default function Dashboard() {
     let cancelled = false;
     async function loadReferenceData() {
       try {
-        const [filieresData, classesData] = await Promise.all([
+        const [filieresData, classesData, professorsData] = await Promise.all([
           getFilieres(),
           getClasses(),
+          getProfesseurs(),
         ]);
         if (cancelled) return;
         setListesFilieres(Array.isArray(filieresData) ? filieresData : []);
         setListesPromotions(Array.isArray(classesData) ? classesData : []);
+        setAllProfesseurs(Array.isArray(professorsData) ? professorsData : []);
 
         const yearsFromFilieres = Array.isArray(filieresData)
           ? filieresData
@@ -395,6 +400,23 @@ export default function Dashboard() {
       toast.error("Impossible de mettre à jour le statut");
     }
   }, [loadDashboardData]);
+
+  const handleProfessorChange = useCallback(async (matiereId, profId) => {
+    const currentYearItem = availableAnneesAcademiques.find(
+      (year) => String(year.id) === String(selectedAcademicYear)
+    );
+    const academicYearLabel = currentYearItem ? currentYearItem.libelle : "2025-2026";
+
+    try {
+      await assignOrUpdateProfessor(matiereId, profId || null, academicYearLabel);
+      toast.success("Affectation du formateur mise à jour");
+      await loadDashboardData({}, { silent: true });
+    } catch {
+      toast.error("Impossible de mettre à jour l'affectation");
+    } finally {
+      setEditingMatiereId(null);
+    }
+  }, [selectedAcademicYear, availableAnneesAcademiques, loadDashboardData]);
 
   // ── Derived data ──────────────────────────────────────────────────────────
 
@@ -529,7 +551,32 @@ export default function Dashboard() {
       <tr key={m.id}>
         <td className="td-index">{index + 1}</td>
         <td className="td-nom">{m.nom}</td>
-        <td className="td-formateur">{m.formateur}</td>
+        {editingMatiereId === m.id ? (
+          <td className="td-formateur">
+            <select
+              value={m.professeurIds?.[0] || ""}
+              onChange={(e) => handleProfessorChange(m.id, e.target.value)}
+              onBlur={() => setEditingMatiereId(null)}
+              autoFocus
+              className="select-formateur-inline"
+            >
+              <option value="">Sans Formateur</option>
+              {allProfesseurs.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.nom || "Sans nom"}
+                </option>
+              ))}
+            </select>
+          </td>
+        ) : (
+          <td
+            className="td-formateur cell-editable-formateur"
+            onClick={() => setEditingMatiereId(m.id)}
+            title="Cliquer pour changer le formateur"
+          >
+            {m.formateur}
+          </td>
+        )}
         <td className="td-vhg">{m.vhg}h</td>
 
         {Array.from({ length: displayedWeekCount }).map((_, i) => {

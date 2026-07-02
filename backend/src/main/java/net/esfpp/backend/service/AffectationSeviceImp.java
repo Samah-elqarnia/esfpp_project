@@ -80,6 +80,40 @@ public class AffectationSeviceImp implements AffectationService{
     }
 
     @Override
+    public Affectation assignOrUpdateAffectation(AffectationDto request) {
+        Matiere matiere = matiereRepository.findById(request.getMatiereId())
+                .orElseThrow(() -> new RuntimeException("Matière introuvable"));
+
+        List<Affectation> existing = affectationRepository.findByMatiereId(request.getMatiereId());
+
+        if (request.getProfId() == null) {
+            if (!existing.isEmpty()) {
+                affectationRepository.deleteAll(existing);
+            }
+            return null;
+        }
+
+        Professeur professeur = professeurRepository.findById(request.getProfId())
+                .orElseThrow(() -> new RuntimeException("Professeur introuvable"));
+
+        Affectation affectation;
+        if (!existing.isEmpty()) {
+            affectation = existing.get(0);
+            affectation.setProfesseur(professeur);
+            if (request.getAnneeAffectation() != null) {
+                affectation.setDateAffectation(request.getAnneeAffectation());
+            }
+        } else {
+            affectation = Affectation.builder()
+                    .dateAffectation(request.getAnneeAffectation())
+                    .professeur(professeur)
+                    .matiere(matiere)
+                    .build();
+        }
+        return affectationRepository.save(affectation);
+    }
+
+    @Override
     public void deleteAffectation(Long id) {
         affectationRepository.deleteById(id);
     }

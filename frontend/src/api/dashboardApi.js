@@ -67,4 +67,13 @@ export async function updatePlanificationRealise(planifId, seanceRealise) {
   return data;
 }
 
+export async function assignOrUpdateProfessor(matiereId, profId, anneeAffectation) {
+  const { data } = await api.put("/affectation/assign", {
+    matiereId,
+    profId: profId ? Number(profId) : null,
+    anneeAffectation,
+  });
+  return data;
+}
+
 export default api;

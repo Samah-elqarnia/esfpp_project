@@ -13,6 +13,7 @@ public interface AffectationService {
 
     Affectation createAffectation(AffectationDto request);
     Affectation updetAffectation(Long id,AffectationDto request);
+    Affectation assignOrUpdateAffectation(AffectationDto request);
     void deleteAffectation(Long id);
 }
 

@@ -46,6 +46,19 @@ public class AffectationController {
 
     }
 
+    @PutMapping("/assign")
+    public ResponseEntity<?> assignOrUpdate(@RequestBody AffectationDto request) {
+        try {
+            Affectation result = affectationSeviceImp.assignOrUpdateAffectation(request);
+            if (result == null) {
+                return ResponseEntity.ok().body("{\"status\": \"deleted\"}");
+            }
+            return ResponseEntity.ok(result);
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
 

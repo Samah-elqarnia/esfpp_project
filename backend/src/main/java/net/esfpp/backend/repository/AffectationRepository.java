@@ -12,6 +12,8 @@ public interface AffectationRepository extends JpaRepository<Affectation,Long> {
 
     boolean existsByMatiereId(Long matiereId);
 
+    List<Affectation> findByMatiereId(Long matiereId);
+
     List<Affectation> findByProfesseurIdAndDateAffectation(Long id, String annee);
 
     // Calcule la somme du VHG de toutes les matières affectées à un professeur spécifique (Module 4)
