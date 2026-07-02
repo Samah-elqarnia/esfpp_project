@@ -7,6 +7,7 @@ import {
 import exportToPDF from "../../utils/exportToPDF";
 import { getWeekMondays } from "../../utils/weekUtils";
 import DashboardFilters from "./DashboardFilters";
+import { useAlerts } from "../../context/AlertsContext";
 import "./Dashboard.css";
 import {
   getClasses,
@@ -173,6 +174,7 @@ export default function Dashboard() {
   const alertsOpenState = useState(false);
   const [alertsOpen, setAlertsOpen] = alertsOpenState;
   const planningRef = useRef(null);
+  const { setAlertCount } = useAlerts();
 
   // ── Derived lists ──────────────────────────────────────────────────────────
 
@@ -199,10 +201,34 @@ export default function Dashboard() {
 
   // ── Week range ────────────────────────────────────────────────────────────
 
-  const [weekStart, weekEnd] = useMemo(
-    () => getSemestreWeekRange(selectedSemestre, totalWeeks),
-    [selectedSemestre, totalWeeks],
-  );
+  // Nominal half used as fallback before data is loaded
+  const nominalHalf = Math.ceil(totalWeeks / 2);
+
+  // Semester boundary derived from actual EXAMEN weeks in the first half.
+  // Kept here (before weekStart/weekEnd) so S2 semester view also starts correctly.
+  // Uses donneesTableau (state) directly since filteredMatieres is declared later.
+  const s1BoundaryWeek = useMemo(() => {
+    let lastExamWeek = 0;
+    donneesTableau.forEach((m) => {
+      Object.entries(m.weekData || {}).forEach(([week, data]) => {
+        const wIdx = Number(week);
+        if (data.type === "EXAMEN" && wIdx <= nominalHalf) {
+          lastExamWeek = Math.max(lastExamWeek, wIdx);
+        }
+      });
+    });
+    return lastExamWeek > 0 ? lastExamWeek : nominalHalf;
+  }, [donneesTableau, nominalHalf]);
+
+  const weekStart = useMemo(() => {
+    if (selectedSemestre === "S2") return s1BoundaryWeek + 1;
+    return 1; // S1 or full year starts at 1
+  }, [selectedSemestre, s1BoundaryWeek]);
+
+  const weekEnd = useMemo(() => {
+    if (selectedSemestre === "S1") return s1BoundaryWeek;
+    return totalWeeks; // S2 or full year ends at totalWeeks
+  }, [selectedSemestre, s1BoundaryWeek, totalWeeks]);
 
   const displayedWeekLabels = useMemo(
     () => weekLabels.slice(weekStart - 1, weekEnd),
@@ -393,6 +419,11 @@ export default function Dashboard() {
     [alertesMetier, dismissedAlerts],
   );
 
+  // Sync alert count to the header bell badge via context
+  useEffect(() => {
+    setAlertCount(alerts.length);
+  }, [alerts.length, setAlertCount]);
+
   const closeAlert = (alertId) => {
     setDismissedAlerts((prev) => {
       const next = [...prev, alertId];
@@ -446,84 +477,85 @@ export default function Dashboard() {
           const data = m.weekData[semaine];
           const globalType = globalWeekTypes[semaine];
 
+          // ── Insert semester separator BEFORE first S2 week (annual view) ─
+          const isSeparatorBefore = isAnneeView && semaine === s1BoundaryWeek + 1;
+
+          let cell;
+
           // ── Vacation column (global) ──────────────────────────────────────
           if (globalType === "VACANCE") {
-            return (
+            cell = (
               <td key={semaine} className="cell cell-vac-col" title="Vacances">
                 VAC
               </td>
             );
-          }
-
-          // ── Empty / NON_DEFINI ────────────────────────────────────────────
-          if (!data || data.type === "NON_DEFINI" || !data.type) {
-            return (
+          } else if (!data || data.type === "NON_DEFINI" || !data.type) {
+            // ── Empty / NON_DEFINI ──────────────────────────────────────────
+            cell = (
               <td
                 key={semaine}
                 className={`cell ${globalType === "EXAMEN" ? "cell-examen-col" : "cell-empty"}`}
               />
             );
+          } else {
+            const { type, nbHeures, planifId } = data;
+
+            if (type === "VACANCE") {
+              cell = (
+                <td key={semaine} className="cell cell-vac-col" title="Vacances">
+                  VAC
+                </td>
+              );
+            } else if (type === "CONTROLE") {
+              const realise = isRealise(data);
+              cell = (
+                <td
+                  key={semaine}
+                  className={`cell cell-clickable ${realise ? "cell-cc-realise" : "cell-cc"}`}
+                  title="Cliquer pour basculer le statut du contrôle"
+                  onClick={() => handleToggleRealise(planifId, realise)}
+                  style={{ cursor: "pointer" }}
+                >
+                  {realise ? "CC ✓" : "CC"}
+                </td>
+              );
+            } else if (type === "EXAMEN") {
+              const realise = isRealise(data);
+              cell = (
+                <td
+                  key={semaine}
+                  className={`cell cell-clickable ${realise ? "cell-exa-realise" : "cell-exa-non-realise"}`}
+                  title="Cliquer pour basculer le statut de l'examen"
+                  onClick={() => handleToggleRealise(planifId, realise)}
+                  style={{ cursor: "pointer" }}
+                >
+                  {realise ? "EXA ✓" : "EXA"}
+                </td>
+              );
+            } else if (type === "COURS") {
+              cell = (
+                <td key={semaine} className="cell cell-cours">
+                  {nbHeures ? `${nbHeures}h` : ""}
+                </td>
+              );
+            } else {
+              cell = <td key={semaine} className="cell cell-empty" />;
+            }
           }
 
-          const { type, nbHeures, planifId, matiereId } = data;
-
-          // ── Vacation (per-cell, same as global fallback) ──────────────────
-          if (type === "VACANCE") {
-            return (
-              <td key={semaine} className="cell cell-vac-col" title="Vacances">
-                VAC
-              </td>
-            );
-          }
-
-          // ── Contrôle ──────────────────────────────────────────────────────
-          if (type === "CONTROLE") {
-            const realise = isRealise(data);
-            return (
-              <td
-                key={semaine}
-                className={`cell cell-clickable ${realise ? "cell-cc-realise" : "cell-cc"}`}
-                title="Cliquer pour basculer le statut du contrôle"
-                onClick={() => handleToggleRealise(planifId, realise)}
-                style={{ cursor: "pointer" }}
-              >
-                {realise ? "CC ✓" : "CC"}
-              </td>
-            );
-          }
-
-          // ── Examen ────────────────────────────────────────────────────────
-          if (type === "EXAMEN") {
-            const realise = isRealise(data);
-            return (
-              <td
-                key={semaine}
-                className={`cell cell-clickable ${realise ? "cell-exa-realise" : "cell-exa-non-realise"}`}
-                title="Cliquer pour basculer le statut de l'examen"
-                onClick={() => handleToggleRealise(planifId, realise)}
-                style={{ cursor: "pointer" }}
-              >
-                {realise ? "EXA ✓" : "EXA"}
-              </td>
-            );
-          }
-
-          // ── Cours ─────────────────────────────────────────────────────────
-          if (type === "COURS") {
-            return (
-              <td key={semaine} className="cell cell-cours">
-                {nbHeures ? `${nbHeures}h` : ""}
-              </td>
-            );
-          }
-
-          return <td key={semaine} className="cell cell-empty" />;
+          return (
+            <>
+              {isSeparatorBefore && (
+                <td key={`sep-body-${semaine}`} className="td-semester-sep" />
+              )}
+              {cell}
+            </>
+          );
         })}
 
-        {/* Annual view separator + extra summary columns */}
+        {/* Annual view extra summary columns (separator is injected mid-row in the week loop) */}
         {isAnneeView && (
           <>
-            <td className="td-semester-sep" />
             <td className="td-annual td-vh-realise">{dynamicVhRealise}h</td>
             <td className="td-annual td-vh-restant">{dynamicVhRestant}h</td>
             <td className="td-annual td-taux">
@@ -585,10 +617,8 @@ export default function Dashboard() {
 
   const renderSummaryValue = (value) => getValueLabel(value, "0");
 
-  // ── Semester boundary vars (used in annual view for separator column) ───
-  const s1Half = Math.ceil(totalWeeks / 2);
-  const s1WeekCount = isAnneeView ? s1Half : displayedWeekCount;
-  const s2WeekCount = isAnneeView ? (totalWeeks - s1Half) : 0;
+  const s1WeekCount = isAnneeView ? s1BoundaryWeek : displayedWeekCount;
+  const s2WeekCount = isAnneeView ? (totalWeeks - s1BoundaryWeek) : 0;
 
   // ── Total colspan for empty-state row ─────────────────────────────
   // annual = 4 info cols + week cols + 1 separator + 3 VH cols
@@ -721,8 +751,8 @@ export default function Dashboard() {
                   {displayedWeekLabels.map((label, index) => {
                     const semaine = weekStart + index;
                     const globalType = globalWeekTypes[semaine];
-                    // Insert visual separator before week half+1 in annual view
-                    const isSeparatorBefore = isAnneeView && semaine === s1Half + 1;
+                    // Insert visual separator before first S2 week in annual view
+                    const isSeparatorBefore = isAnneeView && semaine === s1BoundaryWeek + 1;
                     return (
                       <>
                         {isSeparatorBefore && (
