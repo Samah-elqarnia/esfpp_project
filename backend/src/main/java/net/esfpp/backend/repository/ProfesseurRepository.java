@@ -7,5 +7,6 @@ import java.util.List;
 
 public interface ProfesseurRepository extends JpaRepository<Professeur, Long> {
     boolean existsByEmail(String email);
+    Professeur findByNom(String nom);
 
 }

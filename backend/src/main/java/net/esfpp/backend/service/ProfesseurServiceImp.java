@@ -41,7 +41,6 @@ public class ProfesseurServiceImp implements ProfesseurService {
         Professeur existing = getProfesseurById(id);
 
         existing.setNom(professeur.getNom());
-        existing.setPrenom(professeur.getPrenom());
         existing.setEmail(professeur.getEmail());
         existing.setTelephone(professeur.getTelephone());
         existing.setSpecialite(professeur.getSpecialite());
