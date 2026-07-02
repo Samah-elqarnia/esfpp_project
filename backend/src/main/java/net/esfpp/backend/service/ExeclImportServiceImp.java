@@ -107,6 +107,7 @@ public class ExeclImportServiceImp implements ExcelImportService {
                             String matiere = findMatiere(com);
                             String professeur = findProfesseur(com);
                             Integer vhg = findVhg(com);
+                            Professeur professeur1=professeurRepository.findByNom(professeur);
 
                             if(matiere != null && professeur != null && vhg != null) {
                                 // Création de la matière
@@ -114,16 +115,18 @@ public class ExeclImportServiceImp implements ExcelImportService {
                                 matiere1.setVhg(vhg);
                                 matiere1.setVHGRealise(0);
                                 matiere1.setNom(matiere);
-                                matiere1.setNombreControle(vhg / 32);
+                                matiere1.setNombreControle(Math.min(vhg / 32,3));
                                 matiere1.setClasse(nouvellClasse1);
                                 matiere1 = matiereRepository.save(matiere1);
                                 nouvellClasse1.getMatieres().add(matiere1);
                                 nouvellClasse1 = classeRepository.save(nouvellClasse1);
 
                                 // Création du professeur
-                                Professeur professeur1 = new Professeur();
-                                professeur1.setNom(professeur);
-                                professeur1 = professeurRepository.save(professeur1);
+                                if(professeur1==null){
+                                    professeur1 = new Professeur();
+                                    professeur1.setNom(professeur);
+                                    professeur1 = professeurRepository.save(professeur1);
+                                }
 
                                 // Création de l'affectation
                                 Affectation affectation = new Affectation();
@@ -144,6 +147,7 @@ public class ExeclImportServiceImp implements ExcelImportService {
                                 Long id_conttrole = -1L;
                                 
                                 int nbSemaines = extractionDesanceList.size();
+                                int numbreHour=0;
 
                                 for(int i = 0; i < nbSemaines; i++) {
                                     Planification planification = new Planification();
@@ -187,6 +191,7 @@ public class ExeclImportServiceImp implements ExcelImportService {
                                         planification.setTypeSemaine(TypeSemaine.COURS);
                                         if(isInteger(valeurCellule)) {
                                             planification.setNbHeures(Integer.parseInt(valeurCellule));
+                                            numbreHour+=Integer.parseInt(valeurCellule);
                                         } else {
                                             planification.setNbHeures(3); // Heures par défaut si "P"
                                         }
