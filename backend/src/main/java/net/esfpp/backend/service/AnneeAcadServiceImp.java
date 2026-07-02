@@ -6,6 +6,7 @@ import net.esfpp.backend.repository.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.swing.*;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
@@ -128,6 +129,9 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
             nouvelle.setVhg(ancienne.getVhg());
 
             nouvelle.setNombreControle(ancienne.getNombreControle());
+            nouvelle.setSemistre2(ancienne.isSemistre2());
+            nouvelle.setSemistre1(ancienne.isSemistre1());
+            nouvelle.setNombreControle(ancienne.getNombreControle());
 
             nouvelle.setObjectifs(new ArrayList<>(ancienne.getObjectifs()));
 
@@ -187,6 +191,7 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
            nouvelle.setTypeSemaine(ancienne.getTypeSemaine());
 
             nouvelle.setMatiere(matiereMap.get(ancienne.getMatiere().getId()));
+            nouvelle.setSeanceRealise(false);
 
             nouvelle=planificationRepository.save(nouvelle);
             matiereMap.get(ancienne.getMatiere().getId()).getPlanifications().add(nouvelle);
@@ -195,6 +200,12 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
 
         return anneeAcademiqueRepository.findById(nouvelleAnnee.getId()).orElseThrow();
     }
+
+    @Override
+    public List<AnneeAcademique> getAllAnneeAcadimique() {
+        return anneeAcademiqueRepository.findAll();
+    }
+
 
     @Override
     public void deleteAnneAcadimique(Long id) {

@@ -14,13 +14,14 @@ import java.io.IOException;
 @RestController
 @RequestMapping("/api/excel")
 @RequiredArgsConstructor
+@CrossOrigin("*")
 public class ExcelController {
     private final ExcelImportService excelImportService;
     @PostMapping(
             value = "/excel",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
-    public ResponseEntity<String> importExcel(@Parameter(description = "Fichier Excel") @RequestPart("file") MultipartFile[] files)
+    public ResponseEntity<String> importExcel(@Parameter(description = "Fichier Excel") @RequestPart("files") MultipartFile[] files)
             throws IOException {
         excelImportService.importExcel(files);
         return ResponseEntity.ok("Fichier reçu");

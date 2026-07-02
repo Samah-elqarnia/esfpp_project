@@ -148,7 +148,7 @@ public class DashbordServiceImp implements DashbordService{
 
             chargesHoraires.add(ChargeHoraireProfesseurDTO.builder()
                     .professeurId(prof.getId())
-                    .nomProfesseur(prof.getNom() + " " + prof.getPrenom())
+                    .nomProfesseur(prof.getNom())
                     .heuresAssignees(heures)
                     .build());
         }

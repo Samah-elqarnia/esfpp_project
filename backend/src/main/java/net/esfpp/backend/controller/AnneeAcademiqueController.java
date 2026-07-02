@@ -6,11 +6,13 @@ import net.esfpp.backend.service.AnneeAcadServiceImp;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/AnneeAcadimique")
 @RequiredArgsConstructor
+@CrossOrigin("*")
 public class AnneeAcademiqueController {
     private final AnneeAcadServiceImp anneeAcadServiceImp;
     @PostMapping()
@@ -20,5 +22,9 @@ public class AnneeAcademiqueController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAnnee(@PathVariable Long id){
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping
+    public ResponseEntity<List<AnneeAcademique>> getAllAnnerAcadimique(){
+        return  ResponseEntity.ok(anneeAcadServiceImp.getAllAnneeAcadimique());
     }
 }
