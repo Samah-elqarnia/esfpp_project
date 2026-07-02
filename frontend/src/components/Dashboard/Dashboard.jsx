@@ -286,7 +286,7 @@ export default function Dashboard() {
 
   // ── Data loading ──────────────────────────────────────────────────────────
 
-  const loadDashboardData = async (nextFilters = {}, options = {}) => {
+  const loadDashboardData = useCallback(async (nextFilters = {}, options = {}) => {
     const filters = {
       filiereId: nextFilters.filiereId ?? selectedFiliere,
       promotionId: nextFilters.promotionId ?? selectedPromotion,
@@ -328,7 +328,14 @@ export default function Dashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [
+    selectedFiliere,
+    selectedPromotion,
+    selectedSemestre,
+    selectedAcademicYear,
+    selectedTeacher,
+    availableAnneesAcademiques,
+  ]);
 
   // ── Toggle réalisé ────────────────────────────────────────────────────────
 
@@ -338,12 +345,14 @@ export default function Dashboard() {
     setRealiseOverrides((prev) => ({ ...prev, [planifId]: newValue }));
     try {
       await updatePlanificationRealise(planifId, newValue);
+      // Reload dashboard data silently to re-fetch dynamic alerts & grid hours
+      await loadDashboardData({}, { silent: true });
     } catch {
       // Revert on error
       setRealiseOverrides((prev) => ({ ...prev, [planifId]: currentRealise }));
       toast.error("Impossible de mettre à jour le statut");
     }
-  }, []);
+  }, [loadDashboardData]);
 
   // ── Derived data ──────────────────────────────────────────────────────────
 
@@ -396,17 +405,16 @@ export default function Dashboard() {
 
   /**
    * Determine effective réalisé state for a cell.
-   * For EXAMEN: override > auto (past date) > seanceRealise from API
-   * For CONTROLE: override > seanceRealise from API (NO auto-date — must be manual)
+   * For COURS: auto (past date) > seanceRealise from API
+   * For CONTROLE / EXAMEN: purely manual (override > seanceRealise from API)
    */
-  function isRealise(data, isControle = false) {
+  function isRealise(data) {
     if (!data) return false;
-    const { planifId, seanceRealise, date } = data;
+    const { planifId, seanceRealise, type, date } = data;
     if (planifId !== undefined && realiseOverrides[planifId] !== undefined) {
       return realiseOverrides[planifId];
     }
-    // Controls are manual only — do NOT auto-check based on date
-    if (!isControle && isPastDate(date)) return true;
+    if (type === "COURS" && isPastDate(date)) return true;
     return seanceRealise;
   }
 
@@ -416,8 +424,7 @@ export default function Dashboard() {
     Array.from({ length: totalWeeks }).forEach((_, i) => {
       const data = m.weekData[i + 1];
       if (data && data.type !== "VACANCE" && data.type !== "NON_DEFINI") {
-        const ctrl = data.type === "CONTROLE";
-        if (isRealise(data, ctrl)) {
+        if (isRealise(data)) {
           dynamicVhRealise += (data.nbHeures || 0);
         }
       }
@@ -472,14 +479,13 @@ export default function Dashboard() {
           // ── Contrôle ──────────────────────────────────────────────────────
           if (type === "CONTROLE") {
             const realise = isRealise(data);
-            const isPast = isPastDate(data.date);
             return (
               <td
                 key={semaine}
                 className={`cell cell-clickable ${realise ? "cell-cc-realise" : "cell-cc"}`}
-                title={isPast ? "Contrôle passé (auto-réalisé)" : "Cliquer pour basculer le statut"}
-                onClick={() => !isPast && handleToggleRealise(planifId, realise)}
-                style={{ cursor: isPast ? "default" : "pointer" }}
+                title="Cliquer pour basculer le statut du contrôle"
+                onClick={() => handleToggleRealise(planifId, realise)}
+                style={{ cursor: "pointer" }}
               >
                 {realise ? "CC ✓" : "CC"}
               </td>
@@ -488,15 +494,14 @@ export default function Dashboard() {
 
           // ── Examen ────────────────────────────────────────────────────────
           if (type === "EXAMEN") {
-            const realise = isRealise(data) || m.statutExamen === "Réalisé";
-            const isPast = isPastDate(data.date);
+            const realise = isRealise(data);
             return (
               <td
                 key={semaine}
                 className={`cell cell-clickable ${realise ? "cell-exa-realise" : "cell-exa-non-realise"}`}
-                title={isPast ? "Examen passé (auto-réalisé)" : "Cliquer pour basculer le statut"}
-                onClick={() => !isPast && handleToggleRealise(planifId, realise)}
-                style={{ cursor: isPast ? "default" : "pointer" }}
+                title="Cliquer pour basculer le statut de l'examen"
+                onClick={() => handleToggleRealise(planifId, realise)}
+                style={{ cursor: "pointer" }}
               >
                 {realise ? "EXA ✓" : "EXA"}
               </td>

@@ -24,8 +24,12 @@ public class PlanificationServiceImp implements PlanificationService {
     @Override
     public void updetAll() {
         planificationRepository.findAll().stream().forEach((elm) -> {
-            if (elm.getDate().plusDays(7).isAfter(LocalDate.now())) {
+            if (elm.getTypeSemaine() == net.esfpp.backend.entity.TypeSemaine.COURS
+                    && elm.getDate() != null
+                    && elm.getDate().isBefore(LocalDate.now())
+                    && !elm.isSeanceRealise()) {
                 elm.setSeanceRealise(true);
+                planificationRepository.save(elm);
             }
         });
     }

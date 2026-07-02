@@ -26,38 +26,49 @@ public class DashbordServiceImp implements DashbordService{
     private final AffectationRepository affectationRepository;
     private final PlanificationRepository planificationRepository;
 
+    private void autoUpdatePastCours() {
+        if (planificationRepository != null) {
+            planificationRepository.findAll().stream()
+                    .filter(p -> p.getTypeSemaine() == TypeSemaine.COURS
+                            && p.getDate() != null
+                            && p.getDate().isBefore(LocalDate.now())
+                            && !p.isSeanceRealise())
+                    .forEach(p -> {
+                        p.setSeanceRealise(true);
+                        planificationRepository.save(p);
+                    });
+        }
+    }
+
     // ==========================================
     // MODULE 2 : ALERTES PÉDAGOGIQUES
     // ==========================================
 
     @Override
     public List<AlerteDTO> getAlertesExamens() {
+        autoUpdatePastCours();
         List<Matiere> matieres = matiereRepository.findAll();
         List<AlerteDTO> alertes = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         for (Matiere m : matieres) {
-            // On vérifie si la matière n'a pas encore son examen de validé
-            if (m.getExamenRealise() == null || !m.getExamenRealise()) {
+            // On cherche s'il y a une planification d'examen en retard (date passée et non réalisée)
+            LocalDate dateExamenRetard = null;
+            if (m.getPlanifications() != null) {
+                dateExamenRetard = m.getPlanifications().stream()
+                        .filter(p -> p.getTypeSemaine() == TypeSemaine.EXAMEN)
+                        .filter(p -> p.getDate() != null && p.getDate().isBefore(LocalDate.now()))
+                        .filter(p -> !p.isSeanceRealise())
+                        .map(Planification::getDate)
+                        .findFirst()
+                        .orElse(null);
+            }
 
-                // On cherche s'il y a une planification d'examen dont la date est déjà passée
-                LocalDate dateExamenRetard = null;
-                if (m.getPlanifications() != null) {
-                    dateExamenRetard = m.getPlanifications().stream()
-                            .filter(p -> p.getTypeSemaine() == TypeSemaine.EXAMEN)
-                            .filter(p -> p.getDate() != null && p.getDate().isBefore(LocalDate.now()))
-                            .map(Planification::getDate)
-                            .findFirst()
-                            .orElse(null);
-                }
-
-                // S'il y a bien une date dépassée, on génère l'alerte avec la date précise
-                if (dateExamenRetard != null) {
-                    alertes.add(new AlerteDTO(
-                            m.getNom(),
-                            "L'examen final prévu le " + dateExamenRetard.format(formatter) + " est en retard."
-                    ));
-                }
+            if (dateExamenRetard != null) {
+                alertes.add(new AlerteDTO(
+                        m.getNom(),
+                        "L'examen final prévu le " + dateExamenRetard.format(formatter) + " est en retard."
+                ));
             }
         }
         return alertes;
@@ -65,32 +76,24 @@ public class DashbordServiceImp implements DashbordService{
 
     @Override
     public List<AlerteDTO> getAlertesControles() {
+        autoUpdatePastCours();
         List<Matiere> matieres = matiereRepository.findAll();
         List<AlerteDTO> alertes = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         for (Matiere m : matieres) {
-            // 1. On compte combien de contrôles le professeur a déjà validé
-            long controlesFaits = 0;
-            if (m.getControleRealise() != null) {
-                controlesFaits = m.getControleRealise().stream().filter(b -> b != null && b).count();
-            }
-
             if (m.getPlanifications() != null) {
-                // 2. On récupère toutes les dates de contrôles qui sont DÉJÀ PASSÉES dans le calendrier
+                // On récupère toutes les dates de contrôles qui sont DÉJÀ PASSÉES dans le calendrier et non réalisées
                 List<LocalDate> datesControlesPasses = m.getPlanifications().stream()
                         .filter(p -> p.getTypeSemaine() == TypeSemaine.CONTROLE)
                         .filter(p -> p.getDate() != null && p.getDate().isBefore(LocalDate.now()))
+                        .filter(p -> !p.isSeanceRealise())
                         .map(Planification::getDate)
-                        .sorted() // On les trie du plus ancien au plus récent
+                        .sorted()
                         .collect(Collectors.toList());
 
-                // 3. Si le calendrier indique plus de dates passées que ce que le prof a validé = RETARD !
-                if (datesControlesPasses.size() > controlesFaits) {
-
-                    // On récupère la date exacte du contrôle manquant (grâce à l'index)
-                    LocalDate dateEnRetard = datesControlesPasses.get((int) controlesFaits);
-
+                if (!datesControlesPasses.isEmpty()) {
+                    LocalDate dateEnRetard = datesControlesPasses.get(0); // Le plus ancien non réalisé
                     alertes.add(new AlerteDTO(
                             m.getNom(),
                             "Le contrôle continu prévu le " + dateEnRetard.format(formatter) + " n'a pas été réalisé."
@@ -107,7 +110,7 @@ public class DashbordServiceImp implements DashbordService{
     @Override
     public List<MatiereDetailDTO> getMatieresDataGrid(
             Long filiereId, Long promotionId, Long semestreId, Long anneeId, Long professeurId) {
-
+        autoUpdatePastCours();
         List<Matiere> matieres = matiereRepository.findAllWithFilters(filiereId, promotionId, semestreId, anneeId, professeurId);
 
         return matieres.stream().map(m -> {
