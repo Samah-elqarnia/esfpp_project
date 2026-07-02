@@ -24,8 +24,12 @@ public class PlanificationServiceImp implements PlanificationService {
     @Override
     public void updetAll() {
         planificationRepository.findAll().stream().forEach((elm) -> {
-            if (elm.getDate().plusDays(7).isAfter(LocalDate.now())) {
+            if (elm.getTypeSemaine() == net.esfpp.backend.entity.TypeSemaine.COURS
+                    && elm.getDate() != null
+                    && elm.getDate().isBefore(LocalDate.now())
+                    && !elm.isSeanceRealise()) {
                 elm.setSeanceRealise(true);
+                planificationRepository.save(elm);
             }
         });
     }
@@ -48,23 +52,36 @@ public class PlanificationServiceImp implements PlanificationService {
 
     @Override
     public Planification update(Long id, Planification request) {
-        Planification planification = planificationRepository.findById(id).
-                orElseThrow(() -> new RuntimeException("planification n'estste pas "));
+        Planification planification = planificationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("planification n'existe pas"));
 
-        Matiere matiere = matiereRepository.findById(request.getMatiere().getId())
-                .orElseThrow(() -> new RuntimeException("Matière introuvable"));
+        // Only update non-null / provided fields to avoid overwriting existing data
+        if (request.getMatiere() != null && request.getMatiere().getId() != null) {
+            Matiere matiere = matiereRepository.findById(request.getMatiere().getId())
+                    .orElseThrow(() -> new RuntimeException("Matière introuvable"));
+            planification.setMatiere(matiere);
+        }
+        if (request.getDate() != null) {
+            planification.setDate(request.getDate());
+        }
+        if (request.getNbHeures() != null) {
+            planification.setNbHeures(request.getNbHeures());
+        }
+        if (request.getTypeSemaine() != null) {
+            planification.setTypeSemaine(request.getTypeSemaine());
+        }
 
-        planification.setDate(
-                request.getDate());
+        // ✅ Always persist seanceRealise (this is the main toggle field)
+        planification.setSeanceRealise(request.isSeanceRealise());
 
-        planification.setNbHeures(
-                request.getNbHeures());
+        return planificationRepository.save(planification);
+    }
 
-        planification.setTypeSemaine(
-                request.getTypeSemaine());
-
-        planification.setMatiere(matiere);
-
+    @Override
+    public Planification toggleRealise(Long id, boolean seanceRealise) {
+        Planification planification = planificationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Planification introuvable"));
+        planification.setSeanceRealise(seanceRealise);
         return planificationRepository.save(planification);
     }
 
@@ -72,7 +89,6 @@ public class PlanificationServiceImp implements PlanificationService {
     public void delete(Long id) {
         Planification planification = planificationRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("l'utilisateur n'existe pas"));
-
         planificationRepository.delete(planification);
     }
 

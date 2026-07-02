@@ -10,6 +10,8 @@ public interface PlanificationService {
     void updetAll();
     Planification create(Planification request);
     Planification update(Long id, Planification request);
+    Planification toggleRealise(Long id, boolean seanceRealise);
     void delete(Long id);
 }
+
 

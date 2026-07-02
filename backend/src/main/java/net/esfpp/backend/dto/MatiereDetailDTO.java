@@ -21,4 +21,7 @@ public class MatiereDetailDTO {
 
     // Le nouvel ajout pour ton calendrier !
     private List<PlanificationDTO> planifications;
+
+    private int vHGRealise;
+    private double pourcentageRealise;
 }

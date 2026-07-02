@@ -1,5 +1,9 @@
-import React from 'react';
-import { filieres, semestres, anneesAcademiques } from '../../data/mockData';
+import React from "react";
+import {
+  filieres as fallbackFilieres,
+  semestres,
+  anneesAcademiques as fallbackAnneesAcademiques,
+} from "../../data/mockData";
 
 export default function DashboardFilters({
   selectedFiliere,
@@ -14,20 +18,39 @@ export default function DashboardFilters({
   selectedTeacher,
   setSelectedTeacher,
   availableTeachers,
-  onShow
+  availableFilieres,
+  availableAnneesAcademiques,
+  canShow = true,
+  onShow,
 }) {
+  const filieres = availableFilieres?.length
+    ? availableFilieres
+    : fallbackFilieres;
+  const anneesAcademiques = availableAnneesAcademiques?.length
+    ? availableAnneesAcademiques
+    : fallbackAnneesAcademiques;
+
+  const getTeacherLabel = (teacher) => {
+    if (typeof teacher === "string") return teacher;
+    return (
+      [teacher?.nom, teacher?.prenom].filter(Boolean).join(" ") || "Sans nom"
+    );
+  };
+
   return (
     <div className="filter-bar">
       <select
         value={selectedFiliere}
         onChange={(e) => {
           setSelectedFiliere(e.target.value);
-          setSelectedPromotion('');
+          setSelectedPromotion("");
         }}
       >
         <option value="">Filière ▾</option>
         {filieres.map((f) => (
-          <option key={f.id} value={f.id}>{f.nom}</option>
+          <option key={f.id} value={f.id}>
+            {f.nom}
+          </option>
         ))}
       </select>
 
@@ -38,7 +61,9 @@ export default function DashboardFilters({
       >
         <option value="">Promotion / Classe ▾</option>
         {availablePromotions.map((p) => (
-          <option key={p} value={p}>{p}</option>
+          <option key={p.id ?? p.nom ?? p} value={p.id ?? p.nom ?? p}>
+            {p.nom ?? p}
+          </option>
         ))}
       </select>
 
@@ -49,7 +74,9 @@ export default function DashboardFilters({
       >
         <option value="">Période ▾</option>
         {semestres.map((s) => (
-          <option key={s.id} value={s.id}>{s.nom}</option>
+          <option key={s.id} value={s.id}>
+            {s.nom}
+          </option>
         ))}
       </select>
 
@@ -59,7 +86,9 @@ export default function DashboardFilters({
       >
         <option value="">Année universitaire ▾</option>
         {anneesAcademiques.map((year) => (
-          <option key={year.id} value={year.id}>{year.libelle}</option>
+          <option key={year.id} value={year.id}>
+            {year.libelle}
+          </option>
         ))}
       </select>
 
@@ -69,11 +98,16 @@ export default function DashboardFilters({
       >
         <option value="">Par Professeur ▾</option>
         {availableTeachers.map((teacher) => (
-          <option key={teacher} value={teacher}>{teacher}</option>
+          <option
+            key={teacher.id ?? teacher.nom ?? teacher}
+            value={teacher.id ?? getTeacherLabel(teacher)}
+          >
+            {getTeacherLabel(teacher)}
+          </option>
         ))}
       </select>
 
-      <button className="btn-primary" onClick={onShow}>
+      <button className="btn-primary" onClick={onShow} disabled={!canShow}>
         Afficher le planning
       </button>
     </div>

@@ -1,0 +1,8430 @@
+[
+  {
+    "id": 1,
+    "nomMatiere": "Ethique professionnelle",
+    "nomClasse": "1ère année",
+    "vhg": 30,
+    "professeur": "Benabbou null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 2,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 3,
+        "date": "2025-09-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 4,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 5,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 6,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 7,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 8,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 9,
+        "date": "2025-10-27",
+        "nbHeures": 0,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 10,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 11,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 12,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 13,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 14,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 15,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 16,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 17,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 18,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 19,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 20,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 21,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 22,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 23,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 24,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 25,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 26,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 27,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 28,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 29,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 30,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 31,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 32,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 33,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 34,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 35,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 36,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 37,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 38,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 39,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 40,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 41,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 42,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 43,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 44,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 45,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 46,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 47,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 48,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 2,
+    "nomMatiere": "Psychologie",
+    "nomClasse": "1ère année",
+    "vhg": 30,
+    "professeur": "Benabbou null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 49,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 50,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 51,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 52,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 53,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 54,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 55,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 56,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 57,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 58,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 59,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 60,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 61,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 62,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 63,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 64,
+        "date": "2025-12-15",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 65,
+        "date": "2025-12-22",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 66,
+        "date": "2025-12-29",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 67,
+        "date": "2026-01-05",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 68,
+        "date": "2026-01-12",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 69,
+        "date": "2026-01-19",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 70,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 71,
+        "date": "2026-02-02",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 72,
+        "date": "2026-02-09",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 73,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 74,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 75,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 76,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 77,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 78,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 79,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 80,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 81,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 82,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 83,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 84,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 85,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 86,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 87,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 88,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 89,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 90,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 91,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 92,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 93,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 94,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 95,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 96,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 3,
+    "nomMatiere": "Sociologie",
+    "nomClasse": "1ère année",
+    "vhg": 30,
+    "professeur": "Benabbou null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 97,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 98,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 99,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 100,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 101,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 102,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 103,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 104,
+        "date": "2025-10-20",
+        "nbHeures": 0,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 105,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 106,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 107,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 108,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 109,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 110,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 111,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 112,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 113,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 114,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 115,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 116,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 117,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 118,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 119,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 120,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 121,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 122,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 123,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 124,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 125,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 126,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 127,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 128,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 129,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 130,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 131,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 132,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 133,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 134,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 135,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 136,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 137,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 138,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 139,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 140,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 141,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 142,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 143,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 144,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 4,
+    "nomMatiere": "Droit",
+    "nomClasse": "1ère année",
+    "vhg": 30,
+    "professeur": "Chahraoui null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 145,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 146,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 147,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 148,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 149,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 150,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 151,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 152,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 153,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 154,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 155,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 156,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 157,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 158,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 159,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 160,
+        "date": "2025-12-15",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 161,
+        "date": "2025-12-22",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 162,
+        "date": "2025-12-29",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 163,
+        "date": "2026-01-05",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 164,
+        "date": "2026-01-12",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 165,
+        "date": "2026-01-19",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 166,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 167,
+        "date": "2026-02-02",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 168,
+        "date": "2026-02-09",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 169,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 170,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 171,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 172,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 173,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 174,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 175,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 176,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 177,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 178,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 179,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 180,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 181,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 182,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 183,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 184,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 185,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 186,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 187,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 188,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 189,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 190,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 191,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 192,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 5,
+    "nomMatiere": "Sémiologie",
+    "nomClasse": "1ère année",
+    "vhg": 30,
+    "professeur": "Dr El Haddady null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 193,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 194,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 195,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 196,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 197,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 198,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 199,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 200,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 201,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 202,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 203,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 204,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 205,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 206,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 207,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 208,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 209,
+        "date": "2025-12-22",
+        "nbHeures": 0,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 210,
+        "date": "2025-12-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 211,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 212,
+        "date": "2026-01-12",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 213,
+        "date": "2026-01-19",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 214,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 215,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 216,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 217,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 218,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 219,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 220,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 221,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 222,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 223,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 224,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 225,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 226,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 227,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 228,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 229,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 230,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 231,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 232,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 233,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 234,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 235,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 236,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 237,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 238,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 239,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 240,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 6,
+    "nomMatiere": "Soins infirmiers de base",
+    "nomClasse": "1ère année",
+    "vhg": 150,
+    "professeur": "Khalfi Abdelmajid null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 241,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 242,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 243,
+        "date": "2025-09-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 244,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 245,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 246,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 247,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 248,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 249,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 250,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 251,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 252,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 253,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 254,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 255,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 256,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 257,
+        "date": "2025-12-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 258,
+        "date": "2025-12-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 259,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 260,
+        "date": "2026-01-12",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 261,
+        "date": "2026-01-19",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 262,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 263,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 264,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 265,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 266,
+        "date": "2026-02-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 267,
+        "date": "2026-03-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 268,
+        "date": "2026-03-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 269,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 270,
+        "date": "2026-03-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 271,
+        "date": "2026-03-30",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 272,
+        "date": "2026-04-06",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 273,
+        "date": "2026-04-13",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 274,
+        "date": "2026-04-20",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 275,
+        "date": "2026-04-27",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 276,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 277,
+        "date": "2026-05-11",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 278,
+        "date": "2026-05-18",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 279,
+        "date": "2026-05-25",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 280,
+        "date": "2026-06-01",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 281,
+        "date": "2026-06-08",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 282,
+        "date": "2026-06-15",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 283,
+        "date": "2026-06-22",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 284,
+        "date": "2026-06-29",
+        "nbHeures": 6,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 285,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 286,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 287,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 288,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 7,
+    "nomMatiere": "Anatomie et physiologie",
+    "nomClasse": "1ère année",
+    "vhg": 95,
+    "professeur": "Dr Tahiri null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 289,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 290,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 291,
+        "date": "2025-09-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 292,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 293,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 294,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 295,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 296,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 297,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 298,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 299,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 300,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 301,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 302,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 303,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 304,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 305,
+        "date": "2025-12-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 306,
+        "date": "2025-12-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 307,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 308,
+        "date": "2026-01-12",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 309,
+        "date": "2026-01-19",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 310,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 311,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 312,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 313,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 314,
+        "date": "2026-02-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 315,
+        "date": "2026-03-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 316,
+        "date": "2026-03-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 317,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 318,
+        "date": "2026-03-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 319,
+        "date": "2026-03-30",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 320,
+        "date": "2026-04-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 321,
+        "date": "2026-04-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 322,
+        "date": "2026-04-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 323,
+        "date": "2026-04-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 324,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 325,
+        "date": "2026-05-11",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 326,
+        "date": "2026-05-18",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 327,
+        "date": "2026-05-25",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 328,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 329,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 330,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 331,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 332,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 333,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 334,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 335,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 336,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 8,
+    "nomMatiere": "Système national de santé et economie de santé",
+    "nomClasse": "1ère année",
+    "vhg": 20,
+    "professeur": "ZOURARAH CHAFIA null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 337,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 338,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 339,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 340,
+        "date": "2025-09-22",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 341,
+        "date": "2025-09-29",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 342,
+        "date": "2025-10-06",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 343,
+        "date": "2025-10-13",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 344,
+        "date": "2025-10-20",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 345,
+        "date": "2025-10-27",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 346,
+        "date": "2025-11-03",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 347,
+        "date": "2025-11-10",
+        "nbHeures": 0,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 348,
+        "date": "2025-11-17",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 349,
+        "date": "2025-11-24",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 350,
+        "date": "2025-12-01",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 351,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 352,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 353,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 354,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 355,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 356,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 357,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 358,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 359,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 360,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 361,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 362,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 363,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 364,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 365,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 366,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 367,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 368,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 369,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 370,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 371,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 372,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 373,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 374,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 375,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 376,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 377,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 378,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 379,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 380,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 381,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 382,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 383,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 384,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 9,
+    "nomMatiere": "Langues",
+    "nomClasse": "1ère année",
+    "vhg": 60,
+    "professeur": "Chorfi null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 385,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 386,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 387,
+        "date": "2025-09-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 388,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 389,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 390,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 391,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 392,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 393,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 394,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 395,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 396,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 397,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 398,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 399,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 400,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 401,
+        "date": "2025-12-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 402,
+        "date": "2025-12-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 403,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 404,
+        "date": "2026-01-12",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 405,
+        "date": "2026-01-19",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 406,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 407,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 408,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 409,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 410,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 411,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 412,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 413,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 414,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 415,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 416,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 417,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 418,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 419,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 420,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 421,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 422,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 423,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 424,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 425,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 426,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 427,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 428,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 429,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 430,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 431,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 432,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 10,
+    "nomMatiere": "Communication",
+    "nomClasse": "1ère année",
+    "vhg": 30,
+    "professeur": "Chorfi null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 433,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 434,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 435,
+        "date": "2025-09-15",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 436,
+        "date": "2025-09-22",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 437,
+        "date": "2025-09-29",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 438,
+        "date": "2025-10-06",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 439,
+        "date": "2025-10-13",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 440,
+        "date": "2025-10-20",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 441,
+        "date": "2025-10-27",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 442,
+        "date": "2025-11-03",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 443,
+        "date": "2025-11-10",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 444,
+        "date": "2025-11-17",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 445,
+        "date": "2025-11-24",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 446,
+        "date": "2025-12-01",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 447,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 448,
+        "date": "2025-12-15",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 449,
+        "date": "2025-12-22",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 450,
+        "date": "2025-12-29",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 451,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 452,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 453,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 454,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 455,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 456,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 457,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 458,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 459,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 460,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 461,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 462,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 463,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 464,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 465,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 466,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 467,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 468,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 469,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 470,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 471,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 472,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 473,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 474,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 475,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 476,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 477,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 478,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 479,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 480,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 11,
+    "nomMatiere": "Economie de santé",
+    "nomClasse": "1ère année",
+    "vhg": 10,
+    "professeur": "Aimouche null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 481,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 482,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 483,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 484,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 485,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 486,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 487,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 488,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 489,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 490,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 491,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 492,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 493,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 494,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 495,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 496,
+        "date": "2025-12-15",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 497,
+        "date": "2025-12-22",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 498,
+        "date": "2025-12-29",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 499,
+        "date": "2026-01-05",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 500,
+        "date": "2026-01-12",
+        "nbHeures": 0,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 501,
+        "date": "2026-01-19",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 502,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 503,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 504,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 505,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 506,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 507,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 508,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 509,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 510,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 511,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 512,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 513,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 514,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 515,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 516,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 517,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 518,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 519,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 520,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 521,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 522,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 523,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 524,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 525,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 526,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 527,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 528,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 12,
+    "nomMatiere": "Principe de gestion",
+    "nomClasse": "1ère année",
+    "vhg": 10,
+    "professeur": "Chahraoui null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 529,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 530,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 531,
+        "date": "2025-09-15",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 532,
+        "date": "2025-09-22",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 533,
+        "date": "2025-09-29",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 534,
+        "date": "2025-10-06",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 535,
+        "date": "2025-10-13",
+        "nbHeures": 0,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 536,
+        "date": "2025-10-20",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 537,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 538,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 539,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 540,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 541,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 542,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 543,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 544,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 545,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 546,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 547,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 548,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 549,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 550,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 551,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 552,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 553,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 554,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 555,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 556,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 557,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 558,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 559,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 560,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 561,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 562,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 563,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 564,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 565,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 566,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 567,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 568,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 569,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 570,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 571,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 572,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 573,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 574,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 575,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 576,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 13,
+    "nomMatiere": "Compétence de base en réanimation et urgence",
+    "nomClasse": "1ère année",
+    "vhg": 30,
+    "professeur": "Kerazi hajar null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 577,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 578,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 579,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 580,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 581,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 582,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 583,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 584,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 585,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 586,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 587,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 588,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 589,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 590,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 591,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 592,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 593,
+        "date": "2025-12-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 594,
+        "date": "2025-12-29",
+        "nbHeures": 0,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 595,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 596,
+        "date": "2026-01-12",
+        "nbHeures": 3,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 597,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 598,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 599,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 600,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 601,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 602,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 603,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 604,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 605,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 606,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 607,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 608,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 609,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 610,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 611,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 612,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 613,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 614,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 615,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 616,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 617,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 618,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 619,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 620,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 621,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 622,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 623,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 624,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 14,
+    "nomMatiere": "Notions d'informatique",
+    "nomClasse": "1ère année",
+    "vhg": 20,
+    "professeur": "Chatir null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 625,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 626,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 627,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 628,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 629,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 630,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 631,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 632,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 633,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 634,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 635,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 636,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 637,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 638,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 639,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 640,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 641,
+        "date": "2025-12-22",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 642,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 643,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 644,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 645,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 646,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 647,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 648,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 649,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 650,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 651,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 652,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 653,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 654,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 655,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 656,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 657,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 658,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 659,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 660,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 661,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 662,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 663,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 664,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 665,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 666,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 667,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 668,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 669,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 670,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 671,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 672,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 15,
+    "nomMatiere": "Pathologie médicale",
+    "nomClasse": "1ère année",
+    "vhg": 50,
+    "professeur": "Dr Zamzami null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 673,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 674,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 675,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 676,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 677,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 678,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 679,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 680,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 681,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 682,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 683,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 684,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 685,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 686,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 687,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 688,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 689,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 690,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 691,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 692,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 693,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 694,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 695,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 696,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 697,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 698,
+        "date": "2026-02-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 699,
+        "date": "2026-03-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 700,
+        "date": "2026-03-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 701,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 702,
+        "date": "2026-03-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 703,
+        "date": "2026-03-30",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 704,
+        "date": "2026-04-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 705,
+        "date": "2026-04-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 706,
+        "date": "2026-04-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 707,
+        "date": "2026-04-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 708,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 709,
+        "date": "2026-05-11",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 710,
+        "date": "2026-05-18",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 711,
+        "date": "2026-05-25",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 712,
+        "date": "2026-06-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 713,
+        "date": "2026-06-08",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 714,
+        "date": "2026-06-15",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 715,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 716,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 717,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 718,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 719,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 720,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 16,
+    "nomMatiere": "Microbiologie parasitologie",
+    "nomClasse": "1ère année",
+    "vhg": 20,
+    "professeur": "Bendi abdelkadar null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 721,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 722,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 723,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 724,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 725,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 726,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 727,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 728,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 729,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 730,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 731,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 732,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 733,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 734,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 735,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 736,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 737,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 738,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 739,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 740,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 741,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 742,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 743,
+        "date": "2026-02-02",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 744,
+        "date": "2026-02-09",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 745,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 746,
+        "date": "2026-02-23",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 747,
+        "date": "2026-03-02",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 748,
+        "date": "2026-03-09",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 749,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 750,
+        "date": "2026-03-23",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 751,
+        "date": "2026-03-30",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 752,
+        "date": "2026-04-06",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 753,
+        "date": "2026-04-13",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 754,
+        "date": "2026-04-20",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 755,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 756,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 757,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 758,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 759,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 760,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 761,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 762,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 763,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 764,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 765,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 766,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 767,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 768,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 17,
+    "nomMatiere": "Conception et planification des soins infirmiers",
+    "nomClasse": "1ère année",
+    "vhg": 30,
+    "professeur": "Bendi abdelkadar null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 769,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 770,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 771,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 772,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 773,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 774,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 775,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 776,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 777,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 778,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 779,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 780,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 781,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 782,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 783,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 784,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 785,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 786,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 787,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 788,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 789,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 790,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 791,
+        "date": "2026-02-02",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 792,
+        "date": "2026-02-09",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 793,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 794,
+        "date": "2026-02-23",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 795,
+        "date": "2026-03-02",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 796,
+        "date": "2026-03-09",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 797,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 798,
+        "date": "2026-03-23",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 799,
+        "date": "2026-03-30",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 800,
+        "date": "2026-04-06",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 801,
+        "date": "2026-04-13",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 802,
+        "date": "2026-04-20",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 803,
+        "date": "2026-04-27",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 804,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 805,
+        "date": "2026-05-11",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 806,
+        "date": "2026-05-18",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 807,
+        "date": "2026-05-25",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 808,
+        "date": "2026-06-01",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 809,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 810,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 811,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 812,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 813,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 814,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 815,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 816,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 18,
+    "nomMatiere": "Pharmacologie générale",
+    "nomClasse": "1ère année",
+    "vhg": 60,
+    "professeur": "Dr Tahiri null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 817,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 818,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 819,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 820,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 821,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 822,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 823,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 824,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 825,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 826,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 827,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 828,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 829,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 830,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 831,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 832,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 833,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 834,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 835,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 836,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 837,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 838,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 839,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 840,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 841,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 842,
+        "date": "2026-02-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 843,
+        "date": "2026-03-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 844,
+        "date": "2026-03-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 845,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 846,
+        "date": "2026-03-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 847,
+        "date": "2026-03-30",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 848,
+        "date": "2026-04-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 849,
+        "date": "2026-04-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 850,
+        "date": "2026-04-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 851,
+        "date": "2026-04-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 852,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 853,
+        "date": "2026-05-11",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 854,
+        "date": "2026-05-18",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 855,
+        "date": "2026-05-25",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 856,
+        "date": "2026-06-01",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 857,
+        "date": "2026-06-08",
+        "nbHeures": 6,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 858,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 859,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 860,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 861,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 862,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 863,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 864,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 20,
+    "nomMatiere": "Soins infirmiers en bloc opératoire et chirurgie",
+    "nomClasse": "1ère année",
+    "vhg": 30,
+    "professeur": "Khalfi Abdelmajid null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 913,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 914,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 915,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 916,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 917,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 918,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 919,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 920,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 921,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 922,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 923,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 924,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 925,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 926,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 927,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 928,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 929,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 930,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 931,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 932,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 933,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 934,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 935,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 936,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 937,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 938,
+        "date": "2026-02-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 939,
+        "date": "2026-03-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 940,
+        "date": "2026-03-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 941,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 942,
+        "date": "2026-03-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 943,
+        "date": "2026-03-30",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 944,
+        "date": "2026-04-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 945,
+        "date": "2026-04-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 946,
+        "date": "2026-04-20",
+        "nbHeures": 3,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 947,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 948,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 949,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 950,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 951,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 952,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 953,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 954,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 955,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 956,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 957,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 958,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 959,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 960,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 24,
+    "nomMatiere": "Pharmacologie anesthésique",
+    "nomClasse": "2ème année",
+    "vhg": 80,
+    "professeur": "Kerazi hajar null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1105,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1106,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1107,
+        "date": "2025-09-15",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1108,
+        "date": "2025-09-22",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1109,
+        "date": "2025-09-29",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1110,
+        "date": "2025-10-06",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1111,
+        "date": "2025-10-13",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1112,
+        "date": "2025-10-20",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1113,
+        "date": "2025-10-27",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1114,
+        "date": "2025-11-03",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1115,
+        "date": "2025-11-10",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1116,
+        "date": "2025-11-17",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1117,
+        "date": "2025-11-24",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1118,
+        "date": "2025-12-01",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1119,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 1120,
+        "date": "2025-12-15",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1121,
+        "date": "2025-12-22",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1122,
+        "date": "2025-12-29",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1123,
+        "date": "2026-01-05",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1124,
+        "date": "2026-01-12",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1125,
+        "date": "2026-01-19",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1126,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 1127,
+        "date": "2026-02-02",
+        "nbHeures": 4,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1128,
+        "date": "2026-02-09",
+        "nbHeures": 4,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 1129,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1130,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1131,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1132,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1133,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 1134,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1135,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1136,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1137,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1138,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1139,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1140,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 1141,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1142,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1143,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1144,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1145,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1146,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1147,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1148,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1149,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1150,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1151,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 1152,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 25,
+    "nomMatiere": "Pathologie chirurgicale",
+    "nomClasse": "2ème année",
+    "vhg": 50,
+    "professeur": "Dr Zamzami null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1153,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1154,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1155,
+        "date": "2025-09-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1156,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1157,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1158,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1159,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1160,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1161,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1162,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1163,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1164,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1165,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1166,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1167,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1168,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1169,
+        "date": "2025-12-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1170,
+        "date": "2025-12-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1171,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1172,
+        "date": "2026-01-12",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 1173,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1174,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1175,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1176,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1177,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1178,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1179,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1180,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1181,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1182,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1183,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1184,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1185,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1186,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1187,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1188,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1189,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1190,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1191,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1192,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1193,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1194,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1195,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1196,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1197,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1198,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1199,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 1200,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 27,
+    "nomMatiere": "Conduite déroulement et monitorage de l'anesthésie",
+    "nomClasse": "2ème année",
+    "vhg": 30,
+    "professeur": "Kerazi hajar null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1249,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1250,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1251,
+        "date": "2025-09-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1252,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1253,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1254,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1255,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1256,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1257,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1258,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1259,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1260,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 1261,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1262,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1263,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1264,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1265,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1266,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1267,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1268,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1269,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1270,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1271,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1272,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1273,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1274,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1275,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1276,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1277,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1278,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1279,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1280,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1281,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1282,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1283,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1284,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1285,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1286,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1287,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1288,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1289,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1290,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1291,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1292,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1293,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1294,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1295,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 1296,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 28,
+    "nomMatiere": "Anesthésie selon la pathologie associée à l'affection chirurgicale",
+    "nomClasse": "2ème année",
+    "vhg": 50,
+    "professeur": "Kerazi hajar null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1297,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1298,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1299,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1300,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1301,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1302,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1303,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1304,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1305,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1306,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1307,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1308,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1309,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1310,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1311,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1312,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1313,
+        "date": "2025-12-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1314,
+        "date": "2025-12-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1315,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1316,
+        "date": "2026-01-12",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1317,
+        "date": "2026-01-19",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1318,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1319,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1320,
+        "date": "2026-02-09",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 1321,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1322,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1323,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1324,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1325,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1326,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1327,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1328,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1329,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1330,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1331,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1332,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1333,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1334,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1335,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1336,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1337,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1338,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1339,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1340,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1341,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1342,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1343,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 1344,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 29,
+    "nomMatiere": "Anesthésie selon le type de chirurgie",
+    "nomClasse": "2ème année",
+    "vhg": 120,
+    "professeur": "Kerazi hajar null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1345,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1346,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1347,
+        "date": "2025-09-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1348,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1349,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1350,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1351,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1352,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1353,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1354,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1355,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1356,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1357,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1358,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1359,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1360,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1361,
+        "date": "2025-12-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1362,
+        "date": "2025-12-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1363,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1364,
+        "date": "2026-01-12",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1365,
+        "date": "2026-01-19",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1366,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1367,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1368,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1369,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1370,
+        "date": "2026-02-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1371,
+        "date": "2026-03-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1372,
+        "date": "2026-03-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1373,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1374,
+        "date": "2026-03-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1375,
+        "date": "2026-03-30",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1376,
+        "date": "2026-04-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1377,
+        "date": "2026-04-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1378,
+        "date": "2026-04-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1379,
+        "date": "2026-04-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1380,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1381,
+        "date": "2026-05-11",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1382,
+        "date": "2026-05-18",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1383,
+        "date": "2026-05-25",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1384,
+        "date": "2026-06-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1385,
+        "date": "2026-06-08",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1386,
+        "date": "2026-06-15",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1387,
+        "date": "2026-06-22",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1388,
+        "date": "2026-06-29",
+        "nbHeures": 6,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 1389,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1390,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1391,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 1392,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 31,
+    "nomMatiere": "Anesthésie ambulatoire",
+    "nomClasse": "3ème année",
+    "vhg": 10,
+    "professeur": "FATIMA EZZAHRA null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1441,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1442,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1443,
+        "date": "2025-09-15",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1444,
+        "date": "2025-09-22",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1445,
+        "date": "2025-09-29",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1446,
+        "date": "2025-10-06",
+        "nbHeures": 2,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1447,
+        "date": "2025-10-13",
+        "nbHeures": 2,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 1448,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1449,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1450,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1451,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1452,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1453,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1454,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1455,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 1456,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1457,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1458,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1459,
+        "date": "2026-01-05",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1460,
+        "date": "2026-01-12",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1461,
+        "date": "2026-01-19",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1462,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 1463,
+        "date": "2026-02-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1464,
+        "date": "2026-02-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1465,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1466,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1467,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1468,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1469,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 1470,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1471,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1472,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1473,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1474,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1475,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1476,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "VACANCE"
+      },
+      {
+        "id": 1477,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1478,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1479,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1480,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1481,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1482,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1483,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1484,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1485,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1486,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1487,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 1488,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 33,
+    "nomMatiere": "Réanimation et soins intensifs",
+    "nomClasse": "3ème année",
+    "vhg": 60,
+    "professeur": "FATIMA EZZAHRA null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1537,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1538,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1539,
+        "date": "2025-09-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1540,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1541,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1542,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1543,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1544,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1545,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1546,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1547,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1548,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1549,
+        "date": "2025-11-24",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1550,
+        "date": "2025-12-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1551,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1552,
+        "date": "2025-12-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1553,
+        "date": "2025-12-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1554,
+        "date": "2025-12-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1555,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1556,
+        "date": "2026-01-12",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1557,
+        "date": "2026-01-19",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1558,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1559,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1560,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 1561,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1562,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1563,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1564,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1565,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1566,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1567,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1568,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1569,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1570,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1571,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1572,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1573,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1574,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1575,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1576,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1577,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1578,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1579,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1580,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1581,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1582,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1583,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 1584,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 34,
+    "nomMatiere": "Méthodologie de recherche",
+    "nomClasse": "3ème année",
+    "vhg": 70,
+    "professeur": "Mr Adam Kamal null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1585,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1586,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1587,
+        "date": "2025-09-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1588,
+        "date": "2025-09-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1589,
+        "date": "2025-09-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1590,
+        "date": "2025-10-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1591,
+        "date": "2025-10-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1592,
+        "date": "2025-10-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1593,
+        "date": "2025-10-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1594,
+        "date": "2025-11-03",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1595,
+        "date": "2025-11-10",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1596,
+        "date": "2025-11-17",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1597,
+        "date": "2025-11-24",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1598,
+        "date": "2025-12-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1599,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1600,
+        "date": "2025-12-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1601,
+        "date": "2025-12-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1602,
+        "date": "2025-12-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1603,
+        "date": "2026-01-05",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1604,
+        "date": "2026-01-12",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1605,
+        "date": "2026-01-19",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1606,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1607,
+        "date": "2026-02-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1608,
+        "date": "2026-02-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1609,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1610,
+        "date": "2026-02-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1611,
+        "date": "2026-03-02",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1612,
+        "date": "2026-03-09",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1613,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1614,
+        "date": "2026-03-23",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1615,
+        "date": "2026-03-30",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1616,
+        "date": "2026-04-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1617,
+        "date": "2026-04-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1618,
+        "date": "2026-04-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1619,
+        "date": "2026-04-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1620,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1621,
+        "date": "2026-05-11",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1622,
+        "date": "2026-05-18",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1623,
+        "date": "2026-05-25",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1624,
+        "date": "2026-06-01",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1625,
+        "date": "2026-06-08",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1626,
+        "date": "2026-06-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1627,
+        "date": "2026-06-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1628,
+        "date": "2026-06-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1629,
+        "date": "2026-07-06",
+        "nbHeures": 4,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 1630,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1631,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 1632,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  },
+  {
+    "id": 36,
+    "nomMatiere": "Le matériel et l'appareillage d'anesthésie réanimation",
+    "nomClasse": "3ème année",
+    "vhg": 90,
+    "professeur": "FATIMA EZZAHRA null",
+    "statutExamen": "Non Réalisé",
+    "nombreControlesFaits": 0,
+    "planifications": [
+      {
+        "id": 1681,
+        "date": "2025-09-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1682,
+        "date": "2025-09-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1683,
+        "date": "2025-09-15",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1684,
+        "date": "2025-09-22",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1685,
+        "date": "2025-09-29",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1686,
+        "date": "2025-10-06",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1687,
+        "date": "2025-10-13",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1688,
+        "date": "2025-10-20",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1689,
+        "date": "2025-10-27",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1690,
+        "date": "2025-11-03",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1691,
+        "date": "2025-11-10",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1692,
+        "date": "2025-11-17",
+        "nbHeures": 3,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1693,
+        "date": "2025-11-24",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1694,
+        "date": "2025-12-01",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1695,
+        "date": "2025-12-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1696,
+        "date": "2025-12-15",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1697,
+        "date": "2025-12-22",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1698,
+        "date": "2025-12-29",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1699,
+        "date": "2026-01-05",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1700,
+        "date": "2026-01-12",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1701,
+        "date": "2026-01-19",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1702,
+        "date": "2026-01-26",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1703,
+        "date": "2026-02-02",
+        "nbHeures": 6,
+        "typeSemaine": "COURS"
+      },
+      {
+        "id": 1704,
+        "date": "2026-02-09",
+        "nbHeures": 6,
+        "typeSemaine": "CONTROLE"
+      },
+      {
+        "id": 1705,
+        "date": "2026-02-16",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1706,
+        "date": "2026-02-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1707,
+        "date": "2026-03-02",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1708,
+        "date": "2026-03-09",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1709,
+        "date": "2026-03-16",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1710,
+        "date": "2026-03-23",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1711,
+        "date": "2026-03-30",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1712,
+        "date": "2026-04-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1713,
+        "date": "2026-04-13",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1714,
+        "date": "2026-04-20",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1715,
+        "date": "2026-04-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1716,
+        "date": "2026-05-04",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1717,
+        "date": "2026-05-11",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1718,
+        "date": "2026-05-18",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1719,
+        "date": "2026-05-25",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1720,
+        "date": "2026-06-01",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1721,
+        "date": "2026-06-08",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1722,
+        "date": "2026-06-15",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1723,
+        "date": "2026-06-22",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1724,
+        "date": "2026-06-29",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1725,
+        "date": "2026-07-06",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      },
+      {
+        "id": 1726,
+        "date": "2026-07-13",
+        "nbHeures": null,
+        "typeSemaine": "EXAMEN"
+      },
+      {
+        "id": 1727,
+        "date": "2026-07-20",
+        "nbHeures": null,
+        "typeSemaine": "PROJET"
+      },
+      {
+        "id": 1728,
+        "date": "2026-07-27",
+        "nbHeures": null,
+        "typeSemaine": "NON_DEFINI"
+      }
+    ],
+    "pourcentageRealise": 0,
+    "vhgrealise": 0
+  }
+]

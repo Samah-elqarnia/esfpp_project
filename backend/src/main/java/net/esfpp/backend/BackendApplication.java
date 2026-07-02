@@ -21,17 +21,7 @@ public class BackendApplication {
     }
 
     @Bean
-    CommandLineRunner initData(
-            UtilisateurRepository utilisateurRepository,
-            AnneeAcademiqueRepository anneeRepository,
-            SemestreRepository semestreRepository,
-            FiliereRepository filiereRepository,
-            ClasseRepository classeRepository,
-            MatiereRepository matiereRepository,
-            ProfesseurRepository professeurRepository,
-            AffectationRepository affectationRepository,
-            PlanificationRepository planificationRepository
-    ) {
+    CommandLineRunner initData(UtilisateurRepository utilisateurRepository) {
         return args -> {
 
             

@@ -3,6 +3,7 @@ package net.esfpp.backend.service;
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.*;
 import net.esfpp.backend.entity.Matiere;
+import net.esfpp.backend.entity.Planification;
 import net.esfpp.backend.entity.Professeur;
 import net.esfpp.backend.entity.TypeSemaine;
 import net.esfpp.backend.repository.AffectationRepository;
@@ -12,6 +13,7 @@ import net.esfpp.backend.repository.ProfesseurRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -24,28 +26,49 @@ public class DashbordServiceImp implements DashbordService{
     private final AffectationRepository affectationRepository;
     private final PlanificationRepository planificationRepository;
 
+    private void autoUpdatePastCours() {
+        if (planificationRepository != null) {
+            planificationRepository.findAll().stream()
+                    .filter(p -> p.getTypeSemaine() == TypeSemaine.COURS
+                            && p.getDate() != null
+                            && p.getDate().isBefore(LocalDate.now())
+                            && !p.isSeanceRealise())
+                    .forEach(p -> {
+                        p.setSeanceRealise(true);
+                        planificationRepository.save(p);
+                    });
+        }
+    }
+
     // ==========================================
     // MODULE 2 : ALERTES PÉDAGOGIQUES
     // ==========================================
 
     @Override
     public List<AlerteDTO> getAlertesExamens() {
+        autoUpdatePastCours();
         List<Matiere> matieres = matiereRepository.findAll();
         List<AlerteDTO> alertes = new ArrayList<>();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         for (Matiere m : matieres) {
-            // 1. On cherche s'il y a un créneau "EXAMEN" planifié dans le passé
-            boolean examenPlanifiePasse = false;
+            // On cherche s'il y a une planification d'examen en retard (date passée et non réalisée)
+            LocalDate dateExamenRetard = null;
             if (m.getPlanifications() != null) {
-                examenPlanifiePasse = m.getPlanifications().stream()
-                        .anyMatch(p -> p.getTypeSemaine() == TypeSemaine.EXAMEN
-                                && p.getDate() != null
-                                && p.getDate().isBefore(LocalDate.now()));
+                dateExamenRetard = m.getPlanifications().stream()
+                        .filter(p -> p.getTypeSemaine() == TypeSemaine.EXAMEN)
+                        .filter(p -> p.getDate() != null && p.getDate().isBefore(LocalDate.now()))
+                        .filter(p -> !p.isSeanceRealise())
+                        .map(Planification::getDate)
+                        .findFirst()
+                        .orElse(null);
             }
 
-            // 2. Si la date de l'examen est passée MAIS qu'il n'est pas validé = ALERTE !
-            if (examenPlanifiePasse && (m.getExamenRealise() == null || !m.getExamenRealise())) {
-                alertes.add(new AlerteDTO(m.getNom(), "Examen en retard par rapport au planning"));
+            if (dateExamenRetard != null) {
+                alertes.add(new AlerteDTO(
+                        m.getNom(),
+                        "L'examen final prévu le " + dateExamenRetard.format(formatter) + " est en retard."
+                ));
             }
         }
         return alertes;
@@ -53,34 +76,33 @@ public class DashbordServiceImp implements DashbordService{
 
     @Override
     public List<AlerteDTO> getAlertesControles() {
+        autoUpdatePastCours();
         List<Matiere> matieres = matiereRepository.findAll();
         List<AlerteDTO> alertes = new ArrayList<>();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         for (Matiere m : matieres) {
-            // 1. On compte combien de contrôles ont été validés (true)
-            long controlesFaits = 0;
-            if (m.getControleRealise() != null) {
-                controlesFaits = m.getControleRealise().stream().filter(b -> b != null && b).count();
-            }
-
-            // 2. On compte combien de créneaux "CONTROLE" étaient prévus dans le passé
-            long controlesPlanifiesPasses = 0;
             if (m.getPlanifications() != null) {
-                controlesPlanifiesPasses = m.getPlanifications().stream()
-                        .filter(p -> p.getTypeSemaine() == TypeSemaine.CONTROLE
-                                && p.getDate() != null
-                                && p.getDate().isBefore(LocalDate.now()))
-                        .count();
-            }
+                // On récupère toutes les dates de contrôles qui sont DÉJÀ PASSÉES dans le calendrier et non réalisées
+                List<LocalDate> datesControlesPasses = m.getPlanifications().stream()
+                        .filter(p -> p.getTypeSemaine() == TypeSemaine.CONTROLE)
+                        .filter(p -> p.getDate() != null && p.getDate().isBefore(LocalDate.now()))
+                        .filter(p -> !p.isSeanceRealise())
+                        .map(Planification::getDate)
+                        .sorted()
+                        .collect(Collectors.toList());
 
-            // 3. Si on a fait moins de contrôles que ce qui était planifié = ALERTE !
-            if (controlesFaits < controlesPlanifiesPasses) {
-                alertes.add(new AlerteDTO(m.getNom(), "Contrôle en retard par rapport au planning semestriel"));
+                if (!datesControlesPasses.isEmpty()) {
+                    LocalDate dateEnRetard = datesControlesPasses.get(0); // Le plus ancien non réalisé
+                    alertes.add(new AlerteDTO(
+                            m.getNom(),
+                            "Le contrôle continu prévu le " + dateEnRetard.format(formatter) + " n'a pas été réalisé."
+                    ));
+                }
             }
         }
         return alertes;
     }
-
     // ==========================================
     // MODULE 3 : DATA-GRID (LISTE DÉTAILLÉE)
     // ==========================================
@@ -88,7 +110,7 @@ public class DashbordServiceImp implements DashbordService{
     @Override
     public List<MatiereDetailDTO> getMatieresDataGrid(
             Long filiereId, Long promotionId, Long semestreId, Long anneeId, Long professeurId) {
-
+        autoUpdatePastCours();
         List<Matiere> matieres = matiereRepository.findAllWithFilters(filiereId, promotionId, semestreId, anneeId, professeurId);
 
         return matieres.stream().map(m -> {
@@ -96,7 +118,7 @@ public class DashbordServiceImp implements DashbordService{
             String nomProfesseur = "Sans Professeur";
             if (m.getAffectations() != null && !m.getAffectations().isEmpty()) {
                 nomProfesseur = m.getAffectations().stream()
-                        .map(a -> a.getProfesseur().getNom() + " " + a.getProfesseur().getPrenom())
+                        .map(a -> a.getProfesseur().getNom())
                         .collect(Collectors.joining(", "));
             }
 
@@ -116,18 +138,37 @@ public class DashbordServiceImp implements DashbordService{
                                 .date(p.getDate())
                                 .nbHeures(p.getNbHeures())
                                 .typeSemaine(p.getTypeSemaine() != null ? p.getTypeSemaine().name() : "NON_DEFINI")
+                                .seanceRealise(p.isSeanceRealise())
                                 .build())
                         .collect(Collectors.toList());
             }
+
+            // ── Compute vHGRealise live from planifications ──────────────────────
+            // A séance counts as réalisée if seanceRealise=true OR its date is in the past.
+            int vHGRealise = 0;
+            if (m.getPlanifications() != null) {
+                vHGRealise = m.getPlanifications().stream()
+                        .filter(p -> p.getNbHeures() != null
+                                && p.getTypeSemaine() != TypeSemaine.VACANCE
+                                && (p.isSeanceRealise()
+                                    || (p.getDate() != null && p.getDate().isBefore(LocalDate.now()))))
+                        .mapToInt(p -> p.getNbHeures())
+                        .sum();
+            }
+
+            int vhg = m.getVhg() != null ? m.getVhg() : 0;
+            double pourcentageRealise = (vhg > 0) ? (vHGRealise * 100.0 / vhg) : 0.0;
 
             return MatiereDetailDTO.builder()
                     .id(m.getId())
                     .nomMatiere(m.getNom())
                     .nomClasse(m.getClasse() != null ? m.getClasse().getNom() : "Non définie")
-                    .vhg(m.getVhg())
+                    .vhg(vhg)
                     .professeur(nomProfesseur)
                     .statutExamen(statutExamen)
                     .nombreControlesFaits(controlesFaits)
+                    .vHGRealise(vHGRealise)
+                    .pourcentageRealise(pourcentageRealise)
                     .planifications(planificationsList)
                     .build();
 
@@ -155,4 +196,5 @@ public class DashbordServiceImp implements DashbordService{
 
         return chargesHoraires;
     }
+
 }

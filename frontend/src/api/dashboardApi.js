@@ -1,0 +1,57 @@
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: "/api",
+});
+
+export async function getFilieres() {
+  const { data } = await api.get("/filieres");
+  return data;
+}
+
+export async function getClasses() {
+  const { data } = await api.get("/classes");
+  return data;
+}
+
+export async function getProfesseurs() {
+  const { data } = await api.get("/professeurs");
+  return data;
+}
+
+export async function getDashboardMatieresData(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(
+      ([, value]) => value !== null && value !== undefined && value !== "",
+    ),
+  );
+  const { data } = await api.get("/dashboard/matieres-data", {
+    params: cleanParams,
+  });
+  return data;
+}
+
+export async function getDashboardAlertesExamens() {
+  const { data } = await api.get("/dashboard/alertes/examens");
+  return data;
+}
+
+export async function getDashboardAlertesControles() {
+  const { data } = await api.get("/dashboard/alertes/controles");
+  return data;
+}
+
+/**
+ * Toggle the seanceRealise status of a planification.
+ * Uses PATCH /api/planification/{id}/realise — only sends the boolean value.
+ * @param {number} planifId - planification ID
+ * @param {boolean} seanceRealise - new value to set
+ */
+export async function updatePlanificationRealise(planifId, seanceRealise) {
+  const { data } = await api.patch(`/planification/${planifId}/realise`, {
+    seanceRealise,
+  });
+  return data;
+}
+
+export default api;
