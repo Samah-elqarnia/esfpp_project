@@ -115,7 +115,11 @@ public class ExeclImportServiceImp implements ExcelImportService {
                                 matiere1.setVhg(vhg);
                                 matiere1.setVHGRealise(0);
                                 matiere1.setNom(matiere);
-                                matiere1.setNombreControle(Math.min(vhg / 32,3));
+                                if(vhg<32){
+                                    matiere1.setNombreControle(1);
+                                }else{
+                                    matiere1.setNombreControle(Math.min(vhg / 32,4));
+                                }
                                 matiere1.setClasse(nouvellClasse1);
                                 matiere1 = matiereRepository.save(matiere1);
                                 nouvellClasse1.getMatieres().add(matiere1);
@@ -147,7 +151,8 @@ public class ExeclImportServiceImp implements ExcelImportService {
                                 Long id_conttrole = -1L;
                                 
                                 int nbSemaines = extractionDesanceList.size();
-                                int numbreHour=0;
+                                int numbreHour=vhg/matiere1.getNombreControle();
+                                int hourActule=0;
 
                                 for(int i = 0; i < nbSemaines; i++) {
                                     Planification planification = new Planification();
@@ -191,7 +196,15 @@ public class ExeclImportServiceImp implements ExcelImportService {
                                         planification.setTypeSemaine(TypeSemaine.COURS);
                                         if(isInteger(valeurCellule)) {
                                             planification.setNbHeures(Integer.parseInt(valeurCellule));
-                                            numbreHour+=Integer.parseInt(valeurCellule);
+                                            hourActule+=Integer.parseInt(valeurCellule);
+                                            planification = planificationRepository.save(planification);
+                                            if(hourActule>=numbreHour){
+                                                hourActule=0;
+
+                                                controlSeance(planification.getId());
+                                            }
+                                            id_conttrole = planification.getId();
+
                                         } else {
                                             planification.setNbHeures(3); // Heures par défaut si "P"
                                         }
@@ -201,20 +214,22 @@ public class ExeclImportServiceImp implements ExcelImportService {
                                         } else {
                                             seanceS2null++;
                                         }
+
                                         planification = planificationRepository.save(planification);
-                                        id_conttrole = planification.getId();
                                         planificationList.add(planification);
                                         continue;
                                     }
 
+
                                     // SEMAINE VIDE (Ignorée par Excel)
                                     planification = planificationRepository.save(planification);
                                     planificationList.add(planification);
+
                                 }
-                                
-                                if (id_conttrole != -1L) {
+                                if(id_conttrole!=-1L){
                                     controlSeance(id_conttrole);
                                 }
+
 
                                 matiere1.setSemistre1(seanceS1null > 0);
                                 matiere1.setSemistre2(seanceS2null > 0);
