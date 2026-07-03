@@ -255,3 +255,132 @@
   }
 
 }
+.upload-overlay {
+
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(9, 18, 34, .55);
+  backdrop-filter: blur(6px);
+
+  border-radius: 18px;
+
+  z-index: 500;
+}
+
+/***************/
+
+.upload-dialog {
+
+  width: 360px;
+
+  background: #21375c;
+
+  border-radius: 16px;
+
+  padding: 35px;
+
+  text-align: center;
+
+  border: 1px solid rgba(255, 255, 255, .08);
+
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, .35);
+}
+
+/***************/
+
+.upload-spinner {
+
+  width: 65px;
+  height: 65px;
+
+  margin: auto;
+
+  border-radius: 50%;
+
+  border: 5px solid rgba(255, 255, 255, .12);
+
+  border-top: 5px solid #d7b04c;
+
+  animation: spin .8s linear infinite;
+}
+
+/***************/
+
+.upload-dialog h2 {
+
+  margin-top: 22px;
+
+  color: white;
+
+  font-size: 24px;
+}
+
+.upload-dialog p {
+
+  margin-top: 12px;
+
+  color: #c8d3e5;
+
+  line-height: 1.6;
+}
+
+/***************/
+
+.upload-dots {
+
+  margin-top: 25px;
+}
+
+.upload-dots span {
+
+  display: inline-block;
+
+  width: 10px;
+  height: 10px;
+
+  margin: 0 5px;
+
+  border-radius: 50%;
+
+  background: #d7b04c;
+
+  animation: bounce 1.4s infinite;
+}
+
+.upload-dots span:nth-child(2) {
+
+  animation-delay: .2s;
+}
+
+.upload-dots span:nth-child(3) {
+
+  animation-delay: .4s;
+}
+
+@keyframes spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  80%,
+  100% {
+
+    transform: scale(0);
+  }
+
+  40% {
+
+    transform: scale(1);
+  }
+}

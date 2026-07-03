@@ -16,6 +16,9 @@ export default function Referentiel() {
   const fileInputRef = useRef(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [selectedFiliere, setSelectedFiliere] = useState(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [loadingTitle, setLoadingTitle] = useState("");
+  const [loadingMessage, setLoadingMessage] = useState("");
 
   const handleFileClick = () => {
     if (fileInputRef.current) {
@@ -50,21 +53,26 @@ export default function Referentiel() {
   };
   const creerNouvelleAnnee = async () => {
 
+    setLoadingTitle("Création d'une nouvelle année");
+    setLoadingMessage("Duplication des données de l'année précédente. Cette opération peut prendre quelques instants.");
+    setIsUploading(true);
+
     try {
 
-      const response = await axios.post(
-        "http://localhost:8080/api/AnneeAcadimique"
-      );
+
+      const response = await axios.post("http://localhost:8080/api/AnneeAcadimique");
 
       // Recharger la liste
       await getAnneesAcademiques();
-
-      alert("Nouvelle année créée avec succès.");
+      await getFilieres();
 
     } catch (error) {
 
-      console.error(error);
       alert("Erreur lors de la création.");
+
+    } finally {
+
+      setIsUploading(false);
 
     }
 
@@ -136,6 +144,10 @@ export default function Referentiel() {
     for (let i = 0; i < files.length; i++) {
       formData.append("files", files[i]);
     }
+    setLoadingTitle("Importation des données");
+    setLoadingMessage("Les fichiers Excel sont en cours d'analyse et d'enregistrement.");
+    setIsUploading(true);
+
 
     try {
 
@@ -147,16 +159,21 @@ export default function Referentiel() {
             "Content-Type": "multipart/form-data"
           }
         }
-        
       );
+
       await getFilieres();
-
-      alert("Import terminé avec succès !");
-
-      console.log(response.data);
+      await getAnneAcadimique();
+      await getProfessur();
 
     } catch (error) {
+
       console.error(error);
+      alert("Erreur lors de l'import.");
+
+    } finally {
+
+      setIsUploading(false);
+
     }
   };
 
@@ -204,11 +221,32 @@ export default function Referentiel() {
 
       <div className="tab-content">
         {activeTab === 'filieres' && (
+          
           <div className="tab-pane">
+            {isUploading && (
+              <div className="upload-overlay">
+                <div className="upload-dialog">
+
+                  <div className="upload-spinner"></div>
+
+                  <h2>{loadingTitle}</h2>
+
+                  <p>{loadingMessage}</p>
+
+                  <div className="upload-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                </div>
+              </div>
+            )}
             <div className="tab-actions">
               <button className="btn-primary" onClick={handleFileClick}>Importer via Excel</button>
               <button className="btn-outline">Ajouter filière</button>
             </div>
+            
 
             <input
               ref={fileInputRef}
@@ -299,6 +337,25 @@ export default function Referentiel() {
 
         {activeTab === 'annees' && (
           <div className="tab-pane">
+            {isUploading && (
+              <div className="upload-overlay">
+                <div className="upload-dialog">
+
+                  <div className="upload-spinner"></div>
+
+                  <h2>{loadingTitle}</h2>
+
+                  <p>{loadingMessage}</p>
+
+                  <div className="upload-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                </div>
+              </div>
+            )}
             <div className="tab-actions">
               <button className="btn-primary" onClick={creerNouvelleAnnee}>Ajouter année</button>
             </div>
