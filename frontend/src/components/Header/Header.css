@@ -78,15 +78,33 @@
   color: var(--primary);
 }
 
+.icon-button--active {
+  background-color: var(--surface-alt);
+  color: var(--primary);
+  border-color: var(--color-accent);
+}
+
 .notification-badge {
   position: absolute;
-  top: 8px;
-  right: 10px;
-  width: 8px;
-  height: 8px;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
   background-color: var(--danger);
-  border-radius: 50%;
+  border-radius: 99px;
   border: 2px solid var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  padding: 0 3px;
+  line-height: 1;
+}
+
+.notification-badge--count {
+  /* inherits all above; specific overrides if needed */
 }
 
 .user-profile {

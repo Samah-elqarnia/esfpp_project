@@ -14,8 +14,15 @@ export async function getClasses() {
   return data;
 }
 
-export async function getProfesseurs() {
-  const { data } = await api.get("/professeurs");
+export async function getProfesseurs(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(
+      ([, value]) => value !== null && value !== undefined && value !== "",
+    ),
+  );
+  const { data } = await api.get("/professeurs", {
+    params: cleanParams,
+  });
   return data;
 }
 
@@ -31,13 +38,19 @@ export async function getDashboardMatieresData(params = {}) {
   return data;
 }
 
-export async function getDashboardAlertesExamens() {
-  const { data } = await api.get("/dashboard/alertes/examens");
+export async function getDashboardAlertesExamens(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(([, v]) => v !== null && v !== undefined && v !== ""),
+  );
+  const { data } = await api.get("/dashboard/alertes/examens", { params: cleanParams });
   return data;
 }
 
-export async function getDashboardAlertesControles() {
-  const { data } = await api.get("/dashboard/alertes/controles");
+export async function getDashboardAlertesControles(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(([, v]) => v !== null && v !== undefined && v !== ""),
+  );
+  const { data } = await api.get("/dashboard/alertes/controles", { params: cleanParams });
   return data;
 }
 
@@ -50,6 +63,15 @@ export async function getDashboardAlertesControles() {
 export async function updatePlanificationRealise(planifId, seanceRealise) {
   const { data } = await api.patch(`/planification/${planifId}/realise`, {
     seanceRealise,
+  });
+  return data;
+}
+
+export async function assignOrUpdateProfessor(matiereId, profId, anneeAffectation) {
+  const { data } = await api.put("/affectation/assign", {
+    matiereId,
+    profId: profId ? Number(profId) : null,
+    anneeAffectation,
   });
   return data;
 }

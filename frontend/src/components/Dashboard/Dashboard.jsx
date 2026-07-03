@@ -7,6 +7,7 @@ import {
 import exportToPDF from "../../utils/exportToPDF";
 import { getWeekMondays } from "../../utils/weekUtils";
 import DashboardFilters from "./DashboardFilters";
+import { useAlerts } from "../../context/AlertsContext";
 import "./Dashboard.css";
 import {
   getClasses,
@@ -16,6 +17,7 @@ import {
   getFilieres,
   getProfesseurs,
   updatePlanificationRealise,
+  assignOrUpdateProfessor,
 } from "../../api/dashboardApi";
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
@@ -127,6 +129,7 @@ function buildPlanningRow(matiere, selectedAcademicYear, academicYears) {
     id: matiere.id,
     nom: matiere.nomMatiere,
     formateur: matiere.professeur,
+    professeurIds: matiere.professeurIds ?? [],
     vhg,
     vhRealise,
     vhRestant,
@@ -138,12 +141,21 @@ function buildPlanningRow(matiere, selectedAcademicYear, academicYears) {
   };
 }
 
+// Extract first DD/MM/YYYY date from a string
+function extractDateFromMessage(message) {
+  if (!message) return null;
+  const match = message.match(/(\d{2}\/\d{2}\/\d{4})/);
+  return match ? match[1] : null;
+}
+
 function mapAlertes(alertes, type) {
   return (alertes || []).map((alerte, index) => ({
     id: `${type}-${alerte.matiere || index}`,
     type,
-    title: type === "danger" ? "Examen en retard" : "Contrôle manquant",
-    message: `${alerte.matiere}: ${alerte.message}`,
+    title: type === "danger" ? "Examen final" : "Contrôle continu",
+    matiereName: alerte.matiere || "",
+    date: extractDateFromMessage(alerte.message),
+    message: alerte.message || "",
   }));
 }
 
@@ -161,18 +173,16 @@ export default function Dashboard() {
   const [selectedTeacher, setSelectedTeacher] = useState("");
   const [donneesTableau, setDonneesTableau] = useState([]);
   const [alertesMetier, setAlertesMetier] = useState([]);
-  // Dismissed alerts are persisted to localStorage so they survive page reloads
-  const [dismissedAlerts, setDismissedAlerts] = useState(
-    () => JSON.parse(localStorage.getItem("dismissedAlerts") || "[]"),
-  );
+  const [selectedNotifCategory, setSelectedNotifCategory] = useState(null);
   const [loading, setLoading] = useState(false);
   const [weekLabels, setWeekLabels] = useState([]);
   const [totalWeeks, setTotalWeeks] = useState(52);
   const [filtersInitialized, setFiltersInitialized] = useState(false);
   const [realiseOverrides, setRealiseOverrides] = useState({});
-  const alertsOpenState = useState(false);
-  const [alertsOpen, setAlertsOpen] = alertsOpenState;
+  const [editingMatiereId, setEditingMatiereId] = useState(null);
+  const [allProfesseurs, setAllProfesseurs] = useState([]);
   const planningRef = useRef(null);
+  const { setAlertCount, alertsOpen, setAlertsOpen } = useAlerts();
 
   // ── Derived lists ──────────────────────────────────────────────────────────
 
@@ -199,10 +209,34 @@ export default function Dashboard() {
 
   // ── Week range ────────────────────────────────────────────────────────────
 
-  const [weekStart, weekEnd] = useMemo(
-    () => getSemestreWeekRange(selectedSemestre, totalWeeks),
-    [selectedSemestre, totalWeeks],
-  );
+  // Nominal half used as fallback before data is loaded
+  const nominalHalf = Math.ceil(totalWeeks / 2);
+
+  // Semester boundary derived from actual EXAMEN weeks in the first half.
+  // Kept here (before weekStart/weekEnd) so S2 semester view also starts correctly.
+  // Uses donneesTableau (state) directly since filteredMatieres is declared later.
+  const s1BoundaryWeek = useMemo(() => {
+    let lastExamWeek = 0;
+    donneesTableau.forEach((m) => {
+      Object.entries(m.weekData || {}).forEach(([week, data]) => {
+        const wIdx = Number(week);
+        if (data.type === "EXAMEN" && wIdx <= nominalHalf) {
+          lastExamWeek = Math.max(lastExamWeek, wIdx);
+        }
+      });
+    });
+    return lastExamWeek > 0 ? lastExamWeek : nominalHalf;
+  }, [donneesTableau, nominalHalf]);
+
+  const weekStart = useMemo(() => {
+    if (selectedSemestre === "S2") return s1BoundaryWeek + 1;
+    return 1; // S1 or full year starts at 1
+  }, [selectedSemestre, s1BoundaryWeek]);
+
+  const weekEnd = useMemo(() => {
+    if (selectedSemestre === "S1") return s1BoundaryWeek;
+    return totalWeeks; // S2 or full year ends at totalWeeks
+  }, [selectedSemestre, s1BoundaryWeek, totalWeeks]);
 
   const displayedWeekLabels = useMemo(
     () => weekLabels.slice(weekStart - 1, weekEnd),
@@ -235,7 +269,7 @@ export default function Dashboard() {
     let cancelled = false;
     async function loadReferenceData() {
       try {
-        const [filieresData, classesData, professeursData] = await Promise.all([
+        const [filieresData, classesData, professorsData] = await Promise.all([
           getFilieres(),
           getClasses(),
           getProfesseurs(),
@@ -243,7 +277,7 @@ export default function Dashboard() {
         if (cancelled) return;
         setListesFilieres(Array.isArray(filieresData) ? filieresData : []);
         setListesPromotions(Array.isArray(classesData) ? classesData : []);
-        setListesProfesseurs(Array.isArray(professeursData) ? professeursData : []);
+        setAllProfesseurs(Array.isArray(professorsData) ? professorsData : []);
 
         const yearsFromFilieres = Array.isArray(filieresData)
           ? filieresData
@@ -261,21 +295,6 @@ export default function Dashboard() {
             yearsFromFilieres[0];
           if (defaultYear) setSelectedAcademicYear(String(defaultYear.id));
         }
-
-        try {
-          const [alertesExamens, alertesControles] = await Promise.all([
-            getDashboardAlertesExamens(),
-            getDashboardAlertesControles(),
-          ]);
-          if (!cancelled) {
-            setAlertesMetier([
-              ...mapAlertes(alertesExamens, "danger"),
-              ...mapAlertes(alertesControles, "warning"),
-            ]);
-          }
-        } catch {
-          if (!cancelled) toast.error("Impossible de charger les notifications");
-        }
       } catch {
         if (!cancelled) toast.error("Impossible de charger les filtres");
       }
@@ -283,6 +302,31 @@ export default function Dashboard() {
     loadReferenceData();
     return () => { cancelled = true; };
   }, []);
+
+  // Load professors dynamically when the required filter conditions are met
+  useEffect(() => {
+    let cancelled = false;
+    async function loadFilteredProfesseurs() {
+      if (!selectedFiliere || !selectedPromotion || !selectedAcademicYear) {
+        setListesProfesseurs([]);
+        setSelectedTeacher("");
+        return;
+      }
+      try {
+        const data = await getProfesseurs({
+          filiereId: selectedFiliere,
+          promotionId: selectedPromotion,
+          anneeId: getBackendAcademicYearId(selectedAcademicYear),
+        });
+        if (cancelled) return;
+        setListesProfesseurs(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("Failed to load filtered professors", err);
+      }
+    }
+    loadFilteredProfesseurs();
+    return () => { cancelled = true; };
+  }, [selectedFiliere, selectedPromotion, selectedAcademicYear]);
 
   // ── Data loading ──────────────────────────────────────────────────────────
 
@@ -296,16 +340,20 @@ export default function Dashboard() {
     };
     try {
       setLoading(true);
+      const alertFilterParams = {
+        filiereId: filters.filiereId || null,
+        promotionId: filters.promotionId || null,
+        anneeId: getBackendAcademicYearId(filters.anneeId),
+      };
       const [matieresData, alertesExamens, alertesControles] = await Promise.all([
         getDashboardMatieresData({
           filiereId: filters.filiereId || null,
           promotionId: filters.promotionId || null,
           semestreId: getBackendSemestreId(filters.semestreId),
           anneeId: getBackendAcademicYearId(filters.anneeId),
-          professeurId: filters.professeurId || null,
         }),
-        getDashboardAlertesExamens(),
-        getDashboardAlertesControles(),
+        getDashboardAlertesExamens(alertFilterParams),
+        getDashboardAlertesControles(alertFilterParams),
       ]);
 
       const transformed = Array.isArray(matieresData)
@@ -319,7 +367,6 @@ export default function Dashboard() {
         ...mapAlertes(alertesExamens, "danger"),
         ...mapAlertes(alertesControles, "warning"),
       ]);
-      // Do NOT reset dismissedAlerts on reload — keep persisted ones
       setRealiseOverrides({});
       setFiltersInitialized(true);
       if (!options.silent) toast.success("Tableau mis à jour");
@@ -354,9 +401,31 @@ export default function Dashboard() {
     }
   }, [loadDashboardData]);
 
+  const handleProfessorChange = useCallback(async (matiereId, profId) => {
+    const currentYearItem = availableAnneesAcademiques.find(
+      (year) => String(year.id) === String(selectedAcademicYear)
+    );
+    const academicYearLabel = currentYearItem ? currentYearItem.libelle : "2025-2026";
+
+    try {
+      await assignOrUpdateProfessor(matiereId, profId || null, academicYearLabel);
+      toast.success("Affectation du formateur mise à jour");
+      await loadDashboardData({}, { silent: true });
+    } catch {
+      toast.error("Impossible de mettre à jour l'affectation");
+    } finally {
+      setEditingMatiereId(null);
+    }
+  }, [selectedAcademicYear, availableAnneesAcademiques, loadDashboardData]);
+
   // ── Derived data ──────────────────────────────────────────────────────────
 
-  const filteredMatieres = useMemo(() => donneesTableau, [donneesTableau]);
+  const filteredMatieres = useMemo(() => {
+    if (!selectedTeacher) return donneesTableau;
+    return donneesTableau.filter((m) =>
+      m.professeurIds?.some((id) => String(id) === String(selectedTeacher))
+    );
+  }, [donneesTableau, selectedTeacher]);
 
   /**
    * globalWeekTypes: per week index → 'VACANCE' | 'EXAMEN' (first match across all matieres).
@@ -364,7 +433,7 @@ export default function Dashboard() {
    */
   const globalWeekTypes = useMemo(() => {
     const types = {};
-    filteredMatieres.forEach((matiere) => {
+    donneesTableau.forEach((matiere) => {
       Object.entries(matiere.weekData || {}).forEach(([week, data]) => {
         const wIndex = Number(week);
         if (data.type === "VACANCE" && !types[wIndex]) {
@@ -375,7 +444,7 @@ export default function Dashboard() {
       });
     });
     return types;
-  }, [filteredMatieres]);
+  }, [donneesTableau]);
 
   const vacationWeeksCount = useMemo(() => {
     const vacSet = new Set();
@@ -388,18 +457,62 @@ export default function Dashboard() {
     return vacSet.size;
   }, [globalWeekTypes, weekStart, weekEnd]);
 
-  const alerts = useMemo(
-    () => alertesMetier.filter((a) => !dismissedAlerts.includes(a.id)),
-    [alertesMetier, dismissedAlerts],
-  );
+  // alerts = all alertesMetier (no dismiss — they clear only when status changes in backend)
+  const alerts = alertesMetier;
 
-  const closeAlert = (alertId) => {
-    setDismissedAlerts((prev) => {
-      const next = [...prev, alertId];
-      localStorage.setItem("dismissedAlerts", JSON.stringify(next));
-      return next;
+  const examAlerts    = useMemo(() => alerts.filter((a) => a.type === "danger"),  [alerts]);
+  const controleAlerts = useMemo(() => alerts.filter((a) => a.type === "warning"), [alerts]);
+
+  // Compute virtual alerts for cours this week
+  const coursThisWeekAlerts = useMemo(() => {
+    const now = new Date();
+    const dayOfWeek = now.getDay() === 0 ? 6 : now.getDay() - 1; // Mon=0
+    const weekStart = new Date(now);
+    weekStart.setDate(now.getDate() - dayOfWeek);
+    weekStart.setHours(0, 0, 0, 0);
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekStart.getDate() + 6);
+    weekEnd.setHours(23, 59, 59, 999);
+
+    const list = [];
+    filteredMatieres.forEach((m) => {
+      Object.entries(m.weekData || {}).forEach(([weekKey, data]) => {
+        if (data.type === "COURS" && data.date) {
+          const d = new Date(data.date);
+          if (d >= weekStart && d <= weekEnd) {
+            const formattedDate = d.toLocaleDateString('fr-FR');
+            list.push({
+              id: `cours-${m.id || m.nomMatiere || Math.random()}-${weekKey}`,
+              type: "success",
+              title: "Cours planifié",
+              matiereName: m.nomMatiere || m.nom || "",
+              date: formattedDate,
+              message: `Cours prévu le ${formattedDate}`,
+            });
+          }
+        }
+      });
     });
-  };
+    return list;
+  }, [filteredMatieres]);
+
+  const coursThisWeek = coursThisWeekAlerts.length;
+
+  const totalNotifsCount = useMemo(() => {
+    return examAlerts.length + controleAlerts.length + coursThisWeek;
+  }, [examAlerts.length, controleAlerts.length, coursThisWeek]);
+
+  const displayedAlerts = useMemo(() => {
+    if (selectedNotifCategory === "danger") return examAlerts;
+    if (selectedNotifCategory === "warning") return controleAlerts;
+    if (selectedNotifCategory === "success") return coursThisWeekAlerts;
+    return [...examAlerts, ...controleAlerts];
+  }, [selectedNotifCategory, examAlerts, controleAlerts, coursThisWeekAlerts]);
+
+  // Sync alert count to the header bell badge via context
+  useEffect(() => {
+    setAlertCount(totalNotifsCount);
+  }, [totalNotifsCount, setAlertCount]);
 
   // ── Render helpers ────────────────────────────────────────────────────────
 
@@ -438,7 +551,32 @@ export default function Dashboard() {
       <tr key={m.id}>
         <td className="td-index">{index + 1}</td>
         <td className="td-nom">{m.nom}</td>
-        <td className="td-formateur">{m.formateur}</td>
+        {editingMatiereId === m.id ? (
+          <td className="td-formateur">
+            <select
+              value={m.professeurIds?.[0] || ""}
+              onChange={(e) => handleProfessorChange(m.id, e.target.value)}
+              onBlur={() => setEditingMatiereId(null)}
+              autoFocus
+              className="select-formateur-inline"
+            >
+              <option value="">Sans Formateur</option>
+              {allProfesseurs.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.nom || "Sans nom"}
+                </option>
+              ))}
+            </select>
+          </td>
+        ) : (
+          <td
+            className="td-formateur cell-editable-formateur"
+            onClick={() => setEditingMatiereId(m.id)}
+            title="Cliquer pour changer le formateur"
+          >
+            {m.formateur}
+          </td>
+        )}
         <td className="td-vhg">{m.vhg}h</td>
 
         {Array.from({ length: displayedWeekCount }).map((_, i) => {
@@ -446,84 +584,85 @@ export default function Dashboard() {
           const data = m.weekData[semaine];
           const globalType = globalWeekTypes[semaine];
 
+          // ── Insert semester separator BEFORE first S2 week (annual view) ─
+          const isSeparatorBefore = isAnneeView && semaine === s1BoundaryWeek + 1;
+
+          let cell;
+
           // ── Vacation column (global) ──────────────────────────────────────
           if (globalType === "VACANCE") {
-            return (
+            cell = (
               <td key={semaine} className="cell cell-vac-col" title="Vacances">
                 VAC
               </td>
             );
-          }
-
-          // ── Empty / NON_DEFINI ────────────────────────────────────────────
-          if (!data || data.type === "NON_DEFINI" || !data.type) {
-            return (
+          } else if (!data || data.type === "NON_DEFINI" || !data.type) {
+            // ── Empty / NON_DEFINI ──────────────────────────────────────────
+            cell = (
               <td
                 key={semaine}
                 className={`cell ${globalType === "EXAMEN" ? "cell-examen-col" : "cell-empty"}`}
               />
             );
+          } else {
+            const { type, nbHeures, planifId } = data;
+
+            if (type === "VACANCE") {
+              cell = (
+                <td key={semaine} className="cell cell-vac-col" title="Vacances">
+                  VAC
+                </td>
+              );
+            } else if (type === "CONTROLE") {
+              const realise = isRealise(data);
+              cell = (
+                <td
+                  key={semaine}
+                  className={`cell cell-clickable ${realise ? "cell-cc-realise" : "cell-cc"}`}
+                  title="Cliquer pour basculer le statut du contrôle"
+                  onClick={() => handleToggleRealise(planifId, realise)}
+                  style={{ cursor: "pointer" }}
+                >
+                  {realise ? "CC ✓" : "CC"}
+                </td>
+              );
+            } else if (type === "EXAMEN") {
+              const realise = isRealise(data);
+              cell = (
+                <td
+                  key={semaine}
+                  className={`cell cell-clickable ${realise ? "cell-exa-realise" : "cell-exa-non-realise"}`}
+                  title="Cliquer pour basculer le statut de l'examen"
+                  onClick={() => handleToggleRealise(planifId, realise)}
+                  style={{ cursor: "pointer" }}
+                >
+                  {realise ? "EXA ✓" : "EXA"}
+                </td>
+              );
+            } else if (type === "COURS") {
+              cell = (
+                <td key={semaine} className="cell cell-cours">
+                  {nbHeures ? `${nbHeures}h` : ""}
+                </td>
+              );
+            } else {
+              cell = <td key={semaine} className="cell cell-empty" />;
+            }
           }
 
-          const { type, nbHeures, planifId, matiereId } = data;
-
-          // ── Vacation (per-cell, same as global fallback) ──────────────────
-          if (type === "VACANCE") {
-            return (
-              <td key={semaine} className="cell cell-vac-col" title="Vacances">
-                VAC
-              </td>
-            );
-          }
-
-          // ── Contrôle ──────────────────────────────────────────────────────
-          if (type === "CONTROLE") {
-            const realise = isRealise(data);
-            return (
-              <td
-                key={semaine}
-                className={`cell cell-clickable ${realise ? "cell-cc-realise" : "cell-cc"}`}
-                title="Cliquer pour basculer le statut du contrôle"
-                onClick={() => handleToggleRealise(planifId, realise)}
-                style={{ cursor: "pointer" }}
-              >
-                {realise ? "CC ✓" : "CC"}
-              </td>
-            );
-          }
-
-          // ── Examen ────────────────────────────────────────────────────────
-          if (type === "EXAMEN") {
-            const realise = isRealise(data);
-            return (
-              <td
-                key={semaine}
-                className={`cell cell-clickable ${realise ? "cell-exa-realise" : "cell-exa-non-realise"}`}
-                title="Cliquer pour basculer le statut de l'examen"
-                onClick={() => handleToggleRealise(planifId, realise)}
-                style={{ cursor: "pointer" }}
-              >
-                {realise ? "EXA ✓" : "EXA"}
-              </td>
-            );
-          }
-
-          // ── Cours ─────────────────────────────────────────────────────────
-          if (type === "COURS") {
-            return (
-              <td key={semaine} className="cell cell-cours">
-                {nbHeures ? `${nbHeures}h` : ""}
-              </td>
-            );
-          }
-
-          return <td key={semaine} className="cell cell-empty" />;
+          return (
+            <>
+              {isSeparatorBefore && (
+                <td key={`sep-body-${semaine}`} className="td-semester-sep" />
+              )}
+              {cell}
+            </>
+          );
         })}
 
-        {/* Annual view separator + extra summary columns */}
+        {/* Annual view extra summary columns (separator is injected mid-row in the week loop) */}
         {isAnneeView && (
           <>
-            <td className="td-semester-sep" />
             <td className="td-annual td-vh-realise">{dynamicVhRealise}h</td>
             <td className="td-annual td-vh-restant">{dynamicVhRestant}h</td>
             <td className="td-annual td-taux">
@@ -585,10 +724,8 @@ export default function Dashboard() {
 
   const renderSummaryValue = (value) => getValueLabel(value, "0");
 
-  // ── Semester boundary vars (used in annual view for separator column) ───
-  const s1Half = Math.ceil(totalWeeks / 2);
-  const s1WeekCount = isAnneeView ? s1Half : displayedWeekCount;
-  const s2WeekCount = isAnneeView ? (totalWeeks - s1Half) : 0;
+  const s1WeekCount = isAnneeView ? s1BoundaryWeek : displayedWeekCount;
+  const s2WeekCount = isAnneeView ? (totalWeeks - s1BoundaryWeek) : 0;
 
   // ── Total colspan for empty-state row ─────────────────────────────
   // annual = 4 info cols + week cols + 1 separator + 3 VH cols
@@ -627,28 +764,113 @@ export default function Dashboard() {
         </button>
       </div>
 
-      {alerts.length > 0 && (
-        <div className="dashboard-alerts-wrapper">
-          <button
-            className="alerts-toggle-btn"
+      {/* ── Notification Panel ───────────────────────────────────────── */}
+      {totalNotifsCount > 0 && (
+        <div className="notif-panel">
+          {/* Header — clickable to toggle */}
+          <div
+            className="notif-panel-header"
             onClick={() => setAlertsOpen(!alertsOpen)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && setAlertsOpen(!alertsOpen)}
           >
-            Notifications ({alerts.length}) {alertsOpen ? "▲" : "▼"}
-          </button>
+            <span className="notif-panel-title">
+              Notifications ({totalNotifsCount})
+            </span>
+            <span className="notif-panel-chevron">{alertsOpen ? '▲' : '▼'}</span>
+          </div>
+
           {alertsOpen && (
-            <div className="dashboard-alerts">
-              {alerts.map((alert) => (
-                <div key={alert.id} className={`alert-card alert-${alert.type}`}>
-                  <div>
-                    <strong>{alert.title}</strong>
-                    <p>{alert.message}</p>
+            <>
+              {/* Summary cards */}
+              <div className="notif-summary">
+                <div
+                  className={`notif-stat-card notif-stat-card--danger ${selectedNotifCategory === 'danger' ? 'active' : ''}`}
+                  onClick={() => setSelectedNotifCategory(selectedNotifCategory === 'danger' ? null : 'danger')}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && setSelectedNotifCategory(selectedNotifCategory === 'danger' ? null : 'danger')}
+                >
+                  <div className="notif-stat-icon">📅</div>
+                  <div className="notif-stat-body">
+                    <span className="notif-stat-count">{examAlerts.length}</span>
+                    <span className="notif-stat-label">Examens en retard</span>
                   </div>
-                  <button className="alert-close" onClick={() => closeAlert(alert.id)}>
-                    ✕
-                  </button>
+                  <span className="notif-stat-arrow">›</span>
                 </div>
-              ))}
-            </div>
+                <div
+                  className={`notif-stat-card notif-stat-card--warning ${selectedNotifCategory === 'warning' ? 'active' : ''}`}
+                  onClick={() => setSelectedNotifCategory(selectedNotifCategory === 'warning' ? null : 'warning')}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && setSelectedNotifCategory(selectedNotifCategory === 'warning' ? null : 'warning')}
+                >
+                  <div className="notif-stat-icon">📋</div>
+                  <div className="notif-stat-body">
+                    <span className="notif-stat-count">{controleAlerts.length}</span>
+                    <span className="notif-stat-label">Contrôles cette semaine</span>
+                  </div>
+                  <span className="notif-stat-arrow">›</span>
+                </div>
+                <div
+                  className={`notif-stat-card notif-stat-card--success ${selectedNotifCategory === 'success' ? 'active' : ''}`}
+                  onClick={() => setSelectedNotifCategory(selectedNotifCategory === 'success' ? null : 'success')}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && setSelectedNotifCategory(selectedNotifCategory === 'success' ? null : 'success')}
+                >
+                  <div className="notif-stat-icon">ℹ️</div>
+                  <div className="notif-stat-body">
+                    <span className="notif-stat-count">{coursThisWeek}</span>
+                    <span className="notif-stat-label">Cours cette semaine</span>
+                  </div>
+                  <span className="notif-stat-arrow">›</span>
+                </div>
+              </div>
+
+              {/* Detailed list */}
+              <div className="notif-list-section">
+                <div className="notif-list-title">
+                  {selectedNotifCategory === 'danger' && "Examens en retard"}
+                  {selectedNotifCategory === 'warning' && "Contrôles cette semaine"}
+                  {selectedNotifCategory === 'success' && "Cours cette semaine"}
+                  {!selectedNotifCategory && "Dernières notifications"}
+                </div>
+                <div className="notif-list">
+                  {displayedAlerts.length === 0 ? (
+                    <div className="notif-item" style={{ color: '#64748b', fontSize: '0.88rem', justifyContent: 'center', padding: '1.5rem' }}>
+                      Aucune notification dans cette catégorie
+                    </div>
+                  ) : (
+                    displayedAlerts.map((alert) => (
+                      <div key={alert.id} className="notif-item">
+                        <div className={`notif-item-icon notif-item-icon--${alert.type}`}>
+                          {alert.type === 'danger' ? '📅' : alert.type === 'warning' ? '📋' : 'ℹ️'}
+                        </div>
+                        <div className="notif-item-body">
+                          <div className="notif-item-title">
+                            {alert.title}
+                            {alert.matiereName && (
+                              <>
+                                <span className="notif-item-dot"> • </span>
+                                {alert.matiereName}
+                              </>
+                            )}
+                          </div>
+                          <div className="notif-item-sub">
+                            {alert.date ? `Prévu le ${alert.date}` : alert.message}
+                          </div>
+                        </div>
+                        <span className={`notif-badge notif-badge--${alert.type}`}>
+                          {alert.type === 'danger' ? 'En retard' : alert.type === 'warning' ? 'Cette semaine' : 'Planifié'}
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            </>
           )}
         </div>
       )}
@@ -721,8 +943,8 @@ export default function Dashboard() {
                   {displayedWeekLabels.map((label, index) => {
                     const semaine = weekStart + index;
                     const globalType = globalWeekTypes[semaine];
-                    // Insert visual separator before week half+1 in annual view
-                    const isSeparatorBefore = isAnneeView && semaine === s1Half + 1;
+                    // Insert visual separator before first S2 week in annual view
+                    const isSeparatorBefore = isAnneeView && semaine === s1BoundaryWeek + 1;
                     return (
                       <>
                         {isSeparatorBefore && (
