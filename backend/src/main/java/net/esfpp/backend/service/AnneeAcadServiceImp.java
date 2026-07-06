@@ -3,6 +3,7 @@ package net.esfpp.backend.service;
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.entity.*;
 import net.esfpp.backend.repository.*;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -203,13 +204,14 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
 
     @Override
     public List<AnneeAcademique> getAllAnneeAcadimique() {
-        return anneeAcademiqueRepository.findAll();
+        return anneeAcademiqueRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
     }
 
 
     @Override
     public void deleteAnneAcadimique(Long id) {
-        anneeAcademiqueRepository.deleteById(id);
+        AnneeAcademique a = anneeAcademiqueRepository.findById(id).orElseThrow();
+        anneeAcademiqueRepository.delete(a);
     }
 
 

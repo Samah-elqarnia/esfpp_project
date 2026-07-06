@@ -2,8 +2,10 @@ package net.esfpp.backend.service;
 
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.FiliereDto;
+import net.esfpp.backend.entity.AnneeAcademique;
 import net.esfpp.backend.entity.Classe;
 import net.esfpp.backend.entity.Filiere;
+import net.esfpp.backend.repository.AnneeAcademiqueRepository;
 import net.esfpp.backend.repository.FiliereRepository;
 import org.springframework.stereotype.Service;
 
@@ -14,10 +16,12 @@ import java.util.List;
 @RequiredArgsConstructor
 public class FiliereServiceImp implements FiliereService{
     private final FiliereRepository filiereRepository;
+    private final AnneeAcademiqueRepository anneeAcademiqueRepository;
 
     @Override
     public List<FiliereDto> getAllFilieres() {
-        List<Filiere> filiereList=filiereRepository.findAll();
+        AnneeAcademique anneeAcademique=anneeAcademiqueRepository.findTopByOrderByIdDesc().orElseThrow();
+        List<Filiere> filiereList=filiereRepository.findByAnneeAcademiqueId(anneeAcademique.getId());
         List<FiliereDto> filiereDtoList=new ArrayList<>();
         for (Filiere filiere:filiereList){
             FiliereDto filiereDto=new FiliereDto();

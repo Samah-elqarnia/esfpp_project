@@ -32,7 +32,7 @@ public class Filiere {
     @JsonIgnore
     private AnneeAcademique anneeAcademique;
 
-    @OneToMany(mappedBy = "filiere")
+    @OneToMany(mappedBy = "filiere", cascade = CascadeType.REMOVE)
     @JsonIgnore
     private List<Classe> classes = new ArrayList<>();
 }

@@ -42,10 +42,10 @@ public class Utilisateur {
     @JoinColumn(name = "created_by")
     private Utilisateur createur;
 
-    @OneToMany(mappedBy = "createur")
+    @OneToMany(mappedBy = "createur", cascade = CascadeType.REMOVE)
     private List<Utilisateur> utilisateursCrees;
     @OneToMany
     private List<Professeur> professeurs;
-    @OneToMany(mappedBy = "utilisateur")
+    @OneToMany(mappedBy = "utilisateur", cascade = CascadeType.REMOVE)
     private List<AnneeAcademique> anneeAcademiqueList;
 }

@@ -35,7 +35,7 @@ public class Classe {
     @ManyToOne
     private Filiere filiere;
 
-    @OneToMany(mappedBy = "classe")
+    @OneToMany(mappedBy = "classe", cascade = CascadeType.REMOVE)
     @JsonIgnore
     private List<Matiere> matieres = new ArrayList<>();
 }

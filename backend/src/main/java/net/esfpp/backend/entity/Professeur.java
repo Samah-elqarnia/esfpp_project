@@ -36,7 +36,7 @@ public class Professeur {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "professeur")
+    @OneToMany(mappedBy = "professeur", cascade = CascadeType.REMOVE)
     @JsonIgnore
     private List<Affectation> affectations = new ArrayList<>();
 }

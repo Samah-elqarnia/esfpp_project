@@ -52,15 +52,16 @@ public class Matiere {
 
     @OneToMany(
             mappedBy = "matiere",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
+            orphanRemoval = true,
+            cascade = CascadeType.REMOVE
     )
     private List<ObjectifPedagogique> objectifs= new ArrayList<>();
 
-    @OneToMany(mappedBy = "matiere")
+    @OneToMany(mappedBy = "matiere", cascade = CascadeType.REMOVE)
     private List<Planification> planifications= new ArrayList<>();
 
-    @OneToMany(mappedBy = "matiere")
+    @OneToMany(mappedBy = "matiere", cascade = CascadeType.ALL,
+            orphanRemoval = true)
     @JsonIgnore
 
     private List<Affectation> affectations= new ArrayList<>();

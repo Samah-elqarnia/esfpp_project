@@ -32,6 +32,6 @@ public class AnneeAcademique {
     private LocalDateTime updatedAt;
     @ManyToOne
     private Utilisateur utilisateur;
-    @OneToMany(mappedBy = "anneeAcademique")
+    @OneToMany(mappedBy = "anneeAcademique" ,cascade = CascadeType.REMOVE)
     private List<Filiere> filiereList =new ArrayList<>();
 }
