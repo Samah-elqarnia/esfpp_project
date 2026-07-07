@@ -12,6 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/professeurs")
 @RequiredArgsConstructor
+@CrossOrigin("*")
 public class ProfesseurController {
 
     private final ProfesseurService professeurService;

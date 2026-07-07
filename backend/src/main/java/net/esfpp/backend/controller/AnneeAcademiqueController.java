@@ -21,6 +21,7 @@ public class AnneeAcademiqueController {
     }
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAnnee(@PathVariable Long id){
+        anneeAcadServiceImp.deleteAnneAcadimique(id);
         return ResponseEntity.noContent().build();
     }
     @GetMapping

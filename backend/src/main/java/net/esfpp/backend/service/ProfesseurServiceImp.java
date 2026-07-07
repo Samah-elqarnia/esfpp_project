@@ -52,7 +52,6 @@ public class ProfesseurServiceImp implements ProfesseurService {
     public void deleteProfesseur(Long id) {
 
         Professeur professeur = getProfesseurById(id);
-
         professeurRepository.delete(professeur);
     }
 

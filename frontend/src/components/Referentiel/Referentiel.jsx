@@ -19,6 +19,14 @@ export default function Referentiel() {
   const [isUploading, setIsUploading] = useState(false);
   const [loadingTitle, setLoadingTitle] = useState("");
   const [loadingMessage, setLoadingMessage] = useState("");
+  const [showDeletePopup, setShowDeletePopup] = useState(false);
+
+  const [deleteId, setDeleteId] = useState(null);
+
+  const [deleteTitle, setDeleteTitle] = useState("");
+  const [deleteMessage, setDeleteMessage] = useState("");
+  const [deleteElementName, setDeleteElementName] = useState("");
+  const [deleteType, setDeleteType] = useState("");
 
   const handleFileClick = () => {
     if (fileInputRef.current) {
@@ -95,21 +103,48 @@ export default function Referentiel() {
     setSelectedFiliere(null);
   };
   const deleteAnneeAcadimique = async (id) => {
-    console.log(id)
-    
-
+  
     try {
-      console.log("affiche")
 
       await axios.delete(`http://localhost:8080/api/AnneeAcadimique/${id}` );
+
+      getAnneAcadimique();
+
+    } catch (error) {
+      alert("Erreur lors de la suppression.");
+    }finally{
+      setShowDeletePopup(false)
+    }
+  };
+  const deleteFiliere = async (id) => {
+
+
+    try {
+
+      await axios.delete(`http://localhost:8080/api/filieres/${id}`);
 
       closeDeleteModal();
 
       getFilieres();
 
     } catch (error) {
-      console.error(error);
       alert("Erreur lors de la suppression.");
+    } finally {
+      setShowDeletePopup(false)
+    }
+  };
+  const deleteProfesseur = async (id) => {
+    try {
+      await axios.delete(`http://localhost:8080/api/professeurs/${id}`);
+
+      closeDeleteModal();
+
+      getProfessur();
+
+    } catch (error) {
+      alert("Erreur lors de la suppression.");
+    } finally {
+      setShowDeletePopup(false)
     }
   };
 
@@ -176,7 +211,43 @@ export default function Referentiel() {
 
     }
   };
+  const openDeletePopup = (type, id, name) => {
 
+    setDeleteType(type);
+    setDeleteId(id);
+
+    if (type === "annee") {
+
+      setDeleteTitle("Supprimer cette année académique ?");
+      setDeleteMessage(
+        "Toutes les données associées à cette année académique seront définitivement supprimées."
+      );
+      setDeleteElementName(name);
+
+    }
+
+    if (type === "filiere") {
+
+      setDeleteTitle("Supprimer cette filière ?");
+      setDeleteMessage(
+        "Toutes les promotions et matières associées à cette filière seront supprimées."
+      );
+      setDeleteElementName(name);
+
+    }
+
+    if (type === "professeur") {
+
+      setDeleteTitle("Supprimer ce professeur ?");
+      setDeleteMessage(
+        "Les affectations de ce professeur seront supprimées."
+      );
+      setDeleteElementName(name);
+
+    }
+
+    setShowDeletePopup(true);
+  };
   const confirmImport = () => {
     if (!importPreview) return;
     const newFilieres = importPreview.map((item, index) => ({
@@ -283,7 +354,7 @@ export default function Referentiel() {
                     <td>
                       <div className="action-buttons">
                         <button className="btn-outline btn-sm">Modifier</button>
-                        <button className="btn-danger btn-sm">Supprimer</button>
+                        <button className="btn-danger btn-sm" onClick={() => { openDeletePopup ("filiere",f.id,f.nom)}}>Supprimer</button>
                       </div>
                     </td>
                   </tr>
@@ -317,7 +388,7 @@ export default function Referentiel() {
                     <td>
                       <div className="workload-bar-container">
                         <div
-                          className={`workload-bar ${f.heuresAssignees > 100 ? 'workload-red' : f.heuresAssignees > 50 ? 'workload-amber' : 'workload-green'}`}
+                          className={`workload-bar ${f.heuresAssignees > 200 ? 'workload-red' : f.heuresAssignees > 100 ? 'workload-amber' : 'workload-green'}`}
                           style={{ width: `${Math.min(100, (f.heuresAssignees / f.chargeMax) * 100)}%` }}
                         ></div>
                       </div>
@@ -325,7 +396,7 @@ export default function Referentiel() {
                     <td>
                       <div className="action-buttons">
                         <button className="btn-outline btn-sm">Modifier</button>
-                        <button className="btn-danger btn-sm" >Supprimer</button>
+                        <button className="btn-danger btn-sm" onClick={() => { openDeletePopup("professeur", f.professeurId, f.nomProfesseur) }} >Supprimer</button>
                       </div>
                     </td>
                   </tr>
@@ -383,13 +454,84 @@ export default function Referentiel() {
                     <td>
                       <div className="action-buttons">
                         <button className="btn-outline btn-sm">Modifier</button>
-                        <button className="btn-danger btn-sm" onClick={() => deleteAnneeAcadimique(a.id)}>Supprimer</button>
+                        <button className="btn-danger btn-sm" onClick={() => { openDeletePopup("annee", a.id, a.libelle) }}>Supprimer</button>
                       </div>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+        {showDeletePopup && (
+          <div className="delete-overlay">
+
+            <div className="delete-dialog">
+
+              <div className="delete-header">
+                <h2>Confirmation de suppression</h2>
+              </div>
+
+              <div className="delete-body">
+
+                <p className="delete-message">
+                  Vous êtes sur le point de supprimer l'élément suivant :
+                </p>
+
+                <div className="delete-info">
+
+                  <div className="info-row">
+                    <strong><span>Type : </span> {deleteType}</strong>
+                  </div>
+
+                  <div className="info-row">
+
+                    <strong><span>Nom : </span>{deleteElementName}</strong>
+                  </div>
+
+                </div>
+
+                <div className="delete-warning">
+
+                  ⚠ Cette action est définitive.
+                  Les données supprimées ne pourront pas être restaurées.
+
+                </div>
+
+              </div>
+
+              <div className="delete-footer">
+
+                <button
+                  className="cancel-btn"
+                  onClick={() => { setShowDeletePopup(false) }}
+                >
+                  Annuler
+                </button>
+
+                <button
+                  className="delete-btn"
+                  onClick={() => {
+                    if (deleteType === "annee") {
+                      deleteAnneeAcadimique(deleteId)
+
+                    }
+                    if (deleteType === "filiere") {
+                      deleteFiliere(deleteId)
+                    }
+                    if(deleteType==="professeur"){
+                      deleteProfesseur(deleteId)
+                    }
+
+                  }}
+                >
+                  Supprimer
+                </button>
+
+              </div>
+
+            </div>
+
           </div>
         )}
       </div>
