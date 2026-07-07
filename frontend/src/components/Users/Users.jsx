@@ -1,57 +1,33 @@
 import { useMemo, useState, useEffect } from 'react';
-import { Plus, Edit3, Trash2, ShieldCheck, ShieldOff, CheckCircle2, XCircle } from 'lucide-react';
+import { Plus, Edit3, Trash2, ShieldCheck, ShieldOff } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import './Users.css';
 import * as usersService from '../../services/usersService';
 import { Skeleton } from '../ui/Skeleton';
 import showToast from '../../utils/toast';
 
-const rolePermissions = {
-  ADMIN_PEDAGOGIQUE: [
-    'Accès total',
-    'Gérer les filières',
-    'Gérer les utilisateurs',
-    'Voir le dashboard'
-  ],
-  SUPER_ADMIN: [
-    'Accès total',
-    'Gérer les filières',
-    'Gérer les utilisateurs',
-    'Voir le dashboard'
-  ]
-};
-
-const permissionOptions = [
-  'Voir le dashboard',
-  'Voir le référentiel',
-  'Gérer les filières',
-  'Suivi pédagogique',
-  'Gérer les utilisateurs',
-  'Gérer le suivi des étudiants'
-];
-
 const emptyUser = {
   nom: '',
-  prenom: '',
   email: '',
   motDePasse: '',
-  role: 'ADMIN_PEDAGOGIQUE',
+  role: 'ASSISTANT',
   status: 'Active',
-  permissions: ['Accès total']
+  permissions: ['VOIR_REFERENTIEL'],
 };
 
 const roleLabels = {
-  ADMIN_PEDAGOGIQUE: 'Admin pédagogique',
-  SUPER_ADMIN: 'Super admin',
+  ADMIN: 'Administrateur',
+  ASSISTANT: 'Assistant',
 };
 
 const getDisplayRole = (role) => roleLabels[role] || role;
 
 const normalizeUser = (user) => ({
   ...user,
-  role: user.role || 'ADMIN_PEDAGOGIQUE',
+  nom: user.nomComplet || user.nom || '',
+  role: user.role || 'ASSISTANT',
   status: user.actif === true ? 'Active' : 'Inactive',
-  permissions: user.permissions || [],
+  permissions: Array.isArray(user.permissions) ? user.permissions : [],
 });
 
 export default function Users() {
@@ -65,6 +41,8 @@ export default function Users() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [roles, setRoles] = useState([]);
+  const [deleteCandidate, setDeleteCandidate] = useState(null);
+  const [isDeleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
 
   const filteredUsers = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -77,7 +55,8 @@ export default function Users() {
     setIsEditMode(false);
     setFormState((prev) => ({
       ...emptyUser,
-      role: roles.length > 0 ? roles[0] : emptyUser.role,
+      role: roles.includes('ASSISTANT') ? 'ASSISTANT' : (roles[0] ?? emptyUser.role),
+      permissions: ['VOIR_REFERENTIEL'],
     }));
     setIsModalOpen(true);
   };
@@ -86,7 +65,6 @@ export default function Users() {
     setIsEditMode(true);
     setFormState({
       ...normalizeUser(user),
-      prenom: user.prenom || '',
       motDePasse: user.motDePasse || '',
     });
     setFormError('');
@@ -110,17 +88,12 @@ export default function Users() {
       return;
     }
 
-    if (formState.role === 'ADMIN_PEDAGOGIQUE' && formState.permissions.length === 0) {
-      setFormError('Un administrateur pédagogique doit recevoir au moins une permission pour accéder à la plateforme.');
-      return;
-    }
-
     const payload = {
-      nom: formState.nom,
-      prenom: formState.prenom || '',
+      nomComplet: formState.nom,
       email: formState.email,
       actif: formState.status === 'Active',
-      role: formState.role || (roles[0] ?? 'ADMIN_PEDAGOGIQUE'),
+      role: formState.role || (roles[0] ?? 'ASSISTANT'),
+      permissions: Array.isArray(formState.permissions) ? formState.permissions : [],
     };
 
     if (!isEditMode || formState.motDePasse.trim()) {
@@ -148,13 +121,27 @@ export default function Users() {
     }
   };
 
-  const handleDelete = (userId) => {
-    usersService.deleteUser(userId)
-      .then(() => {
-        setUsers((prev) => prev.filter((user) => user.id !== userId));
-        showToast('Utilisateur supprimé', 2000);
-      })
-      .catch((err) => showToast(err?.data?.message || err.message || 'Erreur suppression'));
+  const handleDeleteClick = (user) => {
+    setDeleteCandidate(user);
+    setDeleteConfirmOpen(true);
+  };
+
+  const closeDeleteModal = () => {
+    setDeleteConfirmOpen(false);
+    setDeleteCandidate(null);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteCandidate) return;
+    try {
+      await usersService.deleteUser(deleteCandidate.id);
+      setUsers((prev) => prev.filter((user) => user.id !== deleteCandidate.id));
+      showToast('Utilisateur supprimé', 2000);
+    } catch (err) {
+      showToast(err?.data?.message || err.message || 'Erreur suppression');
+    } finally {
+      closeDeleteModal();
+    }
   };
 
   const toggleStatus = (userId) => {
@@ -175,24 +162,12 @@ export default function Users() {
         return {
           ...prev,
           role: value,
-          permissions: value === 'Assistant Pédagogique' ? [] : rolePermissions[value]
+          permissions: value === 'ASSISTANT' ? ['VOIR_REFERENTIEL'] : [],
         };
-      }
-
-      if (field === 'permissions') {
-        return { ...prev, permissions: value };
       }
 
       return { ...prev, [field]: value };
     });
-  };
-
-  const togglePermission = (permission) => {
-    const hasPermission = formState.permissions.includes(permission);
-    const nextPermissions = hasPermission
-      ? formState.permissions.filter((item) => item !== permission)
-      : [...formState.permissions, permission];
-    handleChange('permissions', nextPermissions);
   };
 
   useEffect(() => {
@@ -253,7 +228,6 @@ export default function Users() {
               <th>Nom</th>
               <th>E-mail</th>
               <th>Rôle</th>
-              <th>Permissions</th>
               <th>Statut</th>
               <th>Actions</th>
             </tr>
@@ -261,7 +235,7 @@ export default function Users() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan="6">
+                <td colSpan="5">
                   <Skeleton className="w-full" style={{height: 120}} />
                 </td>
               </tr>
@@ -270,13 +244,10 @@ export default function Users() {
               <tr key={user.id}>
                 <td>{user.nom}</td>
                 <td>{user.email}</td>
-                <td>{user.role}</td>
-                <td className="permissions-cell">
-                  {user.permissions && user.permissions.length > 0 ? (
-                    user.permissions.slice(0, 3).join(', ')
-                  ) : (
-                    <span className="badge badge-warning">Aucune permission</span>
-                  )}
+                <td>
+                  <span className={`role-pill ${user.role === 'ADMIN' ? 'role-admin' : 'role-assistant'}`}>
+                    {getDisplayRole(user.role)}
+                  </span>
                 </td>
                 <td>
                   {(() => {
@@ -296,7 +267,7 @@ export default function Users() {
                     <button className="btn-success btn-sm" onClick={() => toggleStatus(user.id)}>
                       {((user.actif === true) || (user.status === 'Active')) ? <ShieldOff size={14} /> : <ShieldCheck size={14} />} {((user.actif === true) || (user.status === 'Active')) ? 'Désactiver' : 'Réactiver'}
                     </button>
-                    <button className="btn-danger btn-sm" onClick={() => handleDelete(user.id)}>
+                    <button className="btn-danger btn-sm" onClick={() => handleDeleteClick(user)}>
                       <Trash2 size={14} /> Supprimer
                     </button>
                   </div>
@@ -306,7 +277,7 @@ export default function Users() {
             )}
             { !loading && filteredUsers.length === 0 && (
               <tr>
-                <td colSpan="6" className="empty-row">
+                <td colSpan="5" className="empty-row">
                   Aucun utilisateur trouvé pour cette recherche.
                 </td>
               </tr>
@@ -328,15 +299,6 @@ export default function Users() {
               value={formState.nom}
               onChange={(e) => handleChange('nom', e.target.value)}
               placeholder="Nom et prénom"
-            />
-          </label>
-          <label>
-            Prénom
-            <input
-              type="text"
-              value={formState.prenom}
-              onChange={(e) => handleChange('prenom', e.target.value)}
-              placeholder="Prénom"
             />
           </label>
           <label>
@@ -371,12 +333,30 @@ export default function Users() {
                 ))
               ) : (
                 <>
-                  <option value="ADMIN_PEDAGOGIQUE">Admin pédagogique</option>
-                  <option value="SUPER_ADMIN">Super admin</option>
+                  <option value="ADMIN">Administrateur</option>
+                  <option value="ASSISTANT">Assistant</option>
                 </>
               )}
             </select>
           </label>
+          {formState.role === 'ASSISTANT' && (
+            <div className="permission-section">
+              <div className="permission-section-header">
+                <h4>Permissions</h4>
+              </div>
+              <label className="permission-chip active">
+                <input
+                  type="checkbox"
+                  checked={formState.permissions?.includes('VOIR_REFERENTIEL')}
+                  onChange={(e) => {
+                    const permissions = e.target.checked ? ['VOIR_REFERENTIEL'] : [];
+                    setFormState((prev) => ({ ...prev, permissions }));
+                  }}
+                />
+                VOIR_REFERENTIEL
+              </label>
+            </div>
+          )}
           <label>
             Statut
             <select
@@ -388,39 +368,26 @@ export default function Users() {
             </select>
           </label>
 
-          <div className="permission-section">
-            <div className="permission-section-header">
-              <h4>Permissions</h4>
-              <span className="permission-hint">
-                {formState.role === 'Assistant Pédagogique'
-                  ? 'Obligatoire pour donner accès à la plateforme.'
-                  : 'Permissions appliquées automatiquement selon le rôle.'}
-              </span>
-            </div>
-            <div className="permissions-grid">
-              {permissionOptions.map((permission) => {
-                const isActive = formState.permissions.includes(permission);
-                return (
-                  <button
-                    key={permission}
-                    type="button"
-                    className={`permission-chip ${isActive ? 'active' : ''}`}
-                    onClick={() => togglePermission(permission)}
-                  >
-                    {isActive ? <CheckCircle2 size={14} /> : <XCircle size={14} />} {permission}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {formError && <div className="form-error">{formError}</div>}
           {formError && <div className="form-error">{formError}</div>}
           <div className="form-actions">
             <button className="btn-outline" onClick={closeModal}>Annuler</button>
             <button className="btn-primary" onClick={handleSubmit}>
               {isEditMode ? 'Enregistrer' : 'Créer'}
             </button>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
+        isOpen={isDeleteConfirmOpen}
+        onClose={closeDeleteModal}
+        title="Confirmer la suppression"
+      >
+        <div className="user-form">
+          <p>Voulez-vous vraiment supprimer cet utilisateur ? Cette action est irréversible.</p>
+          <div className="form-actions">
+            <button className="btn-outline" onClick={closeDeleteModal}>Annuler</button>
+            <button className="btn-danger" onClick={confirmDelete}>Supprimer</button>
           </div>
         </div>
       </Modal>

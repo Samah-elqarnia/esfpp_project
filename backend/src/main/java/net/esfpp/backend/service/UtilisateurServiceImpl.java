@@ -39,6 +39,8 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         }
         if (user.getRole() == Role.ADMIN) {
             user.setPermissions(EnumSet.allOf(Permission.class));
+        } else if (user.getRole() == Role.ASSISTANT && user.getPermissions() == null) {
+            user.setPermissions(EnumSet.complementOf(EnumSet.of(Permission.GERER_UTILISATEURS)));
         } else if (user.getPermissions() == null) {
             user.setPermissions(EnumSet.noneOf(Permission.class));
         }
@@ -60,6 +62,8 @@ public class UtilisateurServiceImpl implements UtilisateurService {
         existing.setRole(user.getRole());
         if (user.getRole() == Role.ADMIN) {
             existing.setPermissions(EnumSet.allOf(Permission.class));
+        } else if (user.getRole() == Role.ASSISTANT && user.getPermissions() == null) {
+            existing.setPermissions(EnumSet.complementOf(EnumSet.of(Permission.GERER_UTILISATEURS)));
         } else {
             existing.setPermissions(Optional.ofNullable(user.getPermissions()).orElse(EnumSet.noneOf(Permission.class)));
         }
@@ -97,6 +101,8 @@ public class UtilisateurServiceImpl implements UtilisateurService {
                     existing.setRole(newRole);
                     if (newRole == Role.ADMIN) {
                         existing.setPermissions(EnumSet.allOf(Permission.class));
+                    } else if (newRole == Role.ASSISTANT && !updates.containsKey("permissions")) {
+                        existing.setPermissions(EnumSet.complementOf(EnumSet.of(Permission.GERER_UTILISATEURS)));
                     }
                 } catch (IllegalArgumentException ignored) {
                 }

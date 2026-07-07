@@ -42,6 +42,12 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorBody);
         }
 
+        if (Boolean.FALSE.equals(utilisateur.getActif())) {
+            Map<String, String> errorBody = new HashMap<>();
+            errorBody.put("error", "Compte désactivé. Contactez votre administrateur.");
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorBody);
+        }
+
         Map<String, Object> claims = new HashMap<>();
         claims.put("userId", utilisateur.getId());
         claims.put("email", utilisateur.getEmail());

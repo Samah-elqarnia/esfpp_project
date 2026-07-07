@@ -13,12 +13,25 @@
 
 .users-header h3 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
+  color: #0A1628;
+  font-weight: 700;
 }
 
 .users-header p {
   margin: 0.5rem 0 0;
-  color: var(--text-secondary);
+  color: #5A7A99;
+}
+
+.users-container .users-actions .btn-primary {
+  background-color: #C9A84C;
+  color: #0A1628;
+  font-weight: 600;
+  border: none;
+}
+
+.users-container .users-actions .btn-primary:hover {
+  background-color: #b59944;
 }
 
 .users-actions {
@@ -43,10 +56,28 @@
 
 .users-table-wrapper {
   overflow-x: auto;
-  background-color: var(--surface);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #E2EAF4;
+  box-shadow: 0 2px 12px rgba(10, 22, 40, 0.06);
+}
+
+.users-container .modal-content {
+  background-color: #FFFFFF;
+  border: 1px solid #E2EAF4;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(10, 22, 40, 0.08);
+}
+
+.users-container .modal-header {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #E2EAF4;
+}
+
+.users-container .modal-title {
+  margin: 0;
+  color: #0A1628;
+  font-weight: 700;
 }
 
 .users-table {
@@ -57,19 +88,26 @@
 .users-table th,
 .users-table td {
   padding: 1rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #EDF2F8;
   text-align: left;
-  color: var(--text-primary);
+  color: #0A1628;
 }
 
 .users-table th {
-  background-color: var(--surface-alt);
-  color: var(--text-secondary);
-  font-weight: 600;
+  background-color: #F4F7FB;
+  color: #5A7A99;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.users-table tbody tr {
+  background-color: #FFFFFF;
 }
 
 .users-table tbody tr:hover {
-  background-color: var(--surface-alt);
+  background-color: #F8FAFC;
 }
 
 .permissions-cell {
@@ -103,24 +141,36 @@
   display: grid;
   gap: 0.5rem;
   font-size: 0.95rem;
-  color: var(--text-secondary);
+  color: #5A7A99;
 }
 
 .user-form input,
 .user-form select {
   width: 100%;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  background-color: var(--surface-alt);
+  padding: 0.9rem 1rem;
+  border: 1px solid #D8E3EE;
+  border-radius: 10px;
+  color: #0A1628;
+  background-color: #F8FAFC;
+}
+
+.user-form input:focus,
+.user-form select:focus {
+  outline: none;
+  border-color: #C9A84C;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+}
+
+.user-form input::placeholder,
+.user-form select::placeholder {
+  color: #A8B8CC;
 }
 
 .permission-section {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border: 1px solid #E2EAF4;
+  border-radius: 8px;
   padding: 1rem;
-  background-color: var(--surface);
+  background-color: #F4F7FB;
 }
 
 .permission-section-header {
@@ -152,22 +202,59 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.8rem 1rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background-color: var(--surface-alt);
-  color: var(--text-primary);
+  border-radius: 10px;
+  border: 1px solid #D8E3EE;
+  background-color: #FFFFFF;
+  color: #0A1628;
   transition: all 0.2s ease;
   cursor: pointer;
 }
 
 .permission-chip.active {
-  border-color: var(--color-accent);
-  background-color: var(--primary-pale);
-  color: var(--color-accent);
+  border-color: #C9A84C;
+  background-color: rgba(201, 168, 76, 0.12);
+  color: #0A1628;
 }
 
 .permission-chip:hover {
-  border-color: var(--color-accent);
+  border-color: #C9A84C;
+}
+
+.users-container input[type="checkbox"] {
+  accent-color: #C9A84C;
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.role-admin {
+  background-color: #FFF8E6;
+  color: #C9A84C;
+  border: 1px solid #F0D88A;
+}
+
+.role-assistant {
+  background-color: #EEF4FF;
+  color: #3B6FD4;
+  border: 1px solid #C5D8F8;
+}
+
+.users-container .badge-success {
+  background-color: #E8F8F0;
+  color: #1A8A4A;
+  border: 1px solid rgba(26, 138, 74, 0.2);
+}
+
+.users-container .badge-danger {
+  background-color: #FFF0F0;
+  color: #D94040;
+  border: 1px solid rgba(217, 64, 64, 0.2);
 }
 
 .form-error {

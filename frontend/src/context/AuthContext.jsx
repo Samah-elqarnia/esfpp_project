@@ -55,7 +55,11 @@ export function AuthProvider({ children }) {
       setAuth({ token: response.token, user: response.user });
       return { success: true };
     } catch (error) {
-      return { success: false, message: error?.data?.message || error.message || 'Identifiants invalides.' };
+      const isInactive = error?.status === 403;
+      const message = isInactive
+        ? (error?.data?.error || 'Votre compte est désactivé. Contactez votre administrateur.')
+        : (error?.data?.message || error.message || 'Identifiants invalides.');
+      return { success: false, message };
     }
   };
 
