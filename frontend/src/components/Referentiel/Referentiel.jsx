@@ -28,6 +28,10 @@ export default function Referentiel() {
   const [deleteElementName, setDeleteElementName] = useState("");
   const [deleteType, setDeleteType] = useState("");
 
+  const [showAddProfPopup, setShowAddProfPopup] = useState(false);
+
+  const [nomProf, setNomProf] = useState("");
+
   const handleFileClick = () => {
     if (fileInputRef.current) {
       fileInputRef.current.click();
@@ -61,22 +65,20 @@ export default function Referentiel() {
   };
   const creerNouvelleAnnee = async () => {
 
-    setLoadingTitle("Création d'une nouvelle année");
-    setLoadingMessage("Duplication des données de l'année précédente. Cette opération peut prendre quelques instants.");
-    setIsUploading(true);
-
     try {
-
+      setLoadingTitle("Création d'une nouvelle année");
+      setLoadingMessage("Duplication des données de l'année précédente. Cette opération peut prendre quelques instants.");
+      setIsUploading(true);
 
       const response = await axios.post("http://localhost:8080/api/AnneeAcadimique");
 
       // Recharger la liste
-      await getAnneesAcademiques();
+      await getAnneAcadimique();
       await getFilieres();
 
     } catch (error) {
 
-      alert("Erreur lors de la création.");
+      alert("Erreur lors de la création."+error);
 
     } finally {
 
@@ -147,7 +149,38 @@ export default function Referentiel() {
       setShowDeletePopup(false)
     }
   };
+  const ajouterProfesseur = async () => {
 
+    if (nomProf.trim() === "") {
+
+      alert("Veuillez saisir le nom complet.");
+
+      return;
+    }
+
+    try {
+
+      await axios.post("http://localhost:8080/api/professeurs", {
+
+        nom: nomProf,
+
+      });
+
+      await getProfessur();
+
+      setNomProf("");
+
+  
+
+    } catch (error) {
+
+      alert("Erreur lors de l'ajout." );
+
+    }finally{
+      setShowAddProfPopup(false);
+    }
+
+  };
 
   const parseExcelRow = (row) => {
     const normalize = (value) => String(value ?? '').trim();
@@ -315,7 +348,6 @@ export default function Referentiel() {
             )}
             <div className="tab-actions">
               <button className="btn-primary" onClick={handleFileClick}>Importer via Excel</button>
-              <button className="btn-outline">Ajouter filière</button>
             </div>
             
 
@@ -367,7 +399,7 @@ export default function Referentiel() {
         {activeTab === 'formateurs' && (
           <div className="tab-pane">
             <div className="tab-actions">
-              <button className="btn-primary">Ajouter formateur</button>
+              <button className="btn-primary" onClick={() => { setShowAddProfPopup(true); }}>Ajouter formateur</button>
             </div>
             <table className="data-table">
               <thead>
@@ -403,6 +435,58 @@ export default function Referentiel() {
                 ))}
               </tbody>
             </table>
+            {showAddProfPopup && (
+              <div className="popup-overlay">
+
+                <div className="popup-dialog">
+
+                  <div className="popup-header">
+                    <h2>Ajouter un professeur</h2>
+                    <p>Renseignez les informations du nouveau professeur.</p>
+                  </div>
+
+                  <div className="popup-body">
+
+                    <div className="form-group">
+
+                      <label>Nom complet</label>
+
+                      <input
+                        type="text"
+                        placeholder="Ex : Mohamed El Amrani"
+                        value={nomProf}
+                        onChange={(e) => setNomProf(e.target.value)}
+                      />
+
+                    </div>
+
+                  </div>
+
+                  <div className="popup-footer">
+
+                    <button
+                      className="btn-cancel"
+                      onClick={() => {
+                        setShowAddProfPopup(false);
+                        setNomProf("");
+                      }}
+                    >
+                      Annuler
+                    </button>
+
+                    <button
+                      className="btn-save"
+                      onClick={ajouterProfesseur}
+                    >
+                      Ajouter
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </div>
+            )}
           </div>
         )}
 

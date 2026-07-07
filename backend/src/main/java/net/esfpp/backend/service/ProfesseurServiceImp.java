@@ -28,7 +28,7 @@ public class ProfesseurServiceImp implements ProfesseurService {
     @Override
     public Professeur createProfesseur(Professeur professeur) {
 
-        if(professeurRepository.existsByEmail(professeur.getEmail())) {
+        if(professeur.getEmail()!=null && professeurRepository.existsByEmail(professeur.getEmail())) {
             throw new RuntimeException("Email déjà utilisé");
         }
 
