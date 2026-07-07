@@ -1,15 +1,29 @@
 package net.esfpp.backend;
 
-import net.esfpp.backend.entity.*;
+import net.esfpp.backend.entity.AnneeAcademique;
+import net.esfpp.backend.entity.Affectation;
+import net.esfpp.backend.entity.Classe;
+import net.esfpp.backend.entity.Filiere;
+import net.esfpp.backend.entity.Matiere;
+import net.esfpp.backend.entity.Permission;
+import net.esfpp.backend.entity.Planification;
+import net.esfpp.backend.entity.Professeur;
+import net.esfpp.backend.entity.Role;
+import net.esfpp.backend.entity.Semestre;
+import net.esfpp.backend.entity.TypeSemaine;
+import net.esfpp.backend.entity.TypeSemistre;
+import net.esfpp.backend.entity.Utilisateur;
 import net.esfpp.backend.repository.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.List;
 
 
@@ -30,7 +44,8 @@ public class BackendApplication {
             MatiereRepository matiereRepository,
             ProfesseurRepository professeurRepository,
             AffectationRepository affectationRepository,
-            PlanificationRepository planificationRepository
+            PlanificationRepository planificationRepository,
+            BCryptPasswordEncoder passwordEncoder
     ) {
         return args -> {
 
@@ -43,11 +58,12 @@ public class BackendApplication {
             // UTILISATEUR
             // ==========================
             Utilisateur admin = Utilisateur.builder()
-                    .nom("Admin")
-                    .prenom("System")
+                    .nomComplet("Admin System")
                     .email("admin@test.com")
-                    .motDePasse("123456")
+                    .motDePasse(passwordEncoder.encode("123456"))
                     .actif(true)
+                    .role(Role.ADMIN)
+                    .permissions(EnumSet.allOf(Permission.class))
                     .build();
             utilisateurRepository.save(admin);
 

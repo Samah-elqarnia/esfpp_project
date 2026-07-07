@@ -1,7 +1,7 @@
 import api from './api';
 
-// backend exposes endpoints under /api/utilisateurs
-const base = '/utilisateurs';
+// backend exposes endpoints under /api/users
+const base = '/users';
 
 export async function getUsers() {
   return api.request(`${base}`);
@@ -29,6 +29,10 @@ export async function deleteUser(id) {
 
 export async function getRoles() {
   return api.request('/roles');
+}
+
+export async function getPermissions() {
+  return api.request('/permissions');
 }
 
 export async function assignRole(userId, rolePayload) {

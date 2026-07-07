@@ -1,19 +1,25 @@
 package net.esfpp.backend.service;
 
 import lombok.RequiredArgsConstructor;
+import net.esfpp.backend.entity.Permission;
 import net.esfpp.backend.entity.Role;
 import net.esfpp.backend.entity.Utilisateur;
 import net.esfpp.backend.repository.UtilisateurRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 public class UtilisateurServiceImpl implements UtilisateurService {
 
     private final UtilisateurRepository utilisateurRepository;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @Override
     public List<Utilisateur> getAllUtilisateurs() {
@@ -28,18 +34,35 @@ public class UtilisateurServiceImpl implements UtilisateurService {
 
     @Override
     public Utilisateur createUtilisateur(Utilisateur user) {
+        if (user.getRole() == null) {
+            user.setRole(Role.ASSISTANT);
+        }
+        if (user.getRole() == Role.ADMIN) {
+            user.setPermissions(EnumSet.allOf(Permission.class));
+        } else if (user.getPermissions() == null) {
+            user.setPermissions(EnumSet.noneOf(Permission.class));
+        }
+        if (user.getMotDePasse() != null && !user.getMotDePasse().isBlank()) {
+            user.setMotDePasse(passwordEncoder.encode(user.getMotDePasse()));
+        }
         return utilisateurRepository.save(user);
     }
 
     @Override
     public Utilisateur updateUtilisateur(Long id, Utilisateur user) {
         Utilisateur existing = getUtilisateurById(id);
-        existing.setNom(user.getNom());
-        existing.setPrenom(user.getPrenom());
+        existing.setNomComplet(user.getNomComplet());
         existing.setEmail(user.getEmail());
-        existing.setMotDePasse(user.getMotDePasse());
+        if (user.getMotDePasse() != null && !user.getMotDePasse().isBlank()) {
+            existing.setMotDePasse(passwordEncoder.encode(user.getMotDePasse()));
+        }
         existing.setActif(user.getActif());
         existing.setRole(user.getRole());
+        if (user.getRole() == Role.ADMIN) {
+            existing.setPermissions(EnumSet.allOf(Permission.class));
+        } else {
+            existing.setPermissions(Optional.ofNullable(user.getPermissions()).orElse(EnumSet.noneOf(Permission.class)));
+        }
         return utilisateurRepository.save(existing);
     }
 
@@ -54,25 +77,44 @@ public class UtilisateurServiceImpl implements UtilisateurService {
                 existing.setActif(Boolean.parseBoolean((String) actifValue));
             }
         }
-        if (updates.containsKey("nom")) {
-            existing.setNom((String) updates.get("nom"));
-        }
-        if (updates.containsKey("prenom")) {
-            existing.setPrenom((String) updates.get("prenom"));
+        if (updates.containsKey("nomComplet")) {
+            existing.setNomComplet((String) updates.get("nomComplet"));
         }
         if (updates.containsKey("email")) {
             existing.setEmail((String) updates.get("email"));
         }
         if (updates.containsKey("motDePasse")) {
-            existing.setMotDePasse((String) updates.get("motDePasse"));
+            String password = (String) updates.get("motDePasse");
+            if (password != null && !password.isBlank()) {
+                existing.setMotDePasse(passwordEncoder.encode(password));
+            }
         }
         if (updates.containsKey("role")) {
             Object roleValue = updates.get("role");
             if (roleValue instanceof String) {
                 try {
-                    existing.setRole(Role.valueOf((String) roleValue));
+                    Role newRole = Role.valueOf((String) roleValue);
+                    existing.setRole(newRole);
+                    if (newRole == Role.ADMIN) {
+                        existing.setPermissions(EnumSet.allOf(Permission.class));
+                    }
                 } catch (IllegalArgumentException ignored) {
                 }
+            }
+        }
+        if (updates.containsKey("permissions")) {
+            Object rawPermissions = updates.get("permissions");
+            if (rawPermissions instanceof Iterable<?>) {
+                Set<Permission> permissionSet = EnumSet.noneOf(Permission.class);
+                for (Object raw : (Iterable<?>) rawPermissions) {
+                    if (raw instanceof String) {
+                        try {
+                            permissionSet.add(Permission.valueOf((String) raw));
+                        } catch (IllegalArgumentException ignored) {
+                        }
+                    }
+                }
+                existing.setPermissions(permissionSet);
             }
         }
         return utilisateurRepository.save(existing);

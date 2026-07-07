@@ -1,0 +1,12 @@
+package net.esfpp.backend.entity;
+
+public enum Permission {
+    VOIR_DASHBOARD,
+    VOIR_REFERENTIEL,
+    GERER_FILIERES,
+    SUIVI_PEDAGOGIQUE,
+    GERER_UTILISATEURS,
+    GERER_CONTROLES_EXAMENS,
+    GERER_ALERTES,
+    EXPORTER_RAPPORTS
+}

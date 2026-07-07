@@ -1,82 +1,44 @@
-// Lightweight fetch wrapper with base URL and auth header
-const BASE = import.meta.env.VITE_API_BASE_URL || ''; // set via .env.local
+import axios from 'axios';
 
-function getToken() {
-  try {
-    // prefer explicit token key, fall back to stored user token
-    const t = localStorage.getItem('esfppAuthToken');
-    if (t) return t;
-    const stored = localStorage.getItem('esfppAuthUser');
-    if (!stored) return null;
-    const u = JSON.parse(stored);
-    return u?.token || null;
-  } catch (e) {
-    return null;
-  }
-}
+const BASE = import.meta.env.VITE_API_BASE_URL || '';
 
-async function request(path, { method = 'GET', body, headers = {}, params } = {}) {
-  const normalizedBase = BASE ? BASE.replace(/\/$/, '') : '';
-  const urlStr = normalizedBase ? `${normalizedBase}${path}` : path;
-  let url;
-  try {
-    if (/^https?:\/\//i.test(urlStr)) url = new URL(urlStr);
-    else url = new URL(urlStr, window.location.origin);
-    if (params) {
-      Object.keys(params).forEach((k) => url.searchParams.append(k, params[k]));
-    }
-  } catch (e) {
-    throw new Error('Invalid request URL');
-  }
-
-  const token = getToken();
-  const defaultHeaders = {
+const client = axios.create({
+  baseURL: BASE,
+  headers: {
     'Content-Type': 'application/json',
-  };
-  if (token) defaultHeaders['Authorization'] = `Bearer ${token}`;
+  },
+});
 
-  const DEBUG = import.meta.env.VITE_API_DEBUG === 'true';
-  if (DEBUG) {
-    try {
-      console.groupCollapsed(`[API] ${method} ${url.toString()}`);
-      console.log('Request headers:', { ...defaultHeaders, ...headers });
-      if (body) console.log('Request body:', body);
-      console.groupEnd();
-    } catch (e) {}
+client.interceptors.request.use((config) => {
+  const token = localStorage.getItem('authToken');
+  if (token) {
+    config.headers = config.headers || {};
+    config.headers.Authorization = `Bearer ${token}`;
   }
+  return config;
+});
 
-  const res = await fetch(url.toString(), {
-    method,
-    headers: { ...defaultHeaders, ...headers },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-
-  const text = await res.text();
-  let data = null;
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch (err) {
-    // non-json response
-    data = text;
-  }
-
-  if (!res.ok) {
-    if (import.meta.env.VITE_API_DEBUG === 'true') {
-      try {
-        console.error('[API] Response error', { status: res.status, body: data });
-      } catch (e) {}
+client.interceptors.response.use(
+  (response) => response.data,
+  (error) => {
+    const response = error.response;
+    if (response?.status === 401) {
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('authUser');
+      window.location.assign('/login');
     }
-    const err = new Error(data?.message || `Request failed: ${res.status}`);
-    err.status = res.status;
-    err.data = data;
-    throw err;
+    const err = new Error(response?.data?.message || error.message || 'Request failed');
+    err.status = response?.status;
+    err.data = response?.data;
+    return Promise.reject(err);
   }
+);
 
-  if (import.meta.env.VITE_API_DEBUG === 'true') {
-    try { console.log('[API] Response OK', { status: res.status, data }); } catch (e) {}
-  }
-
-  return data;
-}
-
-export default { request };
+export default {
+  request(methodOrPath, options = {}) {
+    if (typeof methodOrPath === 'string' && !options.url) {
+      return client({ url: methodOrPath, method: options.method || 'GET', data: options.body, params: options.params });
+    }
+    return client(methodOrPath);
+  },
+};
