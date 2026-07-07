@@ -31,7 +31,54 @@ export async function exportToPDF(elementOrRef, filename, metadata = {}) {
 
   showToast('Génération du PDF en cours...');
 
-  const canvas = await html2canvas(el, { scale: 2 });
+  // Temporarily adjust elements with overflow/scrolling to display fully
+  const elementsToRestore = [];
+  const targetNodes = [el, ...el.querySelectorAll('*')];
+
+  targetNodes.forEach((node) => {
+    const style = window.getComputedStyle(node);
+    const hasHorizontalScroll = node.scrollWidth > node.clientWidth;
+    const hasOverflow = style.overflow === 'auto' || style.overflow === 'scroll' || style.overflowX === 'auto' || style.overflowX === 'scroll';
+
+    if (hasHorizontalScroll || hasOverflow) {
+      elementsToRestore.push({
+        node,
+        overflow: node.style.overflow,
+        overflowX: node.style.overflowX,
+        width: node.style.width,
+        maxWidth: node.style.maxWidth,
+      });
+
+      node.style.overflow = 'visible';
+      node.style.overflowX = 'visible';
+      if (hasHorizontalScroll) {
+        node.style.width = `${node.scrollWidth}px`;
+        node.style.maxWidth = 'none';
+      }
+    }
+  });
+
+  let canvas;
+  try {
+    canvas = await html2canvas(el, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      scrollX: 0,
+      scrollY: 0,
+      width: el.scrollWidth,
+      height: el.scrollHeight
+    });
+  } finally {
+    // Restore original styles immediately
+    elementsToRestore.forEach(({ node, overflow, overflowX, width, maxWidth }) => {
+      node.style.overflow = overflow;
+      node.style.overflowX = overflowX;
+      node.style.width = width;
+      node.style.maxWidth = maxWidth;
+    });
+  }
+
   const imgData = canvas.toDataURL('image/png');
 
   const pdf = new jsPDF('l', 'pt', 'a4');
@@ -53,12 +100,51 @@ export async function exportToPDF(elementOrRef, filename, metadata = {}) {
     y += 12;
   });
 
-  // Image
+  // Image scaling & multi-page logic
   const imgProps = pdf.getImageProperties(imgData);
-  const imgWidth = pageWidth - 40;
+  const imgWidth = pageWidth - 40; // 20pt margins left and right
   const imgHeight = (imgProps.height * imgWidth) / imgProps.width;
 
-  pdf.addImage(imgData, 'PNG', 20, y + 10, imgWidth, imgHeight);
+  const maxFirstPageHeight = pageHeight - y - 30; // Remaining height on page 1
+
+  if (imgHeight <= maxFirstPageHeight) {
+    pdf.addImage(imgData, 'PNG', 20, y + 10, imgWidth, imgHeight);
+  } else {
+    // Multi-page export!
+    // Page 1
+    pdf.addImage(imgData, 'PNG', 20, y + 10, imgWidth, imgHeight);
+
+    // Cover overflow in bottom margin
+    pdf.setFillColor(255, 255, 255);
+    pdf.rect(0, pageHeight - 20, pageWidth, 20, 'F');
+
+    let remainingHeight = imgHeight - maxFirstPageHeight;
+    let currentImgOffset = maxFirstPageHeight;
+    let pageNum = 2;
+
+    while (remainingHeight > 0) {
+      pdf.addPage('l', 'pt', 'a4');
+
+      const usableHeight = pageHeight - 40; // 20pt margin top and bottom
+      const drawY = 20 - currentImgOffset;
+
+      pdf.addImage(imgData, 'PNG', 20, drawY, imgWidth, imgHeight);
+
+      // Cover top and bottom overflow margin
+      pdf.setFillColor(255, 255, 255);
+      pdf.rect(0, 0, pageWidth, 20, 'F');
+      pdf.rect(0, pageHeight - 20, pageWidth, 20, 'F');
+
+      // Add page indicator
+      pdf.setFontSize(8);
+      pdf.setTextColor(120, 120, 120);
+      pdf.text(`Page ${pageNum}`, pageWidth - 50, 15);
+
+      remainingHeight -= usableHeight;
+      currentImgOffset += usableHeight;
+      pageNum++;
+    }
+  }
 
   pdf.save(filename);
 
