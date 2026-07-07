@@ -31,6 +31,12 @@ export default function Referentiel() {
   const [showAddProfPopup, setShowAddProfPopup] = useState(false);
 
   const [nomProf, setNomProf] = useState("");
+  const [showUpdateElement, setShowUpdateElement]=useState(false)
+  const [valueElementUpdate, setValueElementUpdate] = useState({
+    id:null,
+    nom:"",
+    type:""
+  });
 
   const handleFileClick = () => {
     if (fileInputRef.current) {
@@ -181,6 +187,72 @@ export default function Referentiel() {
     }
 
   };
+  const updateFiliere = async () => {
+
+    if (valueElementUpdate.nom=== "") {
+
+      return;
+    }
+
+    try {
+
+      await axios.put(`http://localhost:8080/api/filieres/${valueElementUpdate.id}`, {
+
+        nom: valueElementUpdate.nom,
+
+      });
+
+      await getFilieres();
+
+      setValueElementUpdate(prev => ({
+        ...prev,
+        nom: "",
+        id:null,
+        type:""
+      }));
+
+    } catch (error) {
+
+      alert("Erreur lors de l'ajout.");
+
+    } finally {
+      setShowUpdateElement(false);
+    }
+
+  };
+  const updateProfessure = async () => {
+
+    if (valueElementUpdate.nom === "") {
+
+      return;
+    }
+
+    try {
+      await axios.put(`http://localhost:8080/api/professeurs/${valueElementUpdate.id}`, {
+
+        nom: valueElementUpdate.nom,
+
+      });
+
+      await getProfessur();
+
+      setValueElementUpdate(prev => ({
+        ...prev,
+        nom: "",
+        id: null,
+        type: ""
+      }));
+
+    } catch (error) {
+
+      alert("Erreur lors de l'ajout."+error);
+
+    } finally {
+      setShowUpdateElement(false);
+    }
+
+  };
+
 
   const parseExcelRow = (row) => {
     const normalize = (value) => String(value ?? '').trim();
@@ -369,7 +441,6 @@ export default function Referentiel() {
               <thead>
                 <tr>
                   <th>Nom</th>
-                  <th>Niveau</th>
                   <th>Promotions/Classes</th>
                   <th>Nb matières</th>
                   <th>Actions</th>
@@ -380,19 +451,26 @@ export default function Referentiel() {
                   
                   <tr key={f.id}>
                     <td>{f.nom}</td>
-                    <td>{f.description}</td>
                     <td>{f.promotionList.join(" / ")}</td>
                     <td>{f.numbreMatier}</td>
                     <td>
                       <div className="action-buttons">
-                        <button className="btn-outline btn-sm">Modifier</button>
+                        <button className="btn-outline btn-sm" onClick={() => {
+                          setValueElementUpdate(prev => ({
+                            ...prev,
+                            id: f.id,
+                            nom:f.nom,
+                            type:"filiere"
+                          })); setShowUpdateElement(true)}}>Modifier</button>
                         <button className="btn-danger btn-sm" onClick={() => { openDeletePopup ("filiere",f.id,f.nom)}}>Supprimer</button>
                       </div>
                     </td>
                   </tr>
+                  
                 ))}
               </tbody>
             </table>
+          
           </div>
         )}
 
@@ -427,7 +505,14 @@ export default function Referentiel() {
                     </td>
                     <td>
                       <div className="action-buttons">
-                        <button className="btn-outline btn-sm">Modifier</button>
+                        <button className="btn-outline btn-sm" onClick={() => {
+                          setValueElementUpdate(prev => ({
+                            ...prev,
+                            id: f.professeurId,
+                            nom: f.nomProfesseur,
+                            type:"professeur"
+                          })); setShowUpdateElement(true)
+                        }}>Modifier</button>
                         <button className="btn-danger btn-sm" onClick={() => { openDeletePopup("professeur", f.professeurId, f.nomProfesseur) }} >Supprimer</button>
                       </div>
                     </td>
@@ -537,7 +622,7 @@ export default function Referentiel() {
                     </td>
                     <td>
                       <div className="action-buttons">
-                        <button className="btn-outline btn-sm">Modifier</button>
+                        <button className="btn-outline btn-sm" >Modifier</button>
                         <button className="btn-danger btn-sm" onClick={() => { openDeletePopup("annee", a.id, a.libelle) }}>Supprimer</button>
                       </div>
                     </td>
@@ -619,6 +704,61 @@ export default function Referentiel() {
           </div>
         )}
       </div>
+      {showUpdateElement && (
+        <div className="popup-overlay">
+
+          <div className="popup-dialog">
+
+            <div className="popup-header">
+              <h2>Modifier Filiere</h2>
+            </div>
+
+            <div className="popup-body">
+
+              <div className="form-group">
+
+                <label>Nom complet</label>
+
+                <input
+                  type="text"
+                  value={valueElementUpdate.nom}
+                  onChange={(e) => setValueElementUpdate(prev => ({
+                    ...prev,
+                    nom: e.target.value
+                  }))}
+                />
+
+              </div>
+
+            </div>
+
+            <div className="popup-footer">
+
+              <button
+                className="btn-cancel"
+                onClick={() => {
+                  setShowUpdateElement(false);
+                  setValueElementUpdate(prev=({...prev,nom:"",id:null}));
+                }}
+              >
+                Annuler
+              </button>
+
+              <button
+                className="btn-save"
+                onClick={() => { if(valueElementUpdate.type==="filiere") updateFiliere(); 
+                                if (valueElementUpdate.type ==="professeur") updateProfessure();
+                 }}
+              >
+                Enregistrer
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
       
     </div>
   );
