@@ -1,7 +1,9 @@
 import React, { useMemo, useRef, useState } from 'react';
 import DashboardFilters from '../Dashboard/DashboardFilters';
 import PlanningView from '../Dashboard/PlanningView';
-import { planningMatières, vacances, filieres } from '../../data/mockData';
+const planningMatières = {};
+const vacances = {};
+const filieres = [];
 import exportToPDF from '../../utils/exportToPDF';
 import './Rapports.css';
 

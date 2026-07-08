@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from 'xlsx';
-import { filieres as initialFilieres, formateurs, anneesAcademiques } from '../../data/mockData.js';
+const initialFilieres = [];
+const formateurs = [];
+const anneesAcademiques = [];
 import './Referentiel.css';
 import axios from "axios";
 

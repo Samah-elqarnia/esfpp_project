@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Plus, Edit3, Trash2, ShieldCheck, ShieldOff, CheckCircle2, XCircle } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import './Users.css';
-import { users as initialUsers } from '../../data/mockData';
+const initialUsers = [];
 
 const rolePermissions = {
   Admin: [

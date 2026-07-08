@@ -1,9 +1,5 @@
 import React from "react";
-import {
-  filieres as fallbackFilieres,
-  semestres,
-  anneesAcademiques as fallbackAnneesAcademiques,
-} from "../../data/mockData";
+import { semestres } from "../../utils/constants";
 
 export default function DashboardFilters({
   selectedFiliere,
@@ -23,12 +19,8 @@ export default function DashboardFilters({
   canShow = true,
   onShow,
 }) {
-  const filieres = availableFilieres?.length
-    ? availableFilieres
-    : fallbackFilieres;
-  const anneesAcademiques = availableAnneesAcademiques?.length
-    ? availableAnneesAcademiques
-    : fallbackAnneesAcademiques;
+  const filieres = availableFilieres && availableFilieres.length > 0 ? availableFilieres : [];
+  const anneesAcademiques = availableAnneesAcademiques && availableAnneesAcademiques.length > 0 ? availableAnneesAcademiques : [];
 
   const getTeacherLabel = (teacher) => {
     if (typeof teacher === "string") return teacher;

@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import {
-  anneesAcademiques as fallbackAnneesAcademiques,
-  semestres,
-} from "../../data/mockData";
+import { semestres } from "../../utils/constants";
 import exportToPDF from "../../utils/exportToPDF";
 import { getWeekMondays } from "../../utils/weekUtils";
 import DashboardFilters from "./DashboardFilters";
@@ -16,6 +13,7 @@ import {
   getDashboardMatieresData,
   getFilieres,
   getProfesseurs,
+  getAnneesAcademiques,
   updatePlanificationRealise,
   assignOrUpdateProfessor,
 } from "../../api/dashboardApi";
@@ -40,10 +38,10 @@ function getAcademicYearId() {
   return `${year}-${year + 1}`;
 }
 
-function getAcademicYearLabel(id) {
+function getAcademicYearLabel(id, availableAnneesAcademiques) {
   return (
-    fallbackAnneesAcademiques.find(
-      (year, index) => String(index + 1) === String(id) || year.id === id,
+    availableAnneesAcademiques.find(
+      (year) => String(year.id) === String(id)
     )?.libelle || id
   );
 }
@@ -195,16 +193,10 @@ export default function Dashboard() {
   }, [listesPromotions, selectedFiliere]);
 
   const availableAnneesAcademiques = useMemo(() => {
-    if (listesAnneesAcademiques.length > 0) return listesAnneesAcademiques;
-    return fallbackAnneesAcademiques.map((year, index) => ({
-      id: index + 1,
-      libelle: year.libelle,
-      dateDebut: year.dateDebut,
-      dateFin: year.dateFin,
-    }));
+    return listesAnneesAcademiques;
   }, [listesAnneesAcademiques]);
 
-  const currentAcademicYear = getAcademicYearLabel(selectedAcademicYear);
+  const currentAcademicYear = getAcademicYearLabel(selectedAcademicYear, availableAnneesAcademiques);
 
   const isAnneeView = selectedSemestre === "A";
 
@@ -270,30 +262,23 @@ export default function Dashboard() {
     let cancelled = false;
     async function loadReferenceData() {
       try {
-        const [filieresData, classesData, professorsData] = await Promise.all([
+        const [filieresData, classesData, professorsData, anneesData] = await Promise.all([
           getFilieres(),
           getClasses(),
           getProfesseurs(),
+          getAnneesAcademiques(),
         ]);
         if (cancelled) return;
         setListesFilieres(Array.isArray(filieresData) ? filieresData : []);
         setListesPromotions(Array.isArray(classesData) ? classesData : []);
         setAllProfesseurs(Array.isArray(professorsData) ? professorsData : []);
 
-        const yearsFromFilieres = Array.isArray(filieresData)
-          ? filieresData
-            .map((f) => f?.anneeAcademique)
-            .filter(Boolean)
-            .filter(
-              (a, i, arr) => arr.findIndex((x) => String(x.id) === String(a.id)) === i,
-            )
-          : [];
-
-        if (yearsFromFilieres.length > 0) {
-          setListesAnneesAcademiques(yearsFromFilieres);
+        const validAnnees = Array.isArray(anneesData) ? anneesData : [];
+        if (validAnnees.length > 0) {
+          setListesAnneesAcademiques(validAnnees);
           const defaultYear =
-            yearsFromFilieres.find((item) => item.libelle === getAcademicYearId()) ||
-            yearsFromFilieres[0];
+            validAnnees.find((item) => item.libelle === getAcademicYearId()) ||
+            validAnnees[0];
           if (defaultYear) setSelectedAcademicYear(String(defaultYear.id));
         }
       } catch {
