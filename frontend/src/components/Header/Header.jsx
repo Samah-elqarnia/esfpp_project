@@ -11,10 +11,7 @@ export default function Header({ title }) {
         <div className="academic-year-badge">
           Année 2025-2026
         </div>
-        <button className="icon-button">
-          <Bell size={20} />
-          <span className="notification-badge"></span>
-        </button>
+       
         <div className="user-profile">
           <div className="avatar">
             <img src="https://ui-avatars.com/api/?name=Directeur&background=1a6fb4&color=fff" alt="Avatar" />
