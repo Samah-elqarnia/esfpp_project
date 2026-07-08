@@ -1,8 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as XLSX from 'xlsx';
-const initialFilieres = [];
-const formateurs = [];
-const anneesAcademiques = [];
 import './Referentiel.css';
 import axios from "axios";
 
@@ -45,9 +42,24 @@ export default function Referentiel() {
       fileInputRef.current.click();
     }
   };
+  function getAcademicYearId() {
+    const now = new Date();
+    const isAfterSecondWeekOfSeptember =
+      now.getMonth() > 8 || (now.getMonth() === 8 && now.getDate() >= 1);
+    const year = isAfterSecondWeekOfSeptember ? now.getFullYear() : now.getFullYear() - 1;
+    return `${year}-${year + 1}`;
+  }
   const getFilieres = async () => {
     try {
-      const response = await axios.get("http://localhost:8080/api/filieres");
+      console.log(getAcademicYearId())
+      const response = await axios.get("http://localhost:8080/api/filieres", {
+        params: {
+          annee: getAcademicYearId()
+        }
+      }
+        
+      );
+      console.log(response.data)
       setFilieres(response.data);
     } catch (error) {
       console.error("Erreur lors du chargement des filières :", error);
@@ -618,13 +630,12 @@ export default function Referentiel() {
                     <td>{a.dateDebut}</td>
                     <td>{a.dateFin}</td>
                     <td>
-                      <span className="badge-success">
-                        Active
+                      <span className={a.active === true ? "badge-success" : "badge-danger"}>
+                        {a.active === true ? "Active" : "Inactive"}
                       </span>
                     </td>
                     <td>
                       <div className="action-buttons">
-                        <button className="btn-outline btn-sm" >Modifier</button>
                         <button className="btn-danger btn-sm" onClick={() => { openDeletePopup("annee", a.id, a.libelle) }}>Supprimer</button>
                       </div>
                     </td>

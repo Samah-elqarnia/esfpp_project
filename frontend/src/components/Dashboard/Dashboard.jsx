@@ -33,7 +33,7 @@ function isPastDate(dateString) {
 function getAcademicYearId() {
   const now = new Date();
   const isAfterSecondWeekOfSeptember =
-    now.getMonth() > 8 || (now.getMonth() === 8 && now.getDate() >= 8);
+    now.getMonth() > 8 || (now.getMonth() === 8 && now.getDate() >= 1);
   const year = isAfterSecondWeekOfSeptember ? now.getFullYear() : now.getFullYear() - 1;
   return `${year}-${year + 1}`;
 }
