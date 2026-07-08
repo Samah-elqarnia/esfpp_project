@@ -17,10 +17,8 @@ export default function Sidebar({ currentView, setCurrentView, allowedViews, onL
     <aside className="sidebar">
       <div className="sidebar-header">
         <div className="logo-container">
-          <div className="logo-icon">E</div>
           <div>
             <h1 className="logo-text">ESFPP Board</h1>
-            <span className="sidebar-role">{user?.role}</span>
           </div>
         </div>
       </div>

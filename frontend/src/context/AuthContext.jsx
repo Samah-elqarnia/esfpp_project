@@ -1,89 +1,112 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import * as authService from '../services/authService';
 
 const AuthContext = createContext(null);
 
-const mockUsers = [
-  {
-    id: 'U1',
-    name: 'Sami BENJELLOUN',
-    email: 'sami.benjelloun@example.com',
-    password: 'admin123',
-    role: 'Admin',
-    permissions: ['Accès total', 'Gérer les filières', 'Gérer les utilisateurs', 'Voir le référentiel']
-  },
-  {
-    id: 'U2',
-    name: 'Nadia EL HAMDANI',
-    email: 'nadia.elhamdani@example.com',
-    password: 'enseignant123',
-    role: 'Enseignant',
-    permissions: ['Voir le dashboard', 'Voir le référentiel', 'Suivi pédagogique']
-  },
-  {
-    id: 'U3',
-    name: 'Karim BOUSSAID',
-    email: 'karim.boussaid@example.com',
-    password: 'assistant123',
-    role: 'Assistant Pédagogique',
-    permissions: ['Voir le dashboard', 'Voir le référentiel', 'Suivi pédagogique']
-  }
-];
-
-function getStoredUser() {
+function getStoredAuth() {
   try {
-    const stored = localStorage.getItem('esfppAuthUser');
-    return stored ? JSON.parse(stored) : null;
+    const token = localStorage.getItem('authToken');
+    const user = localStorage.getItem('authUser');
+    if (!token || !user) return null;
+    return { token, user: JSON.parse(user) };
   } catch (error) {
     return null;
   }
 }
 
+function isTokenExpired(token) {
+  try {
+    const payload = token.split('.')[1];
+    if (!payload) return true;
+    const decoded = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+    return decoded.exp && Date.now() >= decoded.exp * 1000;
+  } catch (error) {
+    return true;
+  }
+}
+
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => getStoredUser());
+  const [auth, setAuth] = useState(() => {
+    const stored = getStoredAuth();
+    if (!stored || isTokenExpired(stored.token)) {
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('authUser');
+      return null;
+    }
+    return stored;
+  });
 
   useEffect(() => {
-    if (user) {
-      localStorage.setItem('esfppAuthUser', JSON.stringify(user));
+    if (auth) {
+      localStorage.setItem('authToken', auth.token);
+      localStorage.setItem('authUser', JSON.stringify(auth.user));
     } else {
-      localStorage.removeItem('esfppAuthUser');
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('authUser');
     }
-  }, [user]);
+  }, [auth]);
 
-  const login = (email, password) => {
-    const match = mockUsers.find(
-      (candidate) => candidate.email.toLowerCase() === email.toLowerCase() && candidate.password === password
-    );
-    if (!match) {
-      return { success: false, message: 'Identifiants invalides.' };
+  const login = async (email, password) => {
+    try {
+      const response = await authService.login(email, password);
+      console.log(response.data)
+      if (!response?.token || !response?.user) {
+        return { success: false, message: 'Réponse invalide du serveur.' };
+      }
+      setAuth({ token: response.token, user: response.user });
+      return { success: true };
+    } catch (error) {
+      const isInactive = error?.status === 403;
+      const message = isInactive
+        ? (error?.data?.error || 'Votre compte est désactivé. Contactez votre administrateur.')
+        : (error?.data?.message || error.message || 'Identifiants invalides.');
+      return { success: false, message };
     }
-
-    setUser(match);
-    return { success: true };
   };
 
   const logout = () => {
-    setUser(null);
+    setAuth(null);
     window.history.pushState(null, '', '/login');
+    window.location.reload();
+  };
+
+  const isAuthenticated = useMemo(() => !!auth?.token && !!auth?.user && !isTokenExpired(auth.token), [auth]);
+
+  const isAdmin = useMemo(() => auth?.user?.role === 'ADMIN', [auth]);
+
+  const hasPermission = (permission) => {
+    if (!auth?.user) return false;
+    if (auth.user.role === 'ADMIN') return true;
+    return Array.isArray(auth.user.permissions) && auth.user.permissions.includes(permission);
   };
 
   const allowedViews = useMemo(() => {
-    if (!user) return ['login'];
+    if (!auth?.user) return ['login'];
     const views = ['dashboard'];
-    if (user.role === 'Admin') {
+    if (auth.user.role === 'ADMIN') {
       views.push('users', 'referentiel');
     } else {
-      if (user.permissions.includes('Voir le référentiel')) {
+      if (hasPermission('VOIR_REFERENTIEL')) {
         views.push('referentiel');
       }
-      if (user.permissions.includes('Gérer les utilisateurs')) {
+      if (hasPermission('GERER_UTILISATEURS')) {
         views.push('users');
       }
     }
     return views;
-  }, [user]);
+  }, [auth, hasPermission]);
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, allowedViews }}>
+    <AuthContext.Provider value={{
+      user: auth?.user || null,
+      token: auth?.token || null,
+      isAuthenticated,
+      isAdmin,
+      hasPermission,
+      login,
+      logout,
+      allowedViews,
+    }}>
       {children}
     </AuthContext.Provider>
   );

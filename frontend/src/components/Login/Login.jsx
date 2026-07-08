@@ -14,9 +14,9 @@ export default function Login({ onNavigate }) {
     }
   }, [user, onNavigate]);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const result = login(email.trim(), password);
+    const result = await login(email.trim(), password);
     if (!result.success) {
       setError(result.message);
       return;
