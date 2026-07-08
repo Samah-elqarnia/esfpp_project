@@ -57,14 +57,14 @@ public class BackendApplication {
             // ==========================
             // UTILISATEUR
             // ==========================
-            Utilisateur admin = Utilisateur.builder()
-                    .nomComplet("Admin System")
-                    .email("admin@test.com")
-                    .motDePasse(passwordEncoder.encode("123456"))
-                    .actif(true)
-                    .role(Role.ADMIN)
-                    .permissions(EnumSet.allOf(Permission.class))
-                    .build();
+            Utilisateur admin = new Utilisateur();
+
+            admin.setNomComplet("Administrateur");
+            admin.setEmail("admin@esfpp.ma");
+            admin.setMotDePasse(passwordEncoder.encode("admin123"));
+            admin.setRole(Role.ADMIN);
+            admin.setActif(true);
+
             utilisateurRepository.save(admin);
 
             // ==========================
