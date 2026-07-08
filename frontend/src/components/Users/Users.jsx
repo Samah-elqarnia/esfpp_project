@@ -12,7 +12,6 @@ const emptyUser = {
   motDePasse: '',
   role: 'ASSISTANT',
   status: 'Active',
-  permissions: ['VOIR_REFERENTIEL'],
 };
 
 const roleLabels = {
@@ -27,7 +26,6 @@ const normalizeUser = (user) => ({
   nom: user.nomComplet || user.nom || '',
   role: user.role || 'ASSISTANT',
   status: user.actif === true ? 'Active' : 'Inactive',
-  permissions: Array.isArray(user.permissions) ? user.permissions : [],
 });
 
 export default function Users() {
@@ -56,7 +54,6 @@ export default function Users() {
     setFormState((prev) => ({
       ...emptyUser,
       role: roles.includes('ASSISTANT') ? 'ASSISTANT' : (roles[0] ?? emptyUser.role),
-      permissions: ['VOIR_REFERENTIEL'],
     }));
     setIsModalOpen(true);
   };
@@ -93,7 +90,6 @@ export default function Users() {
       email: formState.email,
       actif: formState.status === 'Active',
       role: formState.role || (roles[0] ?? 'ASSISTANT'),
-      permissions: Array.isArray(formState.permissions) ? formState.permissions : [],
     };
 
     if (!isEditMode || formState.motDePasse.trim()) {
@@ -162,7 +158,6 @@ export default function Users() {
         return {
           ...prev,
           role: value,
-          permissions: value === 'ASSISTANT' ? ['VOIR_REFERENTIEL'] : [],
         };
       }
 
@@ -339,24 +334,6 @@ export default function Users() {
               )}
             </select>
           </label>
-          {formState.role === 'ASSISTANT' && (
-            <div className="permission-section">
-              <div className="permission-section-header">
-                <h4>Permissions</h4>
-              </div>
-              <label className="permission-chip active">
-                <input
-                  type="checkbox"
-                  checked={formState.permissions?.includes('VOIR_REFERENTIEL')}
-                  onChange={(e) => {
-                    const permissions = e.target.checked ? ['VOIR_REFERENTIEL'] : [];
-                    setFormState((prev) => ({ ...prev, permissions }));
-                  }}
-                />
-                VOIR_REFERENTIEL
-              </label>
-            </div>
-          )}
           <label>
             Statut
             <select
