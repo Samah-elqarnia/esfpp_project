@@ -20,14 +20,16 @@ public class FiliereServiceImp implements FiliereService{
 
     @Override
     public List<FiliereDto> getAllFilieres() {
-        AnneeAcademique anneeAcademique=anneeAcademiqueRepository.findTopByOrderByIdDesc().orElseThrow();
-        List<Filiere> filiereList=filiereRepository.findByAnneeAcademiqueId(anneeAcademique.getId());
+        List<Filiere> filiereList=filiereRepository.findAll();
         List<FiliereDto> filiereDtoList=new ArrayList<>();
         for (Filiere filiere:filiereList){
             FiliereDto filiereDto=new FiliereDto();
             filiereDto.setId(filiere.getId());
             filiereDto.setNom(filiere.getNom());
             filiereDto.setDescription(filiere.getDescription());
+            if (filiere.getAnneeAcademique() != null) {
+                filiereDto.setAnneeAcademiqueId(filiere.getAnneeAcademique().getId());
+            }
             for(Classe classe:filiere.getClasses()){
                 filiereDto.getPromotionList().add(classe.getNom());
                 filiereDto.setNumbreMatier(filiereDto.getNumbreMatier()+classe.getMatieres().size());

@@ -177,7 +177,6 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
 
         List<Planification> anciennesPlanifications = planificationRepository.findAll();
 
-        int conteruWeek=0;
         for (Planification ancienne : anciennesPlanifications) {
 
             if (!matiereMap.containsKey(ancienne.getMatiere().getId()))
@@ -185,7 +184,12 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
 
             Planification nouvelle = new Planification();
 
-            nouvelle.setDate(premierLundi.plusWeeks(conteruWeek++));
+            if (ancienne.getDate() != null && ancienneAnnee.getDateDebut() != null) {
+                long weekOffset = java.time.temporal.ChronoUnit.WEEKS.between(ancienneAnnee.getDateDebut(), ancienne.getDate());
+                nouvelle.setDate(premierLundi.plusWeeks(weekOffset));
+            } else {
+                nouvelle.setDate(premierLundi);
+            }
 
             nouvelle.setNbHeures(ancienne.getNbHeures());
 

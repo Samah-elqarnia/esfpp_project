@@ -11,5 +11,6 @@ public class FiliereDto {
     private String nom;
     private String description;
     private int numbreMatier;
+    private Long anneeAcademiqueId;
     private List<String> promotionList = new ArrayList<>();
 }

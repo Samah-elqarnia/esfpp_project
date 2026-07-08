@@ -192,6 +192,16 @@ export default function Dashboard() {
     );
   }, [listesPromotions, selectedFiliere]);
 
+  const filteredFilieres = useMemo(() => {
+    if (!listesFilieres) return [];
+    if (!selectedAcademicYear) return listesFilieres;
+    return listesFilieres.filter(
+      (filiere) =>
+        String(filiere.anneeAcademiqueId) === String(selectedAcademicYear) ||
+        (filiere.anneeAcademique && String(filiere.anneeAcademique.id) === String(selectedAcademicYear))
+    );
+  }, [listesFilieres, selectedAcademicYear]);
+
   const availableAnneesAcademiques = useMemo(() => {
     return listesAnneesAcademiques;
   }, [listesAnneesAcademiques]);
@@ -772,7 +782,7 @@ export default function Dashboard() {
         selectedTeacher={selectedTeacher}
         setSelectedTeacher={(value) => handleFilterChange({ professeurId: value })}
         availableTeachers={listesProfesseurs}
-        availableFilieres={listesFilieres}
+        availableFilieres={filteredFilieres}
         availableAnneesAcademiques={availableAnneesAcademiques}
         onShow={handleShowPlanning}
         canShow={canShowPlanning}
