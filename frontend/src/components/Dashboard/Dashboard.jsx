@@ -178,6 +178,7 @@ export default function Dashboard() {
   const [weekLabels, setWeekLabels] = useState([]);
   const [totalWeeks, setTotalWeeks] = useState(52);
   const [filtersInitialized, setFiltersInitialized] = useState(false);
+  const [referenceDataLoaded, setReferenceDataLoaded] = useState(false);
   const [realiseOverrides, setRealiseOverrides] = useState({});
   const [editingMatiereId, setEditingMatiereId] = useState(null);
   const [allProfesseurs, setAllProfesseurs] = useState([]);
@@ -297,11 +298,14 @@ export default function Dashboard() {
         }
       } catch {
         if (!cancelled) toast.error("Impossible de charger les filtres");
+      } finally {
+        if (!cancelled) setReferenceDataLoaded(true);
       }
     }
     loadReferenceData();
     return () => { cancelled = true; };
   }, []);
+
 
   // Load professors dynamically when the required filter conditions are met
   useEffect(() => {
@@ -382,6 +386,41 @@ export default function Dashboard() {
     selectedAcademicYear,
     selectedTeacher,
     availableAnneesAcademiques,
+  ]);
+
+  // Auto-load data when reference data is ready
+  useEffect(() => {
+    if (referenceDataLoaded && !filtersInitialized && listesFilieres.length > 0 && selectedAcademicYear) {
+      const defaultFiliere = listesFilieres[0];
+      const defaultPromotions = listesPromotions.filter(
+        (classe) => String(classe.filiere?.id) === String(defaultFiliere.id)
+      );
+      const defaultPromotion = defaultPromotions[0];
+
+      if (defaultPromotion) {
+        setSelectedFiliere(defaultFiliere.id);
+        setSelectedPromotion(defaultPromotion.id);
+        setSelectedSemestre("A");
+
+        loadDashboardData(
+          {
+            filiereId: defaultFiliere.id,
+            promotionId: defaultPromotion.id,
+            semestreId: "A",
+            anneeId: selectedAcademicYear,
+            professeurId: "",
+          },
+          { silent: true }
+        );
+      }
+    }
+  }, [
+    referenceDataLoaded,
+    filtersInitialized,
+    listesFilieres,
+    listesPromotions,
+    selectedAcademicYear,
+    loadDashboardData,
   ]);
 
   // ── Toggle réalisé ────────────────────────────────────────────────────────
@@ -879,7 +918,13 @@ export default function Dashboard() {
         <div className="dashboard-loading">Chargement des données du tableau de bord...</div>
       )}
 
-      {!loading && !filtersInitialized && (
+      {!loading && referenceDataLoaded && listesFilieres.length === 0 && (
+        <div className="dashboard-empty-state">
+          Aucune donnée n&apos;est disponible. Veuillez importer des données.
+        </div>
+      )}
+
+      {!loading && (!referenceDataLoaded || (referenceDataLoaded && listesFilieres.length > 0 && !filtersInitialized)) && (
         <div className="dashboard-empty-state">
           Personnalisez vos filtres pour afficher le planning.
         </div>
