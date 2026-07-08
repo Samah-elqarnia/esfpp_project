@@ -49,6 +49,7 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => {
     try {
       const response = await authService.login(email, password);
+      console.log(response.data)
       if (!response?.token || !response?.user) {
         return { success: false, message: 'Réponse invalide du serveur.' };
       }
