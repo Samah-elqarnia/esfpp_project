@@ -25,6 +25,8 @@ public class AnneeAcademique {
 
     private LocalDate dateDebut;
 
+    private boolean active=true;
+
     private LocalDate dateFin;
     @CreationTimestamp
     private LocalDateTime createdAt;

@@ -7,6 +7,7 @@ import net.esfpp.backend.entity.Classe;
 import net.esfpp.backend.entity.Filiere;
 import net.esfpp.backend.repository.AnneeAcademiqueRepository;
 import net.esfpp.backend.repository.FiliereRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -19,8 +20,13 @@ public class FiliereServiceImp implements FiliereService{
     private final AnneeAcademiqueRepository anneeAcademiqueRepository;
 
     @Override
-    public List<FiliereDto> getAllFilieres() {
-        List<Filiere> filiereList=filiereRepository.findAll();
+    public List<FiliereDto> getAllFilieres(String annee) {
+        List<Filiere> filiereList;
+        if(annee.equals("")){
+            filiereList=filiereRepository.findAll();
+        }else{
+            filiereList=anneeAcademiqueRepository.findByLibelle(annee).getFiliereList();
+        }
         List<FiliereDto> filiereDtoList=new ArrayList<>();
         for (Filiere filiere:filiereList){
             FiliereDto filiereDto=new FiliereDto();

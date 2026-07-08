@@ -19,14 +19,15 @@ public class FiliereController {
     private final FiliereService filiereService;
 
     @GetMapping
-    public ResponseEntity<List<FiliereDto>> getAll() {
-        return ResponseEntity.ok(filiereService.getAllFilieres());
+    public ResponseEntity<List<FiliereDto>> getAll(@RequestParam(defaultValue = "") String annee) {
+        return ResponseEntity.ok(filiereService.getAllFilieres(annee));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Filiere> getById(@PathVariable Long id) {
         return ResponseEntity.ok(filiereService.getFiliereById(id));
     }
+
 
 
     @PostMapping

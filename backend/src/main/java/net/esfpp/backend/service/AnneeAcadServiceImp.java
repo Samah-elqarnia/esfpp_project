@@ -49,7 +49,8 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
         LocalDate premierLundi = this.premierLundi();
 
         AnneeAcademique ancienneAnnee = anneeAcademiqueRepository.findTopByOrderByIdDesc().orElseThrow(() -> new RuntimeException("Aucune année académique trouvée"));
-
+        // désactive cette années
+        ancienneAnnee.setActive(false);
         // 1. Nouvelle année
         AnneeAcademique nouvelleAnnee = new AnneeAcademique();
         nouvelleAnnee.setLibelle(genererNouveauLibelle(ancienneAnnee.getLibelle()));

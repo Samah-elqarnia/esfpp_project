@@ -23,8 +23,6 @@ public class BackendApplication {
     @Bean
     CommandLineRunner initData(UtilisateurRepository utilisateurRepository) {
         return args -> {
-
-            
             System.out.println("✅ Base de données initialisée avec succès !");
         };
     }
