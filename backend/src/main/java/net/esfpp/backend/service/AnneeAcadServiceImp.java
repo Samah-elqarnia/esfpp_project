@@ -215,8 +215,15 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
 
     @Override
     public void deleteAnneAcadimique(Long id) {
+
         AnneeAcademique a = anneeAcademiqueRepository.findById(id).orElseThrow();
         anneeAcademiqueRepository.delete(a);
+        if(a.isActive()){
+            a=anneeAcademiqueRepository.findTopByOrderByIdDesc().orElseThrow();
+            a.setActive(true);
+            anneeAcademiqueRepository.save(a);
+        }
+
     }
 
 

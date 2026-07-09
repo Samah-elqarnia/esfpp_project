@@ -4,6 +4,20 @@ const api = axios.create({
   baseURL: "/api",
 });
 
+api.interceptors.request.use(
+  (config) => {
+
+    const token = localStorage.getItem("authToken");
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
 export async function getFilieres() {
   const { data } = await api.get("/filieres");
   return data;
@@ -80,5 +94,6 @@ export async function assignOrUpdateProfessor(matiereId, profId, anneeAffectatio
   });
   return data;
 }
+// 
 
 export default api;

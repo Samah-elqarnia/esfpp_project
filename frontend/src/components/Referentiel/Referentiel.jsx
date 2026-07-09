@@ -36,6 +36,23 @@ export default function Referentiel() {
     nom:"",
     type:""
   });
+  const api = axios.create({
+    baseURL: "/api",
+  });
+
+  api.interceptors.request.use(
+    (config) => {
+
+      const token = localStorage.getItem("authToken");
+
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+
+      return config;
+    },
+    (error) => Promise.reject(error)
+  );
 
   const handleFileClick = () => {
     if (fileInputRef.current) {
@@ -52,7 +69,7 @@ export default function Referentiel() {
   const getFilieres = async () => {
     try {
       console.log(getAcademicYearId())
-      const response = await axios.get("http://localhost:8080/api/filieres", {
+      const response = await api.get("filieres", {
         params: {
           annee: getAcademicYearId()
         }
@@ -68,7 +85,7 @@ export default function Referentiel() {
   const getAnneAcadimique = async () => {
     try {
 
-      const response = await axios.get("http://localhost:8080/api/AnneeAcadimique");
+      const response = await api.get("AnneeAcadimique");
       setAnneeAcadimiques(response.data);
     } catch (error) {
       console.error("Erreur lors du chargement des filières :", error);
@@ -77,7 +94,7 @@ export default function Referentiel() {
   const getProfessur = async () => {
     try {
 
-      const response = await axios.get("http://localhost:8080/api/dashboard/professeurs/charges-horaires");
+      const response = await api.get("dashboard/professeurs/charges-horaires");
       setProfessur(response.data);
     } catch (error) {
       console.error("Erreur lors du chargement des filières :", error);
@@ -90,7 +107,7 @@ export default function Referentiel() {
       setLoadingMessage("Duplication des données de l'année précédente. Cette opération peut prendre quelques instants.");
       setIsUploading(true);
 
-      const response = await axios.post("http://localhost:8080/api/AnneeAcadimique");
+      const response = await api.post("AnneeAcadimique");
 
       // Recharger la liste
       await getAnneAcadimique();
@@ -128,7 +145,7 @@ export default function Referentiel() {
   
     try {
 
-      await axios.delete(`http://localhost:8080/api/AnneeAcadimique/${id}` );
+      await api.delete(`AnneeAcadimique/${id}` );
 
       getAnneAcadimique();
 
@@ -143,7 +160,7 @@ export default function Referentiel() {
 
     try {
 
-      await axios.delete(`http://localhost:8080/api/filieres/${id}`);
+      await api.delete(`filieres/${id}`);
 
       closeDeleteModal();
 
@@ -157,7 +174,7 @@ export default function Referentiel() {
   };
   const deleteProfesseur = async (id) => {
     try {
-      await axios.delete(`http://localhost:8080/api/professeurs/${id}`);
+      await api.delete(`professeurs/${id}`);
 
       closeDeleteModal();
 
@@ -180,7 +197,7 @@ export default function Referentiel() {
 
     try {
 
-      await axios.post("http://localhost:8080/api/professeurs", {
+      await api.post("professeurs", {
 
         nom: nomProf,
 
@@ -210,7 +227,7 @@ export default function Referentiel() {
 
     try {
 
-      await axios.put(`http://localhost:8080/api/filieres/${valueElementUpdate.id}`, {
+      await api.put(`filieres/${valueElementUpdate.id}`, {
 
         nom: valueElementUpdate.nom,
 
@@ -242,7 +259,7 @@ export default function Referentiel() {
     }
 
     try {
-      await axios.put(`http://localhost:8080/api/professeurs/${valueElementUpdate.id}`, {
+      await api.put(`professeurs/${valueElementUpdate.id}`, {
 
         nom: valueElementUpdate.nom,
 
@@ -305,8 +322,8 @@ export default function Referentiel() {
 
     try {
 
-      const response = await axios.post(
-        "http://localhost:8080/api/excel/excel",
+
+      const response = await api.post("excel/excel",
         formData,
         {
           headers: {

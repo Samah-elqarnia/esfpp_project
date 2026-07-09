@@ -20,7 +20,7 @@ public class FiliereController {
 
     @GetMapping
     public ResponseEntity<List<FiliereDto>> getAll(@RequestParam(defaultValue = "") String annee) {
-        return ResponseEntity.ok(filiereService.getAllFilieres(annee));
+        return ResponseEntity.ok(filiereService. getAllFilieres(annee));
     }
 
     @GetMapping("/{id}")
