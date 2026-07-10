@@ -2,10 +2,12 @@ package net.esfpp.backend.service;
 
 import lombok.RequiredArgsConstructor;
 import net.esfpp.backend.dto.ExtractionDesance;
+import net.esfpp.backend.dto.MatiereExcelData;
 import net.esfpp.backend.entity.*;
 import net.esfpp.backend.repository.*;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -13,12 +15,17 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class ExeclImportServiceImp implements ExcelImportService {
     private final AnneeAcademiqueRepository anneeAcademiqueRepository;
     private final SemestreRepository semestreRepository;
@@ -28,6 +35,14 @@ public class ExeclImportServiceImp implements ExcelImportService {
     private final ProfesseurRepository professeurRepository;
     private final AffectationRepository affectationRepository;
     private final PlanificationRepository planificationRepository;
+    Map<String, AnneeAcademique> anneeCache = new HashMap<>();
+    Map<String, Filiere> filiereCache = new HashMap<>();
+    Map<String, Classe> classeCache = new HashMap<>();
+    private static final int SEMAINE_EXAMEN_S1 = 24;
+    private static final int SEMAINE_EXAMEN_S2 = 45;
+    private static final int SEMAINE_PROJET = 46;
+    private static final int LIMITE_SEMESTRE_1 = 25;
+    private static final int HEURES_PAR_DEFAUT = 3;
 
     // Extraire la date de début
     private LocalDate extractDate(int year) {
@@ -37,213 +52,299 @@ public class ExeclImportServiceImp implements ExcelImportService {
         ).with(TemporalAdjusters.firstInMonth(DayOfWeek.MONDAY));
     }
 
-    private AnneeAcademique findAcademicYear(Sheet sheet) {
+    private AnneeAcademique creatNouvelleAnneeAcadiqmique(AnneeAcademique anneeAcademique,Sheet sheet,Filiere filiere) {
+
+        // Création d'une map de professure
+        Map<String, Professeur> professeurCache = professeurRepository.findAll()
+                .stream()
+                .collect(Collectors.toMap(
+                        Professeur::getNom,
+                        Function.identity()
+                ));
+        // création de classe
+        String nomClasse = findClasse(sheet);
+        Classe nouvellClasse1 = findOrCreateClasse(nomClasse,filiere,classeCache);
+
+        // CORRECTION : On a supprimé la liste complexe 'vacones'
+
+        for (Row com : sheet) {
+            MatiereExcelData matiereExcelData = readMatiere(com);
+
+            if (matiereExcelData == null) {
+                continue;
+            }
+            // Création de la matière
+            Matiere matiere1 = createMatiere(matiereExcelData.getVhg(), matiereExcelData.getNomMatiere(), nouvellClasse1);
+            nouvellClasse1.getMatieres().add(matiere1);
+            // Création de professeur
+            Professeur professeur1 = findOrCreateProfesseur(matiereExcelData.getNomProfesseur(), professeurCache);
+
+            // Création de l'affectation
+            Affectation affectation = createAffectation(matiere1, professeur1);
+            professeur1.getAffectations().add(affectation);
+            matiere1.getAffectations().add(affectation);
+            createPlanifications(matiere1, anneeAcademique, matiereExcelData.getSeances());
+
+        }
+        return anneeAcademique;
+
+    }
+    private MatiereExcelData readMatiere(Row row) {
+
+        String matiere = findMatiere(row);
+        String professeur = findProfesseur(row);
+        Integer vhg = findVhg(row);
+
+        if (matiere == null || professeur == null || vhg == null) {
+            return null;
+        }
+
+        MatiereExcelData data = new MatiereExcelData();
+
+        data.setNomMatiere(matiere);
+        data.setNomProfesseur(professeur);
+        data.setVhg(vhg);
+        data.setSeances(extractSeances(row));
+
+        return data;
+    }
+    private Matiere createMatiere(int vhg,String nom, Classe classe) {
+        Matiere matiere = new Matiere();
+        matiere.setVhg(vhg);
+        matiere.setVHGRealise(0);
+        matiere.setNom(nom);
+        matiere.setNombreControle(
+                Math.max(1, Math.min(vhg / 32, 4))
+        );
+        matiere.setClasse(classe);
+        return matiereRepository.save(matiere);
+    }
+    private Professeur findOrCreateProfesseur(String nomProfesseur, Map<String, Professeur> professeurCache) {
+
+        if (nomProfesseur == null || nomProfesseur.isBlank()) {
+            return null;
+        }
+
+        // Recherche dans le cache
+        Professeur professeur = professeurCache.get(nomProfesseur);
+
+        if (professeur != null) {
+            return professeur;
+        }
+
+        professeur = professeurRepository.findByNom(nomProfesseur);
+
+        if (professeur == null) {
+            professeur = new Professeur();
+            professeur.setNom(nomProfesseur);
+            professeur = professeurRepository.save(professeur);
+        }
+
+        professeurCache.put(nomProfesseur, professeur);
+
+        return professeur;
+    }
+    private Affectation createAffectation(Matiere matiere, Professeur professeur) {
+        Affectation affectation = new Affectation();
+        affectation.setMatiere(matiere);
+        affectation.setProfesseur(professeur);
+        return affectationRepository.save(affectation);
+    }
+    private void createPlanifications(Matiere matiere, AnneeAcademique anneeAcademique, List<ExtractionDesance> seances) {
+
+        List<Planification> planifications = new ArrayList<>(seances.size());
+
+        int heuresCumulees = 0;
+        int heuresParControle = matiere.getVhg() / matiere.getNombreControle();
+
+        boolean semestre1 = false;
+        boolean semestre2 = false;
+        int lastControle=0;
+
+        for (int semaine = 0; semaine < seances.size(); semaine++) {
+
+            String valeur = seances.get(semaine).getValeur().trim();
+            boolean estNombre = isInteger(valeur);
+
+            Planification planification = new Planification();
+            planification.setDate(anneeAcademique.getDateDebut().plusWeeks(semaine));
+            planification.setMatiere(matiere);
+            planification.setSeanceRealise(false);
+
+            if (valeur.equalsIgnoreCase("E")
+                    || valeur.equalsIgnoreCase("Examen")
+                    || semaine == SEMAINE_EXAMEN_S1
+                    || semaine == SEMAINE_EXAMEN_S2) {
+
+                planification.setTypeSemaine(TypeSemaine.EXAMEN);
+                planification.setDescription("Examen de fin de semestre");
+            }
+
+            else if (valeur.equalsIgnoreCase("V")
+                    || valeur.equalsIgnoreCase("Vacance")) {
+
+                planification.setTypeSemaine(TypeSemaine.VACANCE);
+                planification.setDescription("Vacances");
+            }
+
+            else if (valeur.equalsIgnoreCase("Projet")
+                    || semaine == SEMAINE_PROJET) {
+
+                planification.setTypeSemaine(TypeSemaine.PROJET);
+                planification.setDescription("Projet Fin de formation");
+            }
+
+            else if (estNombre || valeur.equalsIgnoreCase("P")) {
+
+                planification.setTypeSemaine(TypeSemaine.COURS);
+
+                if (estNombre) {
+
+                    int heures = Integer.parseInt(valeur);
+
+                    planification.setNbHeures(heures);
+
+                    heuresCumulees += heures;
+                    lastControle=semaine;
+
+                    if (heuresCumulees >= heuresParControle) {
+                        heuresCumulees = 0;
+                        planification.setTypeSemaine(TypeSemaine.CONTROLE);
+                    }
+
+                } else {
+
+                    planification.setNbHeures(HEURES_PAR_DEFAUT);
+                }
+
+                if (semaine < LIMITE_SEMESTRE_1) {
+                    semestre1 = true;
+                } else {
+                    semestre2 = true;
+                }
+            }
+
+            planifications.add(planification);
+        }
+        planifications.get(lastControle).setTypeSemaine(TypeSemaine.CONTROLE);
+
+        planificationRepository.saveAll(planifications);
+
+        matiere.setSemistre1(semestre1);
+        matiere.setSemistre2(semestre2);
+        matiere.setPlanifications(planifications);
+    }
+    private AnneeAcademique findOrCreateAnneeAcademique(Sheet sheet, Map<String, AnneeAcademique> anneeCache) {
         Pattern pattern = Pattern.compile("\\d{4}-\\d{4}");
         DataFormatter formatter = new DataFormatter();
         AnneeAcademique anneeAcademique = null; // Initialisation propre
-
         for (Row row : sheet) {
             for (Cell cell : row) {
                 String value = formatter.formatCellValue(cell);
                 Matcher matcher = pattern.matcher(value);
                 if (matcher.find()) {
-                    anneeAcademique = anneeAcademiqueRepository.findByLibelle(matcher.group());
+                    String libelle = matcher.group();
+                    // Recherche dans le cache
+                    anneeAcademique = anneeCache.get(libelle);
 
-                    if(anneeAcademique == null){
-                        int year = Integer.parseInt(matcher.group().split("-")[0]);
-                        LocalDate dateDebut = extractDate(year);
-                        LocalDate dateFin = dateDebut.plusWeeks(46);
-                        anneeAcademique = new AnneeAcademique();
-                        anneeAcademique.setLibelle(matcher.group());
-                        anneeAcademique.setDateDebut(dateDebut);
-                        anneeAcademique.setDateFin(dateFin);
-                        anneeAcademique = anneeAcademiqueRepository.save(anneeAcademique);
+                    if (anneeAcademique != null) {
+                        return anneeAcademique;
                     }
 
-                    // Création de la filière
-                    String fealire = findFiliere(sheet);
-                    String classe = findClasse(sheet);
+                    // Recherche en base
+                    anneeAcademique = anneeAcademiqueRepository.findByLibelle(libelle);
 
-                    if(fealire != null){
-                        List<Filiere> filiereList = anneeAcademique.getFiliereList();
-                        Classe nouvellClasse1 = null;
-                        Filiere nouvellFilaire = null;
+                    if (anneeAcademique == null) {
 
-                        for(Filiere fil : filiereList){
-                            if(fil.getNom() != null && fil.getNom().equals(fealire)){
-                                nouvellFilaire = fil;
-                                for (Classe cl : nouvellFilaire.getClasses()){
-                                    if(cl.getNom().equals(classe)){
-                                        nouvellClasse1 = cl;
-                                        break;
-                                    }
-                                }
-                            }
-                        }
+                        int year = Integer.parseInt(libelle.substring(0, 4));
 
-                        if(nouvellFilaire == null) {
-                            nouvellFilaire = new Filiere();
-                            nouvellFilaire.setNom(fealire);
-                            nouvellFilaire.setDescription(fealire);
-                            nouvellFilaire.setAnneeAcademique(anneeAcademique);
-                            nouvellFilaire = filiereRepository.save(nouvellFilaire);
-                            anneeAcademique.getFiliereList().add(nouvellFilaire);
-                            anneeAcademique = anneeAcademiqueRepository.save(anneeAcademique);
-                        }
+                        LocalDate dateDebut = extractDate(year);
 
-                        if(nouvellClasse1 == null){
-                            nouvellClasse1 = new Classe();
-                            nouvellClasse1.setNiveau(classe);
-                            nouvellClasse1.setNom(classe);
-                            nouvellClasse1.setFiliere(nouvellFilaire);
-                            nouvellClasse1 = classeRepository.save(nouvellClasse1);
-                            nouvellFilaire.getClasses().add(nouvellClasse1);
-                            nouvellClasse1 = classeRepository.save(nouvellClasse1);
-                        }
+                        anneeAcademique = new AnneeAcademique();
+                        anneeAcademique.setLibelle(libelle);
+                        anneeAcademique.setDateDebut(dateDebut);
+                        anneeAcademique.setDateFin(dateDebut.plusWeeks(46));
 
-                        // CORRECTION : On a supprimé la liste complexe 'vacones'
-
-                        for(Row com : sheet) {
-                            String matiere = findMatiere(com);
-                            String professeur = findProfesseur(com);
-                            Integer vhg = findVhg(com);
-                            Professeur professeur1=professeurRepository.findByNom(professeur);
-
-                            if(matiere != null && professeur != null && vhg != null) {
-                                // Création de la matière
-                                Matiere matiere1 = matiereRepository.save(new Matiere());
-                                matiere1.setVhg(vhg);
-                                matiere1.setVHGRealise(0);
-                                matiere1.setNom(matiere);
-                                if(vhg<32){
-                                    matiere1.setNombreControle(1);
-                                }else{
-                                    matiere1.setNombreControle(Math.min(vhg / 32,4));
-                                }
-                                matiere1.setClasse(nouvellClasse1);
-                                matiere1 = matiereRepository.save(matiere1);
-                                nouvellClasse1.getMatieres().add(matiere1);
-                                nouvellClasse1 = classeRepository.save(nouvellClasse1);
-
-                                // Création du professeur
-                                if(professeur1==null){
-                                    professeur1 = new Professeur();
-                                    professeur1.setNom(professeur);
-                                    professeur1 = professeurRepository.save(professeur1);
-                                }
-
-                                // Création de l'affectation
-                                Affectation affectation = new Affectation();
-                                affectation.setMatiere(matiere1);
-                                affectation.setProfesseur(professeur1);
-                                // On garde ton code original ici, attention au type (String ou LocalDate)
-                                // affectation.setDateAffectation(anneeAcademique.getLibelle()); 
-                                affectation = affectationRepository.save(affectation);
-                                professeur1.getAffectations().add(affectation);
-                                professeur1 = professeurRepository.save(professeur1);
-                                matiere1.getAffectations().add(affectation);
-                                matiere1 = matiereRepository.save(matiere1);
-
-                                // Création des séances
-                                List<Planification> planificationList = new ArrayList<>();
-                                List<ExtractionDesance> extractionDesanceList = extractSeances(com);
-                                int seanceS1null = 0, seanceS2null = 0;
-                                Long id_conttrole = -1L;
-                                
-                                int nbSemaines = extractionDesanceList.size();
-                                int numbreHour=vhg/matiere1.getNombreControle();
-                                int hourActule=0;
-
-                                for(int i = 0; i < nbSemaines; i++) {
-                                    Planification planification = new Planification();
-                                    
-                                    // CORRECTION 1 : i au lieu de i+1 pour annuler le décalage de la date de rentrée
-                                    planification.setDate(anneeAcademique.getDateDebut().plusWeeks(i));
-                                    planification.setMatiere(matiere1);
-                                    planification.setSeanceRealise(false);
-
-                                    String valeurCellule = extractionDesanceList.get(i).getValeur().trim();
-
-                                    // EXAMENS
-                                    if (valeurCellule.equalsIgnoreCase("E") || valeurCellule.equalsIgnoreCase("Examen") || i == 24 || i == 45) {
-                                        planification.setTypeSemaine(TypeSemaine.EXAMEN);
-                                        planification.setDescription("Examen de fin de semestre");
-                                        planification = planificationRepository.save(planification);
-                                        planificationList.add(planification);
-                                        continue;
-                                    }
-
-                                    // CORRECTION 2 : Détection des Vacances par le contenu de la cellule
-                                    if(valeurCellule.equalsIgnoreCase("Vacance") || valeurCellule.equalsIgnoreCase("V")) {
-                                        planification.setTypeSemaine(TypeSemaine.VACANCE);
-                                        planification.setDescription("Vacances");
-                                        planification = planificationRepository.save(planification);
-                                        planificationList.add(planification);
-                                        continue;
-                                    }
-
-                                    // PROJET
-                                    if(valeurCellule.equalsIgnoreCase("Projet") || i == 46){
-                                        planification.setTypeSemaine(TypeSemaine.PROJET);
-                                        planification.setDescription("Projet Fin de formation");
-                                        planification = planificationRepository.save(planification);
-                                        planificationList.add(planification);
-                                        continue;
-                                    }
-
-                                    // COURS
-                                    if(isInteger(valeurCellule) || valeurCellule.equalsIgnoreCase("P")){
-                                        planification.setTypeSemaine(TypeSemaine.COURS);
-                                        if(isInteger(valeurCellule)) {
-                                            planification.setNbHeures(Integer.parseInt(valeurCellule));
-                                            hourActule+=Integer.parseInt(valeurCellule);
-                                            planification = planificationRepository.save(planification);
-                                            if(hourActule>=numbreHour){
-                                                hourActule=0;
-
-                                                controlSeance(planification.getId());
-                                            }
-                                            id_conttrole = planification.getId();
-
-                                        } else {
-                                            planification.setNbHeures(3); // Heures par défaut si "P"
-                                        }
-                                        
-                                        if(i < 25){
-                                            seanceS1null++;
-                                        } else {
-                                            seanceS2null++;
-                                        }
-
-                                        planification = planificationRepository.save(planification);
-                                        planificationList.add(planification);
-                                        continue;
-                                    }
-
-
-                                    // SEMAINE VIDE (Ignorée par Excel)
-                                    planification = planificationRepository.save(planification);
-                                    planificationList.add(planification);
-
-                                }
-                                if(id_conttrole!=-1L){
-                                    controlSeance(id_conttrole);
-                                }
-
-
-                                matiere1.setSemistre1(seanceS1null > 0);
-                                matiere1.setSemistre2(seanceS2null > 0);
-
-                                matiere1.setPlanifications(planificationList);
-                                matiereRepository.save(matiere1);
-                            }
-                        }
-                        return anneeAcademiqueRepository.save(anneeAcademique);
+                        anneeAcademique = anneeAcademiqueRepository.save(anneeAcademique);
+                        anneeCache.put(libelle, anneeAcademique);
+                        return anneeAcademique;
                     }
                 }
             }
         }
         return null;
+}
+    private Filiere findOrCreateFiliere(String nom, AnneeAcademique anneeAcademique, Map<String, Filiere> filiereCache) {
+
+        if (nom == null || nom.isBlank()) {
+            return null;
+        }
+
+        String key = anneeAcademique.getId() + "_" + nom;
+
+        Filiere filiere = filiereCache.get(key);
+
+        if (filiere != null) {
+            return filiere;
+        }
+
+        filiere = anneeAcademique.getFiliereList()
+                .stream()
+                .filter(f -> nom.equals(f.getNom()))
+                .findFirst()
+                .orElse(null);
+
+        if (filiere == null) {
+
+            filiere = new Filiere();
+            filiere.setNom(nom);
+            filiere.setDescription(nom);
+            filiere.setAnneeAcademique(anneeAcademique);
+
+            filiere = filiereRepository.save(filiere);
+
+            anneeAcademique.getFiliereList().add(filiere);
+        }
+
+        filiereCache.put(key, filiere);
+
+        return filiere;
+    }
+    private Classe findOrCreateClasse(String nom, Filiere filiere, Map<String, Classe> classeCache) {
+
+        if (nom == null || nom.isBlank()) {
+            return null;
+        }
+
+        String key = filiere.getId() + "_" + nom;
+
+        Classe classe = classeCache.get(key);
+
+        if (classe != null) {
+            return classe;
+        }
+
+        classe = filiere.getClasses()
+                .stream()
+                .filter(c -> nom.equals(c.getNom()))
+                .findFirst()
+                .orElse(null);
+
+        if (classe == null) {
+
+            classe = new Classe();
+            classe.setNom(nom);
+            classe.setNiveau(nom);
+            classe.setFiliere(filiere);
+
+            classe = classeRepository.save(classe);
+
+            filiere.getClasses().add(classe);
+        }
+
+        classeCache.put(key, classe);
+
+        return classe;
     }
 
     public static boolean isInteger(String s) {
@@ -253,12 +354,6 @@ public class ExeclImportServiceImp implements ExcelImportService {
         } catch (NumberFormatException e) {
             return false;
         }
-    }
-
-    private void controlSeance(long id){
-        Planification planification = planificationRepository.findById(id).orElseThrow();
-        planification.setTypeSemaine(TypeSemaine.CONTROLE);
-        planificationRepository.save(planification); // CORRECTION : Il manquait le save() de la mise à jour !
     }
 
     private String findFiliere(Sheet sheet) {
@@ -324,19 +419,6 @@ public class ExeclImportServiceImp implements ExcelImportService {
         }
     }
 
-    private List<String> extractCellValues(Row row) {
-        DataFormatter formatter = new DataFormatter();
-        List<String> values = new ArrayList<>();
-        for (int i = 0; i < row.getLastCellNum(); i++) {
-            Cell cell = row.getCell(i);
-            if (cell == null) {
-                values.add("");
-                continue;
-            }
-            values.add(""+formatter.formatCellValue(cell).trim());
-        }
-        return values;
-    }
 
     private List<ExtractionDesance> extractSeances(Row row) {
         DataFormatter formatter = new DataFormatter();
@@ -355,9 +437,14 @@ public class ExeclImportServiceImp implements ExcelImportService {
     public void importExcel(MultipartFile [] files) throws IOException {
        for(MultipartFile file : files){
            Workbook workbook = WorkbookFactory.create(file.getInputStream());
+           // création de l'année acadimique
+           AnneeAcademique anneeAcademique=findOrCreateAnneeAcademique(workbook.getSheetAt(0),anneeCache);
+           // création de filiere
+           Filiere filiere=findOrCreateFiliere(findFiliere(workbook.getSheetAt(0)),anneeAcademique,filiereCache);
            for(Sheet sheet : workbook) {
-               findAcademicYear(sheet);
+               creatNouvelleAnneeAcadiqmique(anneeAcademique,sheet,filiere);
            }
        }
+
     }
 }

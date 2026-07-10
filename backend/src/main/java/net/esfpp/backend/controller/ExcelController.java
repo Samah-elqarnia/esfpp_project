@@ -23,7 +23,9 @@ public class ExcelController {
     )
     public ResponseEntity<String> importExcel(@Parameter(description = "Fichier Excel") @RequestPart("files") MultipartFile[] files)
             throws IOException {
+
         excelImportService.importExcel(files);
+
         return ResponseEntity.ok("Fichier reçu");
     }
 }
