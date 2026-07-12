@@ -152,8 +152,7 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
 
         List<Affectation> anciennesAffectations = affectationRepository.findAll();
 
-        for (Affectation ancienne :
-                anciennesAffectations) {
+        for (Affectation ancienne : anciennesAffectations) {
 
             if (!matiereMap.containsKey(ancienne.getMatiere().getId()))
                 continue;
@@ -218,7 +217,7 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
 
         AnneeAcademique a = anneeAcademiqueRepository.findById(id).orElseThrow();
         anneeAcademiqueRepository.delete(a);
-        if(a.isActive() && anneeAcademiqueRepository.findTopByOrderByIdDesc()!=null){
+        if(anneeAcademiqueRepository.findAll().size()>0 && a.isActive()){
             a=anneeAcademiqueRepository.findTopByOrderByIdDesc().orElseThrow();
             a.setActive(true);
             anneeAcademiqueRepository.save(a);

@@ -60,10 +60,10 @@ public class Matiere {
     @OneToMany(mappedBy = "matiere", cascade = CascadeType.REMOVE)
     private List<Planification> planifications= new ArrayList<>();
 
-    @OneToMany(mappedBy = "matiere", cascade = CascadeType.ALL,
+    @OneToMany(mappedBy = "matiere", cascade = CascadeType.REMOVE,
             orphanRemoval = true)
     @JsonIgnore
 
-    private List<Affectation> affectations= new ArrayList<>();
+    private List<Affectation> affectations = new ArrayList<>();
 }
 

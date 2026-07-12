@@ -28,7 +28,7 @@ public class Filiere {
     private LocalDateTime createdAt;
     @UpdateTimestamp
     private LocalDateTime updatedAt;
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.REMOVE)
     @JsonIgnore
     private AnneeAcademique anneeAcademique;
 
