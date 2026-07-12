@@ -497,8 +497,8 @@ export default function Dashboard() {
   const examAlerts    = useMemo(() => alerts.filter((a) => a.type === "danger"),  [alerts]);
   const controleAlerts = useMemo(() => alerts.filter((a) => a.type === "warning"), [alerts]);
 
-  // Compute virtual alerts for cours this week
-  const coursThisWeekAlerts = useMemo(() => {
+  // Compute virtual alerts for evaluations (controls/exams) this week
+  const evaluationsThisWeekAlerts = useMemo(() => {
     const now = new Date();
     const dayOfWeek = now.getDay() === 0 ? 6 : now.getDay() - 1; // Mon=0
     const weekStart = new Date(now);
@@ -511,17 +511,18 @@ export default function Dashboard() {
     const list = [];
     filteredMatieres.forEach((m) => {
       Object.entries(m.weekData || {}).forEach(([weekKey, data]) => {
-        if (data.type === "COURS" && data.date) {
+        if ((data.type === "CONTROLE" || data.type === "EXAMEN") && data.date) {
           const d = new Date(data.date);
           if (d >= weekStart && d <= weekEnd) {
             const formattedDate = d.toLocaleDateString('fr-FR');
+            const isExam = data.type === "EXAMEN";
             list.push({
-              id: `cours-${m.id || m.nomMatiere || Math.random()}-${weekKey}`,
+              id: `eval-${m.id || m.nomMatiere || Math.random()}-${weekKey}`,
               type: "success",
-              title: "Cours planifié",
+              title: isExam ? "Examen cette semaine" : "Contrôle cette semaine",
               matiereName: m.nomMatiere || m.nom || "",
               date: formattedDate,
-              message: `Cours prévu le ${formattedDate}`,
+              message: `${isExam ? 'Examen' : 'Contrôle'} prévu le ${formattedDate}`,
             });
           }
         }
@@ -530,18 +531,18 @@ export default function Dashboard() {
     return list;
   }, [filteredMatieres]);
 
-  const coursThisWeek = coursThisWeekAlerts.length;
+  const evalsThisWeek = evaluationsThisWeekAlerts.length;
 
   const totalNotifsCount = useMemo(() => {
-    return examAlerts.length + controleAlerts.length + coursThisWeek;
-  }, [examAlerts.length, controleAlerts.length, coursThisWeek]);
+    return examAlerts.length + controleAlerts.length + evalsThisWeek;
+  }, [examAlerts.length, controleAlerts.length, evalsThisWeek]);
 
   const displayedAlerts = useMemo(() => {
     if (selectedNotifCategory === "danger") return examAlerts;
     if (selectedNotifCategory === "warning") return controleAlerts;
-    if (selectedNotifCategory === "success") return coursThisWeekAlerts;
+    if (selectedNotifCategory === "success") return evaluationsThisWeekAlerts;
     return [...examAlerts, ...controleAlerts];
-  }, [selectedNotifCategory, examAlerts, controleAlerts, coursThisWeekAlerts]);
+  }, [selectedNotifCategory, examAlerts, controleAlerts, evaluationsThisWeekAlerts]);
 
   // Sync alert count to the header bell badge via context
   useEffect(() => {
@@ -843,7 +844,7 @@ export default function Dashboard() {
                   <div className="notif-stat-icon">📋</div>
                   <div className="notif-stat-body">
                     <span className="notif-stat-count">{controleAlerts.length}</span>
-                    <span className="notif-stat-label">Contrôles cette semaine</span>
+                    <span className="notif-stat-label">Contrôles en retard</span>
                   </div>
                   <span className="notif-stat-arrow">›</span>
                 </div>
@@ -854,10 +855,10 @@ export default function Dashboard() {
                   tabIndex={0}
                   onKeyDown={(e) => e.key === 'Enter' && setSelectedNotifCategory(selectedNotifCategory === 'success' ? null : 'success')}
                 >
-                  <div className="notif-stat-icon">ℹ️</div>
+                  <div className="notif-stat-icon">📝</div>
                   <div className="notif-stat-body">
-                    <span className="notif-stat-count">{coursThisWeek}</span>
-                    <span className="notif-stat-label">Cours cette semaine</span>
+                    <span className="notif-stat-count">{evalsThisWeek}</span>
+                    <span className="notif-stat-label">Contrôles et examens cette semaine</span>
                   </div>
                   <span className="notif-stat-arrow">›</span>
                 </div>
@@ -867,8 +868,8 @@ export default function Dashboard() {
               <div className="notif-list-section">
                 <div className="notif-list-title">
                   {selectedNotifCategory === 'danger' && "Examens en retard"}
-                  {selectedNotifCategory === 'warning' && "Contrôles cette semaine"}
-                  {selectedNotifCategory === 'success' && "Cours cette semaine"}
+                  {selectedNotifCategory === 'warning' && "Contrôles en retard"}
+                  {selectedNotifCategory === 'success' && "Contrôles et examens cette semaine"}
                   {!selectedNotifCategory && "Dernières notifications"}
                 </div>
                 <div className="notif-list">
