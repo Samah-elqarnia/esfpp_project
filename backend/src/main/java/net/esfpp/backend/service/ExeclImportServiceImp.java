@@ -52,15 +52,7 @@ public class ExeclImportServiceImp implements ExcelImportService {
         ).with(TemporalAdjusters.firstInMonth(DayOfWeek.MONDAY));
     }
 
-    private AnneeAcademique creatNouvelleAnneeAcadiqmique(AnneeAcademique anneeAcademique,Sheet sheet,Filiere filiere) {
-
-        // Création d'une map de professure
-        Map<String, Professeur> professeurCache = professeurRepository.findAll()
-                .stream()
-                .collect(Collectors.toMap(
-                        Professeur::getNom,
-                        Function.identity()
-                ));
+    private AnneeAcademique creatNouvelleAnneeAcadiqmique(AnneeAcademique anneeAcademique,Sheet sheet,Filiere filiere,Map<String, Professeur> professeurCache) {
         // création de classe
         String nomClasse = findClasse(sheet);
         Classe nouvellClasse1 = findOrCreateClasse(nomClasse,filiere,classeCache);
@@ -246,11 +238,9 @@ public class ExeclImportServiceImp implements ExcelImportService {
                     String libelle = matcher.group();
                     // Recherche dans le cache
                     anneeAcademique = anneeCache.get(libelle);
-
                     if (anneeAcademique != null) {
                         return anneeAcademique;
                     }
-
                     // Recherche en base
                     anneeAcademique = anneeAcademiqueRepository.findByLibelle(libelle);
 
@@ -435,14 +425,22 @@ public class ExeclImportServiceImp implements ExcelImportService {
 
     @Override
     public void importExcel(MultipartFile [] files) throws IOException {
+        // Création d'une map de professure
+        Map<String, Professeur> professeurCache = professeurRepository.findAll()
+                .stream()
+                .collect(Collectors.toMap(
+                        Professeur::getNom,
+                        Function.identity()
+                ));
        for(MultipartFile file : files){
            Workbook workbook = WorkbookFactory.create(file.getInputStream());
+           Sheet firstSheet = workbook.getSheetAt(0);
            // création de l'année acadimique
-           AnneeAcademique anneeAcademique=findOrCreateAnneeAcademique(workbook.getSheetAt(0),anneeCache);
+           AnneeAcademique anneeAcademique=findOrCreateAnneeAcademique(firstSheet,anneeCache);
            // création de filiere
-           Filiere filiere=findOrCreateFiliere(findFiliere(workbook.getSheetAt(0)),anneeAcademique,filiereCache);
+           Filiere filiere=findOrCreateFiliere(findFiliere(firstSheet),anneeAcademique,filiereCache);
            for(Sheet sheet : workbook) {
-               creatNouvelleAnneeAcadiqmique(anneeAcademique,sheet,filiere);
+               creatNouvelleAnneeAcadiqmique(anneeAcademique,sheet,filiere,professeurCache);
            }
        }
 

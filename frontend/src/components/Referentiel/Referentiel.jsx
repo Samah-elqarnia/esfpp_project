@@ -59,28 +59,13 @@ export default function Referentiel() {
       fileInputRef.current.click();
     }
   };
+  // API annee acadimique 
   function getAcademicYearId() {
     const now = new Date();
     const isAfterSecondWeekOfSeptember =
       now.getMonth() > 8 || (now.getMonth() === 8 && now.getDate() >= 1);
     const year = isAfterSecondWeekOfSeptember ? now.getFullYear() : now.getFullYear() - 1;
     return `${year}-${year + 1}`;
-  }
-  const getFilieres = async () => {
-    try {
-      console.log(getAcademicYearId())
-      const response = await api.get("filieres", {
-        params: {
-          annee: getAcademicYearId()
-        }
-      }
-        
-      );
-      console.log(response.data)
-      setFilieres(response.data);
-    } catch (error) {
-      console.error("Erreur lors du chargement des filières :", error);
-    }
   };
   const getAnneAcadimique = async () => {
     try {
@@ -91,13 +76,18 @@ export default function Referentiel() {
       console.error("Erreur lors du chargement des filières :", error);
     }
   };
-  const getProfessur = async () => {
+  const deleteAnneeAcadimique = async (id) => {
+
     try {
 
-      const response = await api.get("dashboard/professeurs/charges-horaires");
-      setProfessur(response.data);
+      await api.delete(`AnneeAcadimique/${id}`);
+
+      getAnneAcadimique();
+
     } catch (error) {
-      console.error("Erreur lors du chargement des filières :", error);
+      alert("Erreur lors de la suppression.");
+    } finally {
+      setShowDeletePopup(false)
     }
   };
   const creerNouvelleAnnee = async () => {
@@ -115,7 +105,7 @@ export default function Referentiel() {
 
     } catch (error) {
 
-      alert("Erreur lors de la création."+error);
+      alert("Erreur lors de la création." + error);
 
     } finally {
 
@@ -124,35 +114,20 @@ export default function Referentiel() {
     }
 
   };
-  useEffect(() => {
-    getFilieres();
-  }, []);
-  useEffect(() => {
-    getAnneAcadimique();
-  }, []);
-  useEffect(() => {
-    getProfessur();
-  }, []);
-  const openDeleteModal = (filiere) => {
-    setSelectedFiliere(filiere);
-    setShowDeleteModal(true);
-  };
-  const closeDeleteModal = () => {
-    setShowDeleteModal(false);
-    setSelectedFiliere(null);
-  };
-  const deleteAnneeAcadimique = async (id) => {
-  
+  useEffect(() => { getAnneAcadimique() }, []);
+  // API filiere
+  const getFilieres = async () => {
     try {
-
-      await api.delete(`AnneeAcadimique/${id}` );
-
-      getAnneAcadimique();
-
+      console.log(getAcademicYearId())
+      const response = await api.get("filieres", {
+        params: {
+          annee: getAcademicYearId()
+        }
+      }
+      );
+      setFilieres(response.data);
     } catch (error) {
-      alert("Erreur lors de la suppression.");
-    }finally{
-      setShowDeletePopup(false)
+      console.error("Erreur lors du chargement des filières :", error);
     }
   };
   const deleteFiliere = async (id) => {
@@ -172,55 +147,9 @@ export default function Referentiel() {
       setShowDeletePopup(false)
     }
   };
-  const deleteProfesseur = async (id) => {
-    try {
-      await api.delete(`professeurs/${id}`);
-
-      closeDeleteModal();
-
-      getProfessur();
-
-    } catch (error) {
-      alert("Erreur lors de la suppression.");
-    } finally {
-      setShowDeletePopup(false)
-    }
-  };
-  const ajouterProfesseur = async () => {
-
-    if (nomProf.trim() === "") {
-
-      alert("Veuillez saisir le nom complet.");
-
-      return;
-    }
-
-    try {
-
-      await api.post("professeurs", {
-
-        nom: nomProf,
-
-      });
-
-      await getProfessur();
-
-      setNomProf("");
-
-  
-
-    } catch (error) {
-
-      alert("Erreur lors de l'ajout." );
-
-    }finally{
-      setShowAddProfPopup(false);
-    }
-
-  };
   const updateFiliere = async () => {
 
-    if (valueElementUpdate.nom=== "") {
+    if (valueElementUpdate.nom === "") {
 
       return;
     }
@@ -238,8 +167,8 @@ export default function Referentiel() {
       setValueElementUpdate(prev => ({
         ...prev,
         nom: "",
-        id:null,
-        type:""
+        id: null,
+        type: ""
       }));
 
     } catch (error) {
@@ -250,63 +179,6 @@ export default function Referentiel() {
       setShowUpdateElement(false);
     }
 
-  };
-  const updateProfessure = async () => {
-
-    if (valueElementUpdate.nom === "") {
-
-      return;
-    }
-
-    try {
-      await api.put(`professeurs/${valueElementUpdate.id}`, {
-
-        nom: valueElementUpdate.nom,
-
-      });
-
-      await getProfessur();
-
-      setValueElementUpdate(prev => ({
-        ...prev,
-        nom: "",
-        id: null,
-        type: ""
-      }));
-
-    } catch (error) {
-
-      alert("Erreur lors de l'ajout."+error);
-
-    } finally {
-      setShowUpdateElement(false);
-    }
-
-  };
-
-
-  const parseExcelRow = (row) => {
-    const normalize = (value) => String(value ?? '').trim();
-    return {
-      filiere: normalize(row['Filière'] ?? row['Filiere'] ?? row['Filiere / Nom'] ?? row['Niveau'] ?? ''),
-      niveau: normalize(row['Niveau'] ?? row['Level'] ?? ''),
-      promotion: normalize(row['Promotion'] ?? row['Classe'] ?? ''),
-      matiere: normalize(row['Matière'] ?? row['Matiere'] ?? row['Subject'] ?? ''),
-      volume: normalize(row['Volume horaire'] ?? row['Volume_horaire'] ?? row['VH'] ?? '0')
-    };
-  };
-  
-
-  const handleFileChange = async (event) => {
-    const files = event.target.files;
-
-    if (!files || files.length === 0) {
-      return;
-    }
-
-    await uploadFiles(files);
-
-    event.target.value = "";
   };
   const uploadFiles = async (files) => {
 
@@ -347,6 +219,138 @@ export default function Referentiel() {
 
     }
   };
+  useEffect(() => { getFilieres() }, []);
+  // API professeur
+  const deleteProfesseur = async (id) => {
+    try {
+      await api.delete(`professeurs/${id}`);
+
+      closeDeleteModal();
+
+      getProfessur();
+
+    } catch (error) {
+      alert("Erreur lors de la suppression.");
+    } finally {
+      setShowDeletePopup(false)
+    }
+  };
+  const ajouterProfesseur = async () => {
+
+    if (nomProf.trim() === "") {
+
+      alert("Veuillez saisir le nom complet.");
+
+      return;
+    }
+
+    try {
+
+      await api.post("professeurs", {
+
+        nom: nomProf,
+
+      });
+
+      await getProfessur();
+
+      setNomProf("");
+
+
+
+    } catch (error) {
+
+      alert("Erreur lors de l'ajout.");
+
+    } finally {
+      setShowAddProfPopup(false);
+    }
+
+  };
+  const getProfessur = async () => {
+    try {
+
+      const response = await api.get("dashboard/professeurs/charges-horaires");
+      setProfessur(response.data);
+    } catch (error) {
+      console.error("Erreur lors du chargement des filières :", error);
+    }
+  };
+  const updateProfessure = async () => {
+
+    if (valueElementUpdate.nom === "") {
+
+      return;
+    }
+
+    try {
+      await api.put(`professeurs/${valueElementUpdate.id}`, {
+
+        nom: valueElementUpdate.nom,
+
+      });
+
+      await getProfessur();
+
+      setValueElementUpdate(prev => ({
+        ...prev,
+        nom: "",
+        id: null,
+        type: ""
+      }));
+
+    } catch (error) {
+
+      alert("Erreur lors de l'ajout." + error);
+
+    } finally {
+      setShowUpdateElement(false);
+    }
+
+  };
+  useEffect(() => { getProfessur() }, []);
+
+
+ 
+
+
+
+
+  const openDeleteModal = (filiere) => {
+    setSelectedFiliere(filiere);
+    setShowDeleteModal(true);
+  };
+  const closeDeleteModal = () => {
+    setShowDeleteModal(false);
+    setSelectedFiliere(null);
+  };
+ 
+
+
+  const parseExcelRow = (row) => {
+    const normalize = (value) => String(value ?? '').trim();
+    return {
+      filiere: normalize(row['Filière'] ?? row['Filiere'] ?? row['Filiere / Nom'] ?? row['Niveau'] ?? ''),
+      niveau: normalize(row['Niveau'] ?? row['Level'] ?? ''),
+      promotion: normalize(row['Promotion'] ?? row['Classe'] ?? ''),
+      matiere: normalize(row['Matière'] ?? row['Matiere'] ?? row['Subject'] ?? ''),
+      volume: normalize(row['Volume horaire'] ?? row['Volume_horaire'] ?? row['VH'] ?? '0')
+    };
+  };
+  
+
+  const handleFileChange = async (event) => {
+    const files = event.target.files;
+
+    if (!files || files.length === 0) {
+      return;
+    }
+
+    await uploadFiles(files);
+
+    event.target.value = "";
+  };
+
   const openDeletePopup = (type, id, name) => {
 
     setDeleteType(type);

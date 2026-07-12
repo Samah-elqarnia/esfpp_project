@@ -218,7 +218,7 @@ public class AnneeAcadServiceImp implements AnneeAcadService{
 
         AnneeAcademique a = anneeAcademiqueRepository.findById(id).orElseThrow();
         anneeAcademiqueRepository.delete(a);
-        if(a.isActive()){
+        if(a.isActive() && anneeAcademiqueRepository.findTopByOrderByIdDesc()!=null){
             a=anneeAcademiqueRepository.findTopByOrderByIdDesc().orElseThrow();
             a.setActive(true);
             anneeAcademiqueRepository.save(a);
