@@ -4,6 +4,8 @@ import { semestres } from "../../utils/constants";
 import exportToPDF from "../../utils/exportToPDF";
 import { getWeekMondays } from "../../utils/weekUtils";
 import DashboardFilters from "./DashboardFilters";
+import FiliereStatusPanel from "./FiliereStatusPanel";
+import TeacherLogigrams from "./TeacherLogigrams";
 import { useAlerts } from "../../context/AlertsContext";
 import "./Dashboard.css";
 import {
@@ -181,6 +183,7 @@ export default function Dashboard() {
   const [editingMatiereId, setEditingMatiereId] = useState(null);
   const [allProfesseurs, setAllProfesseurs] = useState([]);
   const planningRef = useRef(null);
+  const [showTeacherLogigrams, setShowTeacherLogigrams] = useState(false);
   const { setAlertCount, alertsOpen, setAlertsOpen } = useAlerts();
 
   // ── Derived lists ──────────────────────────────────────────────────────────
@@ -494,7 +497,7 @@ export default function Dashboard() {
   // alerts = all alertesMetier (no dismiss — they clear only when status changes in backend)
   const alerts = alertesMetier;
 
-  const examAlerts    = useMemo(() => alerts.filter((a) => a.type === "danger"),  [alerts]);
+  const examAlerts = useMemo(() => alerts.filter((a) => a.type === "danger"), [alerts]);
   const controleAlerts = useMemo(() => alerts.filter((a) => a.type === "warning"), [alerts]);
 
   // Compute virtual alerts for evaluations (controls/exams) this week
@@ -770,6 +773,14 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard-container">
+      <FiliereStatusPanel
+        selectedAcademicYear={getBackendAcademicYearId(selectedAcademicYear)}
+        onFiliereClick={(filiereId) => {
+          setSelectedFiliere(String(filiereId));
+          setSelectedPromotion("");
+        }}
+      />
+
       <DashboardFilters
         selectedFiliere={selectedFiliere}
         setSelectedFiliere={(value) => handleFilterChange({ filiereId: value, promotionId: "" })}
@@ -791,6 +802,12 @@ export default function Dashboard() {
 
       <div className="filter-actions">
         <button
+          className="btn-teacher-logigrams"
+          onClick={() => setShowTeacherLogigrams(true)}
+        >
+          📋 Logigrams Enseignant
+        </button>
+        <button
           className="btn-danger"
           onClick={handleExportPlanning}
           disabled={!filteredMatieres.length || loading}
@@ -798,6 +815,14 @@ export default function Dashboard() {
           Exporter PDF
         </button>
       </div>
+
+      {showTeacherLogigrams && (
+        <TeacherLogigrams
+          selectedAcademicYear={selectedAcademicYear}
+          availableAnneesAcademiques={availableAnneesAcademiques}
+          onClose={() => setShowTeacherLogigrams(false)}
+        />
+      )}
 
       {/* ── Notification Panel ───────────────────────────────────────── */}
       {totalNotifsCount > 0 && (
@@ -841,7 +866,7 @@ export default function Dashboard() {
                   tabIndex={0}
                   onKeyDown={(e) => e.key === 'Enter' && setSelectedNotifCategory(selectedNotifCategory === 'warning' ? null : 'warning')}
                 >
-                  <div className="notif-stat-icon">📋</div>
+                  {/* <div className="notif-stat-icon">📋</div> */}
                   <div className="notif-stat-body">
                     <span className="notif-stat-count">{controleAlerts.length}</span>
                     <span className="notif-stat-label">Contrôles en retard</span>

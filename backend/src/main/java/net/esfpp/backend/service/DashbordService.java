@@ -1,9 +1,6 @@
 package net.esfpp.backend.service;
 
-import net.esfpp.backend.dto.AlerteDTO;
-import net.esfpp.backend.dto.ChargeHoraireProfesseurDTO;
-import net.esfpp.backend.dto.DashboardDetailsDTO;
-import net.esfpp.backend.dto.MatiereDetailDTO;
+import net.esfpp.backend.dto.*;
 
 import java.util.List;
 
@@ -20,4 +17,9 @@ public interface DashbordService {
         // Module 4 : Charge Horaire Globale par Professeur
         List<ChargeHoraireProfesseurDTO> getChargeHoraireGlobale();
 
+        // Module 5 : Logigrams d'un enseignant sur toutes les filières
+        TeacherLogigramDTO getTeacherLogigrams(Long professeurId, Long anneeId);
+
+        // Module 6 : Statut des filières (examens/contrôles en retard + cette semaine)
+        List<FiliereStatusDTO> getFilieresStatus(Long anneeId);
 }

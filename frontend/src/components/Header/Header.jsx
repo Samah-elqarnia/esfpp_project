@@ -1,10 +1,6 @@
-import { Bell } from 'lucide-react';
-import { useAlerts } from '../../context/AlertsContext';
 import './Header.css';
 
 export default function Header({ title }) {
-  const { alertCount, alertsOpen, setAlertsOpen } = useAlerts();
-
   return (
     <header className="header">
       <div className="header-title">
@@ -14,18 +10,6 @@ export default function Header({ title }) {
         <div className="academic-year-badge">
           Année 2025-2026
         </div>
-        <button
-          className={`icon-button ${alertsOpen ? 'icon-button--active' : ''}`}
-          title={alertCount > 0 ? `${alertCount} notification(s) — cliquer pour ${alertsOpen ? 'fermer' : 'ouvrir'}` : 'Aucune notification'}
-          onClick={() => setAlertsOpen(!alertsOpen)}
-        >
-          <Bell size={20} />
-          {alertCount > 0 && (
-            <span className="notification-badge notification-badge--count">
-              {alertCount > 99 ? '99+' : alertCount}
-            </span>
-          )}
-        </button>
         <div className="user-profile">
           <div className="avatar">
             <img src="https://ui-avatars.com/api/?name=Directeur&background=1a6fb4&color=fff" alt="Avatar" />

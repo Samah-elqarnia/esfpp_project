@@ -1,10 +1,7 @@
 package net.esfpp.backend.controller;
 
 import lombok.RequiredArgsConstructor;
-import net.esfpp.backend.dto.AlerteDTO;
-import net.esfpp.backend.dto.ChargeHoraireProfesseurDTO;
-import net.esfpp.backend.dto.DashboardDetailsDTO;
-import net.esfpp.backend.dto.MatiereDetailDTO;
+import net.esfpp.backend.dto.*;
 import net.esfpp.backend.service.DashbordService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -49,5 +46,20 @@ public class DashboardController {
 
         return ResponseEntity.ok(dashboardService.getMatieresDataGrid(
                 filiereId, promotionId, semestreId, anneeId, professeurId));
+    }
+
+    // ── Module 5 : Logigrams d'un enseignant sur toutes les filières ──
+    @GetMapping("/teacher-logigrams")
+    public ResponseEntity<TeacherLogigramDTO> getTeacherLogigrams(
+            @RequestParam Long professeurId,
+            @RequestParam(required = false) Long anneeId) {
+        return ResponseEntity.ok(dashboardService.getTeacherLogigrams(professeurId, anneeId));
+    }
+
+    // ── Module 6 : Statut des filières ──
+    @GetMapping("/filieres-status")
+    public ResponseEntity<List<FiliereStatusDTO>> getFilieresStatus(
+            @RequestParam(required = false) Long anneeId) {
+        return ResponseEntity.ok(dashboardService.getFilieresStatus(anneeId));
     }
 }

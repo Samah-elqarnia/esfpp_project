@@ -713,3 +713,412 @@
   font-family: inherit;
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
 }
+
+/* ====================================================================
+   FILIÈRE STATUS PANEL
+   ==================================================================== */
+
+.filiere-status-panel {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 12px rgba(10, 22, 40, 0.06);
+  overflow: hidden;
+}
+
+.filiere-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.15s;
+  gap: 1rem;
+}
+
+.filiere-status-header:hover {
+  background-color: #f1f5f9;
+}
+
+.filiere-status-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.filiere-status-icon {
+  font-size: 1.1rem;
+}
+
+.filiere-status-badge-count {
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid #fecaca;
+}
+
+.filiere-status-summary-mini {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mini-badge {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.mini-badge--danger {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.mini-badge--warning {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.mini-badge--success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.filiere-status-chevron {
+  font-size: 0.75rem;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.filiere-status-body {
+  padding: 1rem 1.25rem;
+}
+
+.filiere-status-loading {
+  text-align: center;
+  color: #64748b;
+  padding: 1rem;
+  font-size: 0.88rem;
+}
+
+.filiere-status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.filiere-status-card {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #ffffff;
+}
+
+.filiere-status-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(10, 22, 40, 0.1);
+}
+
+.filiere-status-card.status-danger {
+  border-left: 4px solid #dc2626;
+  background: linear-gradient(135deg, #fff 60%, #fef2f2 100%);
+}
+
+.filiere-status-card.status-warning {
+  border-left: 4px solid #f59e0b;
+  background: linear-gradient(135deg, #fff 60%, #fffbeb 100%);
+}
+
+.filiere-status-card.status-success {
+  border-left: 4px solid #16a34a;
+  background: linear-gradient(135deg, #fff 60%, #f0fdf4 100%);
+}
+
+.filiere-status-card.status-ok {
+  border-left: 4px solid #94a3b8;
+  background: #fafbfc;
+}
+
+.filiere-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.filiere-card-icon {
+  font-size: 0.9rem;
+}
+
+.filiere-card-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.filiere-card-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filiere-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+}
+
+.filiere-stat-value {
+  font-weight: 700;
+  min-width: 1.2rem;
+}
+
+.filiere-stat-label {
+  color: #64748b;
+}
+
+.filiere-stat--danger .filiere-stat-value { color: #dc2626; }
+.filiere-stat--warning .filiere-stat-value { color: #d97706; }
+.filiere-stat--success .filiere-stat-value { color: #16a34a; }
+.filiere-stat--ok .filiere-stat-label { color: #94a3b8; font-style: italic; }
+
+/* ====================================================================
+   TEACHER LOGIGRAMS BUTTON
+   ==================================================================== */
+
+.filter-actions {
+  gap: 0.75rem;
+}
+
+.btn-teacher-logigrams {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-teacher-logigrams:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  transform: translateY(-1px);
+}
+
+/* ====================================================================
+   TEACHER LOGIGRAMS OVERLAY / PANEL
+   ==================================================================== */
+
+.teacher-logigrams-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.teacher-logigrams-panel {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 60px rgba(10, 22, 40, 0.2);
+  width: 100%;
+  max-width: 1600px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.teacher-logigrams-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #f8fafc, #ffffff);
+}
+
+.teacher-logigrams-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.teacher-logigrams-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.teacher-logigrams-close {
+  background: none;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.6rem;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.15s;
+}
+
+.teacher-logigrams-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.teacher-logigrams-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.teacher-logigrams-select {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 0.9rem;
+  font-family: inherit;
+  min-width: 250px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.teacher-logigrams-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+.btn-export-all {
+  padding: 0.45rem 1rem;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-export-all:hover {
+  background: linear-gradient(135deg, #15803d, #166534);
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+}
+
+.btn-export-all:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.teacher-logigrams-body {
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  flex: 1;
+}
+
+.teacher-logigrams-loading,
+.teacher-logigrams-empty {
+  text-align: center;
+  color: #64748b;
+  padding: 3rem 1rem;
+  font-size: 0.92rem;
+}
+
+.teacher-logigrams-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.teacher-filiere-section {
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  background: #fafbfc;
+}
+
+.teacher-filiere-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.teacher-filiere-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.teacher-filiere-count {
+  font-weight: 400;
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-left: 0.35rem;
+}
+
+.btn-export-single {
+  padding: 0.35rem 0.75rem;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.btn-export-single:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.td-classe {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.78rem;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.filiere-card-niveaux {
+  font-size: 0.76rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-left: 0.25rem;
+  background-color: #f1f5f9;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+}

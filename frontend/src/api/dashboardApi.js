@@ -96,4 +96,28 @@ export async function assignOrUpdateProfessor(matiereId, profId, anneeAffectatio
 }
 // 
 
+export async function getTeacherLogigrams(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(
+      ([, value]) => value !== null && value !== undefined && value !== "",
+    ),
+  );
+  const { data } = await api.get("/dashboard/teacher-logigrams", {
+    params: cleanParams,
+  });
+  return data;
+}
+
+export async function getFilieresStatus(params = {}) {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params).filter(
+      ([, value]) => value !== null && value !== undefined && value !== "",
+    ),
+  );
+  const { data } = await api.get("/dashboard/filieres-status", {
+    params: cleanParams,
+  });
+  return data;
+}
+
 export default api;
