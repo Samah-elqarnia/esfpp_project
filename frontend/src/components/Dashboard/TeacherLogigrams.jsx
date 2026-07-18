@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { getTeacherLogigrams, getProfesseurs } from "../../api/dashboardApi";
 import { getWeekMondays } from "../../utils/weekUtils";
-import exportToPDF from "../../utils/exportToPDF";
+import exportToPDF, { exportToPDFBlob } from "../../utils/exportToPDF";
+import JSZip from "jszip";
+import { saveAs } from "file-saver";
 
 // ── Helpers (reused from Dashboard) ──────────────────────────────────────────
 
@@ -71,6 +73,8 @@ export default function TeacherLogigrams({
   const [selectedProfId, setSelectedProfId] = useState("");
   const [logigramData, setLogigramData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportProgress, setExportProgress] = useState({ current: 0, total: 0 });
   const allTablesRef = useRef(null);
   const tableRefs = useRef({});
 
@@ -144,12 +148,40 @@ export default function TeacherLogigrams({
   };
 
   const handleExportAll = async () => {
-    if (!allTablesRef.current) return;
-    const filename = `logigrams_${logigramData?.nomProfesseur || "enseignant"}_toutes_filieres_${new Date().toISOString().slice(0, 10)}.pdf`;
-    await exportToPDF(allTablesRef.current, filename, {
-      enseignant: logigramData?.nomProfesseur,
-      filiere: "Toutes les filières",
-    });
+    if (!logigramData?.filieres?.length) return;
+    setExporting(true);
+    setExportProgress({ current: 0, total: logigramData.filieres.length });
+    try {
+      const zip = new JSZip();
+      const teacherName = logigramData?.nomProfesseur || "enseignant";
+      const dateStr = new Date().toISOString().slice(0, 10);
+
+      for (let i = 0; i < logigramData.filieres.length; i++) {
+        const filiere = logigramData.filieres[i];
+        const el = tableRefs.current[filiere.filiereId];
+        if (!el) continue;
+
+        setExportProgress({ current: i + 1, total: logigramData.filieres.length });
+
+        const pdfBlob = await exportToPDFBlob(el, {
+          enseignant: teacherName,
+          filiere: filiere.nomFiliere,
+        });
+
+        const safeName = filiere.nomFiliere.replace(/[^a-zA-Z0-9àâäéèêëïîôùûüÿçÀÂÄÉÈÊËÏÎÔÙÛÜŸÇ\s_-]/g, "").replace(/\s+/g, "_");
+        zip.file(`logigram_${safeName}_${dateStr}.pdf`, pdfBlob);
+      }
+
+      const zipBlob = await zip.generateAsync({ type: "blob" });
+      saveAs(zipBlob, `logigrams_${teacherName}_${dateStr}.zip`);
+      toast.success("Export ZIP terminé !");
+    } catch (err) {
+      console.error("Export all failed:", err);
+      toast.error("Erreur lors de l'export");
+    } finally {
+      setExporting(false);
+      setExportProgress({ current: 0, total: 0 });
+    }
   };
 
   // ── Compute global week types per filière ──
@@ -205,7 +237,7 @@ export default function TeacherLogigrams({
               <button
                 className="btn-export-all"
                 onClick={handleExportAll}
-                disabled={loading}
+                disabled={loading || exporting}
               >
                 📥 Exporter tous les PDF
               </button>
@@ -250,7 +282,7 @@ export default function TeacherLogigrams({
                         </span>
                       </h3>
                       <button
-                        className="btn-export-single"
+                        className="btn-export-single no-print"
                         onClick={() => handleExportSingle(filiere.filiereId, filiere.nomFiliere)}
                       >
                         📄 Exporter PDF
@@ -357,6 +389,25 @@ export default function TeacherLogigrams({
             </div>
           )}
         </div>
+
+        {/* Export loading overlay */}
+        {exporting && (
+          <div className="export-loading-overlay">
+            <div className="export-loading-card">
+              <div className="export-spinner" />
+              <p className="export-loading-title">Export en cours...</p>
+              <p className="export-loading-progress">
+                Génération PDF {exportProgress.current} / {exportProgress.total}
+              </p>
+              <div className="export-progress-bar">
+                <div
+                  className="export-progress-fill"
+                  style={{ width: `${exportProgress.total > 0 ? (exportProgress.current / exportProgress.total) * 100 : 0}%` }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
