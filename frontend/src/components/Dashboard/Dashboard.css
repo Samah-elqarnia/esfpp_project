@@ -54,6 +54,57 @@
   min-width: 160px;
 }
 
+/* ===== Dashboard Teacher Select (single filter) ===== */
+.dashboard-teacher-select {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--input-bg);
+  color: var(--table-cell-text);
+  outline: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  min-width: 280px;
+  transition: border-color 0.15s;
+}
+
+.dashboard-teacher-select:hover,
+.dashboard-teacher-select:focus {
+  border-color: var(--color-accent);
+}
+
+/* ===== Inline Teacher Logigrams ===== */
+.teacher-logigrams-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+}
+
+.teacher-logigrams-inline .teacher-logigrams-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.teacher-logigrams-inline .teacher-logigrams-loading,
+.teacher-logigrams-inline .teacher-logigrams-empty {
+  text-align: center;
+  color: #64748b;
+  padding: 3rem 1rem;
+  font-size: 0.92rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.teacher-logigrams-inline .export-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
 /* ===== Notification Panel ===== */
 .notif-panel {
   background-color: #ffffff;
@@ -121,6 +172,7 @@
   background-color: #fff2f2;
   border-color: transparent;
 }
+
 .notif-stat-card--danger.active {
   border-color: #dc2626;
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.1);
@@ -130,6 +182,7 @@
   background-color: #fffbeb;
   border-color: transparent;
 }
+
 .notif-stat-card--warning.active {
   border-color: #d97706;
   box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.1);
@@ -139,6 +192,7 @@
   background-color: #f0fdf4;
   border-color: transparent;
 }
+
 .notif-stat-card--success.active {
   border-color: #16a34a;
   box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.1);
@@ -185,6 +239,7 @@
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
+
 .notif-stat-card.active .notif-stat-arrow {
   transform: rotate(90deg);
   color: inherit;
@@ -893,10 +948,22 @@
   color: #64748b;
 }
 
-.filiere-stat--danger .filiere-stat-value { color: #dc2626; }
-.filiere-stat--warning .filiere-stat-value { color: #d97706; }
-.filiere-stat--success .filiere-stat-value { color: #16a34a; }
-.filiere-stat--ok .filiere-stat-label { color: #94a3b8; font-style: italic; }
+.filiere-stat--danger .filiere-stat-value {
+  color: #dc2626;
+}
+
+.filiere-stat--warning .filiere-stat-value {
+  color: #d97706;
+}
+
+.filiere-stat--success .filiere-stat-value {
+  color: #16a34a;
+}
+
+.filiere-stat--ok .filiere-stat-label {
+  color: #94a3b8;
+  font-style: italic;
+}
 
 /* ====================================================================
    TEACHER LOGIGRAMS BUTTON
@@ -1124,6 +1191,49 @@
 }
 
 /* ─────────────────────────────────────────────────
+   CLASS TABLE SECTIONS (separate table per class)
+   ───────────────────────────────────────────────── */
+
+.class-table-section {
+  margin-bottom: 1.5rem;
+}
+
+.class-separator-header {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  background: white;
+  border-radius: 8px 8px 0 0;
+  border-left: 5px solid #2563eb;
+}
+
+.class-separator-label {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #f1f5f9;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.class-separator-count {
+  font-weight: 600;
+  color: #93c5fd;
+  font-size: 0.74rem;
+  background-color: rgba(37, 99, 235, 0.25);
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  margin-left: 0.75rem;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Remove top border-radius from the grid container inside a class section */
+.class-table-section .grid-container {
+  border-radius: 0 0 8px 8px;
+}
+
+/* ─────────────────────────────────────────────────
    EXPORT LOADING OVERLAY
    ───────────────────────────────────────────────── */
 
@@ -1154,6 +1264,7 @@
     opacity: 0;
     transform: scale(0.92);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
