@@ -9,6 +9,7 @@ import Login from './components/Login/Login';
 import PrivateRoute from './components/PrivateRoute';
 import { useAuth } from './context/AuthContext';
 import { AlertsProvider } from './context/AlertsContext';
+import { AcademicYearProvider } from './context/AcademicYearContext';
 import NotificationCenter from './components/ui/NotificationCenter';
 
 const viewTitles = {
@@ -92,25 +93,27 @@ function App() {
 
   return (
     <AlertsProvider>
-      <div className="app-container">
-        <NotificationCenter />
-        {user && (
-          <Sidebar
-            currentView={currentView}
-            setCurrentView={navigate}
-            allowedViews={allowedViews}
-            onLogout={logout}
-            user={user}
-          />
-        )}
+      <AcademicYearProvider>
+        <div className="app-container">
+          <NotificationCenter />
+          {user && (
+            <Sidebar
+              currentView={currentView}
+              setCurrentView={navigate}
+              allowedViews={allowedViews}
+              onLogout={logout}
+              user={user}
+            />
+          )}
 
-        <div className="main-wrapper">
-          {user && <Header title={viewTitles[currentView]} />}
-          <main className="main-content">
-            {renderView()}
-          </main>
+          <div className="main-wrapper">
+            {user && <Header title={viewTitles[currentView]} />}
+            <main className="main-content">
+              {renderView()}
+            </main>
+          </div>
         </div>
-      </div>
+      </AcademicYearProvider>
     </AlertsProvider>
   );
 }

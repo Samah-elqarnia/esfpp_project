@@ -1,22 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import FiliereStatusPanel from "./FiliereStatusPanel";
 import TeacherLogigrams from "./TeacherLogigrams";
-import {
-  getProfesseurs,
-  getAnneesAcademiques,
-} from "../../api/dashboardApi";
+import { getProfesseurs } from "../../api/dashboardApi";
+import { useAcademicYear } from "../../context/AcademicYearContext";
 import "./Dashboard.css";
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
-
-function getAcademicYearId() {
-  const now = new Date();
-  const isAfterSecondWeekOfSeptember =
-    now.getMonth() > 8 || (now.getMonth() === 8 && now.getDate() >= 1);
-  const year = isAfterSecondWeekOfSeptember ? now.getFullYear() : now.getFullYear() - 1;
-  return `${year}-${year + 1}`;
-}
 
 function getBackendAcademicYearId(selectedAcademicYear) {
   if (!selectedAcademicYear) return null;
@@ -27,11 +17,10 @@ function getBackendAcademicYearId(selectedAcademicYear) {
 // ─── Component ──────────────────────────────────────────────────────────────
 
 export default function Dashboard() {
-  const [listesAnneesAcademiques, setListesAnneesAcademiques] = useState([]);
-  const [selectedAcademicYear, setSelectedAcademicYear] = useState("");
+  const { listesAnneesAcademiques, selectedAcademicYear, anneesLoaded } = useAcademicYear();
   const [selectedTeacher, setSelectedTeacher] = useState("");
   const [allProfesseurs, setAllProfesseurs] = useState([]);
-  const [referenceDataLoaded, setReferenceDataLoaded] = useState(false);
+  const [professeursLoaded, setProfesseursLoaded] = useState(false);
   const [scrollToFiliereId, setScrollToFiliereId] = useState(null);
 
   // ── Load reference data ───────────────────────────────────────────────────
@@ -40,34 +29,18 @@ export default function Dashboard() {
     let cancelled = false;
     async function loadReferenceData() {
       try {
-        const [professorsData, anneesData] = await Promise.all([
-          getProfesseurs(),
-          getAnneesAcademiques(),
-        ]);
+        const professorsData = await getProfesseurs();
         if (cancelled) return;
         setAllProfesseurs(Array.isArray(professorsData) ? professorsData : []);
-
-        const validAnnees = Array.isArray(anneesData) ? anneesData : [];
-        if (validAnnees.length > 0) {
-          setListesAnneesAcademiques(validAnnees);
-          const defaultYear =
-            validAnnees.find((item) => item.libelle === getAcademicYearId()) ||
-            validAnnees[0];
-          if (defaultYear) setSelectedAcademicYear(String(defaultYear.id));
-        }
       } catch {
-        if (!cancelled) toast.error("Impossible de charger les filtres");
+        if (!cancelled) toast.error("Impossible de charger les professeurs");
       } finally {
-        if (!cancelled) setReferenceDataLoaded(true);
+        if (!cancelled) setProfesseursLoaded(true);
       }
     }
     loadReferenceData();
     return () => { cancelled = true; };
   }, []);
-
-  const availableAnneesAcademiques = useMemo(() => {
-    return listesAnneesAcademiques;
-  }, [listesAnneesAcademiques]);
 
   const getTeacherLabel = (teacher) => {
     if (typeof teacher === "string") return teacher;
@@ -113,18 +86,18 @@ export default function Dashboard() {
       </div>
 
       {/* Inline logigrams — all filières or filtered by teacher */}
-      {referenceDataLoaded && selectedAcademicYear && (
+      {anneesLoaded && professeursLoaded && selectedAcademicYear && (
         <TeacherLogigrams
           inline={true}
           selectedAcademicYear={selectedAcademicYear}
-          availableAnneesAcademiques={availableAnneesAcademiques}
+          availableAnneesAcademiques={listesAnneesAcademiques}
           selectedProfId={selectedTeacher}
           onProfChange={setSelectedTeacher}
           scrollToFiliereId={scrollToFiliereId}
         />
       )}
 
-      {!referenceDataLoaded && (
+      {(!anneesLoaded || !professeursLoaded) && (
         <div className="dashboard-loading">Chargement des données du tableau de bord...</div>
       )}
     </div>
