@@ -81,9 +81,11 @@ export default function Referentiel() {
     try {
 
       await api.delete(`AnneeAcadimique/${id}`);
-
-      getAnneAcadimique();
-
+      
+      await getFilieres();
+      await getProfessur();
+      await getAnneAcadimique();
+      
     } catch (error) {
       alert("Erreur lors de la suppression.");
     } finally {
@@ -118,7 +120,6 @@ export default function Referentiel() {
   // API filiere
   const getFilieres = async () => {
     try {
-      console.log(getAcademicYearId())
       const response = await api.get("filieres", {
         params: {
           annee: getAcademicYearId()
@@ -136,6 +137,7 @@ export default function Referentiel() {
     try {
 
       await api.delete(`filieres/${id}`);
+      await getProfessur();
 
       closeDeleteModal();
 

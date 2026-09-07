@@ -4,6 +4,7 @@
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.5rem;
+  
 }
 
 /* ===== Filter Bar ===== */
@@ -882,6 +883,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   background: #ffffff;
+
 }
 
 .filiere-status-card:hover {
@@ -1130,6 +1132,9 @@
   border-radius: var(--radius-sm);
   padding: 1rem;
   background: #fafbfc;
+  border-radius: var(--radius-sm);
+  border: none;
+  border-top: 10px solid #a90808;
 }
 
 .teacher-filiere-header {
@@ -1139,6 +1144,7 @@
   margin-bottom: 0.75rem;
   flex-wrap: wrap;
   gap: 0.5rem;
+  
 }
 
 .teacher-filiere-name {

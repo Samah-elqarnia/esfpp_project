@@ -35,8 +35,6 @@ public class ExeclImportServiceImp implements ExcelImportService {
     private final ProfesseurRepository professeurRepository;
     private final AffectationRepository affectationRepository;
     private final PlanificationRepository planificationRepository;
-    Map<String, AnneeAcademique> anneeCache = new HashMap<>();
-    Map<String, Filiere> filiereCache = new HashMap<>();
     Map<String, Classe> classeCache = new HashMap<>();
     private static final int SEMAINE_EXAMEN_S1 = 24;
     private static final int SEMAINE_EXAMEN_S2 = 45;
@@ -259,6 +257,7 @@ public class ExeclImportServiceImp implements ExcelImportService {
                         anneeCache.put(libelle, anneeAcademique);
                         return anneeAcademique;
                     }
+                    return anneeAcademique;
                 }
             }
         }
@@ -432,6 +431,9 @@ public class ExeclImportServiceImp implements ExcelImportService {
                         Professeur::getNom,
                         Function.identity()
                 ));
+        Map<String, AnneeAcademique> anneeCache = new HashMap<>();
+        Map<String, Filiere> filiereCache = new HashMap<>();
+        classeCache = new HashMap<>();
        for(MultipartFile file : files){
            Workbook workbook = WorkbookFactory.create(file.getInputStream());
            Sheet firstSheet = workbook.getSheetAt(0);
