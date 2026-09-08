@@ -11,6 +11,7 @@ import { useAuth } from './context/AuthContext';
 import { AlertsProvider } from './context/AlertsContext';
 import { AcademicYearProvider } from './context/AcademicYearContext';
 import NotificationCenter from './components/ui/NotificationCenter';
+import ChatWidget from './components/Chat/ChatWidget';
 
 const viewTitles = {
   dashboard: 'Tableau de bord',
@@ -112,6 +113,8 @@ function App() {
               {renderView()}
             </main>
           </div>
+
+          {user && <ChatWidget />}
         </div>
       </AcademicYearProvider>
     </AlertsProvider>
