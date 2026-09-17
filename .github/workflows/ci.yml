@@ -1,0 +1,56 @@
+name: CI ESFPP
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  backend:
+    name: Backend - Spring Boot
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code source
+        uses: actions/checkout@v4
+
+      - name: Configurer Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Donner les permissions d'exécution à mvnw
+        run: chmod +x mvnw
+        working-directory: backend
+
+      - name: Compiler et packager le Backend Spring Boot
+        run: ./mvnw clean package -DskipTests
+        working-directory: backend
+
+  frontend:
+    name: Frontend - React
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code source
+        uses: actions/checkout@v4
+
+      - name: Configurer Node.js (v22)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installer les dépendances frontend
+        run: npm ci
+        working-directory: frontend
+
+      - name: Construire le Frontend React (npm run build)
+        run: npm run build
+        working-directory: frontend

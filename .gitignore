@@ -4,3 +4,14 @@ node_modules
 .idea/
 **/.idea/
 *.iml
+
+# Docker
+.env
+!.env.example
+
+# Build artifacts
+frontend/dist/
+backend/target/
+
+# Node archives
+frontend/node-*.tar.gz
