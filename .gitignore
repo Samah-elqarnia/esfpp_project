@@ -15,3 +15,6 @@ backend/target/
 
 # Node archives
 frontend/node-*.tar.gz
+
+# token
+.token
