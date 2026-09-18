@@ -62,7 +62,7 @@ jobs:
         working-directory: frontend
 
   # ============================================================
-  # 3. Job Construction de l'image Docker Backend
+  # 3. Job Construction & Publication Docker Backend
   # ============================================================
   docker-backend:
     name: Docker Backend
@@ -76,16 +76,22 @@ jobs:
       - name: Configurer Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Construire l'image Docker Backend
+      - name: Connexion à Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Construire et publier l'image Docker Backend
         uses: docker/build-push-action@v6
         with:
           context: ./backend
           file: ./backend/Dockerfile
-          push: false
-          tags: esfpp-backend:ci
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/esfpp-backend:latest
 
   # ============================================================
-  # 4. Job Construction de l'image Docker Frontend
+  # 4. Job Construction & Publication Docker Frontend
   # ============================================================
   docker-frontend:
     name: Docker Frontend
@@ -99,10 +105,16 @@ jobs:
       - name: Configurer Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Construire l'image Docker Frontend
+      - name: Connexion à Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Construire et publier l'image Docker Frontend
         uses: docker/build-push-action@v6
         with:
           context: ./frontend
           file: ./frontend/Dockerfile
-          push: false
-          tags: esfpp-frontend:ci
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/esfpp-frontend:latest
