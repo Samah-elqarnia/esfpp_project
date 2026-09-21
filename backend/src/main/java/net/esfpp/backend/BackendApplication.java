@@ -28,7 +28,7 @@ public class BackendApplication {
 
                 admin.setNomComplet("Administrateur");
                 admin.setEmail("admin@esfpp.ma");
-                admin.setMotDePasse(passwordEncoder.encode("admin123"));
+                admin.setMotDePasse(passwordEncoder.encode("admin144"));
                 admin.setRole(Role.ADMIN);
                 admin.setActif(true);
 
