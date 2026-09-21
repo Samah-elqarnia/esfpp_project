@@ -119,4 +119,25 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/esfpp-frontend:latest
 
+  # ============================================================
+  # 5. Job Déploiement Continu sur AWS EC2 (CD)
+  # ============================================================
+  deploy:
+    name: Déploiement sur AWS EC2
+    needs:
+      - esfpp-backend
+      - esfpp-frontend
+    runs-on: ubuntu-latest
 
+    steps:
+      - name: Déployer sur AWS EC2 via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /home/ubuntu/esfpp
+            docker compose -f docker-compose.prod.yml pull
+            docker compose -f docker-compose.prod.yml up -d
+            docker compose -f docker-compose.prod.yml ps
